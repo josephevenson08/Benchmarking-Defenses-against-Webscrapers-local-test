@@ -737,6 +737,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J406 | 406 | (`git status`: exactly the three answer files modified) | Correct; run Test 3, then Test 7's fake-model part, then push |
 | J407 | 407 | (laptop: Test 3 9/9 PASS; Test 7's fake-model part PASS) | ⭐ Milestone 3's checks done (D127); (e) dropped at the cut-line (D128); push; Milestone 4 plan |
 | J408 | 408 | ok lets do step 1 really quick and then we can do the rest tmr or sometime | README "Reproduce the results": machine and versions, seven steps, what should match (D129); the rest next session |
+| J409 | 409 | ok what is left now | Milestone 4 only: clean rerun, results draft (Claude), report writing, tag by Dec 8; small optional items |
 
 ### Questions from Claude
 
@@ -18709,3 +18710,29 @@ Each with an example row. Joseph does it by hand (midterm §5 Test 3).
 **Questions Claude asked:** none.
 
 **Direction and fit:** D129 (Follows).
+
+### Turn 409 — 2026-11-29 22:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok what is left now
+
+**What Claude did:** Fetched `main`: PR #72 is merged (`c335368`), and there are no rerun results yet. Merged `main` into the branch. Checked the resume note and SCHEDULE.md. No project files changed apart from this log.
+
+**Claude's answer (summary):** what's left, all of it Milestone 4:
+1. the clean rerun from the README (Joseph, about 1.5 h);
+2. the report's results section draft (Claude): three measures, the hypothesis check, then the outside-research comparison (D118);
+3. report writing (Joseph): results, scope changes, AI use (the deviations listed), limitations;
+4. the tag and PDF by Dec 8; the deadline is Dec 10.
+
+Small optional items:
+- tell the instructor about the Claude-written parts;
+- the tarpit in the two older graph scripts;
+- (c)'s `KeyError`;
+- the honeypot's hard-coded `/trap`.
+
+Cut-line 2 is already settled (D128).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
