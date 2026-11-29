@@ -738,6 +738,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J407 | 407 | (laptop: Test 3 9/9 PASS; Test 7's fake-model part PASS) | ⭐ Milestone 3's checks done (D127); (e) dropped at the cut-line (D128); push; Milestone 4 plan |
 | J408 | 408 | ok lets do step 1 really quick and then we can do the rest tmr or sometime | README "Reproduce the results": machine and versions, seven steps, what should match (D129); the rest next session |
 | J409 | 409 | ok what is left now | Milestone 4 only: clean rerun, results draft (Claude), report writing, tag by Dec 8; small optional items |
+| J410 | 410 | and can you tell me what ive done since last monday? | Day-by-day list, Nov 23–29, with Claude's parts marked, in the scrum-report style |
 
 ### Questions from Claude
 
@@ -18732,6 +18733,26 @@ Small optional items:
 - the honeypot's hard-coded `/trap`.
 
 Cut-line 2 is already settled (D128).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 410 — 2026-11-29 22:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and can you tell me what ive done since last monday?
+
+**What Claude did:** Went through the log from Turn 347 (Mon Nov 23) to Turn 409, which has work logged on Nov 23, 25 and 27, and the decisions D105–D129. No project files changed apart from this log.
+
+**Claude's answer (summary):** a day-by-day list in Joseph's scrum-report style, marking Claude's parts:
+- **Mon Nov 23:** the poisoning defense (site support and Test 5 by Claude; `poisoned.js` by Claude at Joseph's request, with his price rule); Test 5 4/4; 12 runs, (a)–(c) all fakes and (d) 70/70; the first runs and user-cost run redone; user cost (2.0 s of fakes); 48-run results and cross-check; the scrum report.
+- **Wed Nov 25:** metrics cut to three after the scrum feedback; the tarpit (Joseph, with some lines from Claude); its measurement side (Claude); Test 6 with the tarpit part; 9 tarpit runs; user cost for all four defenses; 57-run results and cross-check 942/942.
+- **Thu Nov 26:** Thanksgiving.
+- **Fri Nov 27:** the false-positive check (Claude), honeypot 0/20 and tarpit 15/20; Test 3 with (d) and a poisoned page, 9/9; Test 7's fake-model part, pass; Milestone 3 done; (e) dropped; the README's reproduce section (Claude).
+
+Plus a one-line summary.
 
 **Questions Claude asked:** none.
 
