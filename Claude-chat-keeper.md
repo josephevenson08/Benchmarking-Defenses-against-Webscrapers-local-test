@@ -740,6 +740,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J409 | 409 | ok what is left now | Milestone 4 only: clean rerun, results draft (Claude), report writing, tag by Dec 8; small optional items |
 | J410 | 410 | and can you tell me what ive done since last monday? | Day-by-day list, Nov 23–29, with Claude's parts marked, in the scrum-report style |
 | J411 | 411 | put it into a table thats simple | The week since Monday as one simple table |
+| J412 | 412 | ok make one big table of stuff i did this past week, and then whats left to do, simple | One table: done this week, then what's left with dates |
 
 ### Questions from Claude
 
@@ -18768,6 +18769,22 @@ Plus a one-line summary.
 **What Claude did:** No project files changed apart from this log.
 
 **Claude's answer (summary):** Turn 410's week as one simple table, with columns for the day, the work, the result and who did it, plus the one-line summary.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 412 — 2026-11-30 18:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok make one big table of stuff i did this past week, and then whats left to do, simple
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** one simple table, with columns for when, the task, the result and the status:
+- **Done this week:** poisoning, Test 5, the poisoned runs, poisoning's cost, the metrics cut to three, the tarpit, Test 6, the tarpit runs, cost for all four defenses, the 57-run recount, the false-positive check, Test 3, Test 7's fake model, Milestone 3, (e) dropped, the README rerun steps;
+- **Left:** the clean rerun, the results draft (Claude), report writing, telling the instructor about AI use, the PDF and tag by Dec 8, the deadline Dec 10.
 
 **Questions Claude asked:** none.
 
