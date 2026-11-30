@@ -742,6 +742,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J411 | 411 | put it into a table thats simple | The week since Monday as one simple table |
 | J412 | 412 | ok make one big table of stuff i did this past week, and then whats left to do, simple | One table: done this week, then what's left with dates |
 | J413 | 413 | put it all in html so i can copy it to a notepad | The table as plain HTML in a code block |
+| J414 | 414 | we can do the fresh copy following the readme i got time right now | Clean rerun started: stage 1 (clone into C:\\dev, venv, installs, model check) and stage 2 (unit tests) |
 
 ### Questions from Claude
 
@@ -18804,3 +18805,22 @@ Plus a one-line summary.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 414 — 2026-11-30 18:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> we can do the fresh copy following the readme i got time right now
+
+**What Claude did:** Checked that `package-lock.json`, `requirements.txt` and `config.json` are committed, so `npm ci` and `pip install -r` work from a fresh clone, and reread the README's steps. No project files changed apart from this log.
+
+**Claude's answer (summary):** the clean rerun begins (Milestone 4, D129), one stage at a time:
+- **Where:** clone into `C:\dev`, outside OneDrive, which avoids the Git locking problems and syncing during timed runs.
+- **Stage 1, setup:** a new terminal; `git clone`; check `python --version` is 3.11.9, or use `py -3.11`; venv; pip; Playwright's Chromium (already cached, so quick); `npm ci`; `ollama list` should show ID `a80c4f17acd5`.
+- **Stage 2, unit tests:** three commands.
+
+Joseph pastes the output, then the checks, runs, results and cost follow.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. This is Milestone 4's "Done when" (§7: a clean rerun from the README).
