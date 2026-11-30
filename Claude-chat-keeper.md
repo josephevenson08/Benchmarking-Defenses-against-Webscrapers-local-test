@@ -768,6 +768,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J423 | 423 | we can actually stop for now so that the next step is drafting the report | Stopped; resume note updated; next session: the report draft |
 | J424 | 424 | ok print me out another html table to show the scrum meeting today of what we have done, and whats left since the last scrum meeting | HTML table for the Nov 30 scrum: done Nov 23–30, including the clean rerun, then what's left |
 | J425 | 425 | ok see you next time | Session end; PR for the last two log entries; next: the report draft |
+| J426 | 426 | what are my measurements now for the project | The three measures (accuracy, detection rate, cost to visitors) with the final rerun numbers |
 
 ### Questions from Claude
 
@@ -19756,6 +19757,25 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
 **Claude's answer (summary):**
 - **Session end.** `main` has everything except these two log entries (merge needed).
 - **Next session starts with:** the report draft (resume note, Turn 423).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 426 — 2026-11-30 21:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what are my measurements now for the project
+
+**What Claude did:** Read the final numbers from the clean rerun (`results/rerun-comparison/comparison.md`, `results/rerun-user-cost`, `results/2026-11-30-false-positive`). No project files changed apart from this log.
+
+**Claude's answer (summary):** the three measures the report uses (D118), with the final rerun numbers (D131):
+1. **Accuracy:** a scraper-by-site table;
+2. **Detection rate:** the honeypot and the tarpit, with the false-positive rates and the tarpit's time wasted;
+3. **Cost to visitors:** load-time change, reading order and fakes on screen.
+
+Also: the other metrics are still computed for the later comparison with published research.
 
 **Questions Claude asked:** none.
 
