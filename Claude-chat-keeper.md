@@ -769,6 +769,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J424 | 424 | ok print me out another html table to show the scrum meeting today of what we have done, and whats left since the last scrum meeting | HTML table for the Nov 30 scrum: done Nov 23–30, including the clean rerun, then what's left |
 | J425 | 425 | ok see you next time | Session end; PR for the last two log entries; next: the report draft |
 | J426 | 426 | what are my measurements now for the project | The three measures (accuracy, detection rate, cost to visitors) with the final rerun numbers |
+| J427 | 427 | are these good measurements to have? | Yes, with caveats: why they fit, five weaknesses to state, how to present them |
 
 ### Questions from Claude
 
@@ -19780,3 +19781,29 @@ Also: the other metrics are still computed for the later comparison with publish
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 427 — 2026-11-30 21:18 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> are these good measurements to have?
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** an honest assessment. Yes, they're a good set, with caveats to state in the report.
+- **Why they're good:**
+  - they map onto the research question (protection and cost);
+  - two kinds of defense need two protection measures: accuracy for the ones that change content, detection for the traps;
+  - each has a published counterpart;
+  - they're seeded, reproducible and independently recounted.
+- **Weaknesses:**
+  1. accuracy is mostly 0% or 100% on this simple site, with (c) on shuffled the only value in between;
+  2. detection rate over 3 runs can only be 0, 33, 67 or 100%; the false-positive visitor clicks at random, which gives an upper bound;
+  3. cost to visitors is a profile of three numbers in different units, not one score; reading order stands in for screen-reader impact;
+  4. the tarpit's real effect is time wasted, which should be its headline number;
+  5. one synthetic site and n = 3 (the midterm's own limits).
+- **Suggestion:** keep the three; present them as accuracy (content defenses), detection with the false-positive rate (traps, plus the tarpit's time wasted), and the cost profile; put the caveats in the limitations. Optional: the scraper's time per page as "cost to the attacker", already in the tables.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D118 stands; the presentation suggestions go into the report draft).
