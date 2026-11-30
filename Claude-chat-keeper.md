@@ -746,6 +746,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J415 | 415 | (stage 1 output: Activate.ps1 not found; pip used the old OneDrive venv; npm ci and the model ID fine) | The new folder has no venv and the old one is still active: deactivate, create the venv, activate, check, reinstall; then stage 2 |
 | J416 | 416 | (only the prompt line: `(.venv) PS C:\\dev\\…>`) | Check which venv is active with `sys.prefix`, then install and run the tests |
 | J417 | 417 | (clean clone, stage 2: Node 30/30, scoring 36 OK, measurement 77 OK, ResourceWarnings) | Stages 1–2 pass; the warnings are harmless (tidy after the rerun); stage 3, the checks |
+| J418 | 418 | (the seven check commands) so do this command or just do line by line | Line by line: one at a time, noting each PASS/FAIL |
 
 ### Questions from Claude
 
@@ -19043,6 +19044,30 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
   - Tests 1, 3, 4, 5, 6 and 7 for (a)–(d), and the false-positive check;
   - then quit Ollama for the fake-model test, and start it again.
   - Paste each report's PASS/FAIL line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 418 — 2026-11-30 18:45 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> python measurement/test1.py
+> python measurement/test3.py
+> python measurement/test4.py
+> python measurement/test5.py
+> python measurement/test6.py
+> python measurement/test7.py --scrapers a b c d
+> python measurement/false_positive.py
+>
+> so do this command or just do line by line
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):**
+- **Line by line:** paste one command, wait for the prompt to come back, note the PASS/FAIL line, then the next.
+- **Why:** pasting them all at once would also run them in order, but the outputs run together and a failure is easy to miss.
 
 **Questions Claude asked:** none.
 
