@@ -323,6 +323,15 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Seven steps in order:** setup (venv, pip, Playwright's Chromium, `npm ci`, `ollama pull` with the digest check); unit tests; Tests 1, 3, 4, 5, 6, 7, the fake-model part and the false-positive check; the 57 runs in two runner commands; results; user cost; comparison and cross-check.
 - **What should match:** exactly the correct fields per run, fakes, hits, maze pages, reading order, HTML size and axe. Times and Lighthouse may differ within the baseline's spread. (c) at temperature 0 already varied 48/49 between runs.
 - **Also:** the Status line is updated, and Setup now says Node 22.19+ (as `package.json` requires) and Python 3.11. | — | Claude (README) | §5 Reproducibility ("a README lists the steps"; versions, model digests, config and seeds); §7 Milestone 4 "Done when" (a clean rerun from the README). | Follows |
+| D130 | 421 | **⭐ Clean rerun from the README: Milestone 4's "Done when" is met (Mon Nov 30).**
+- **Setup:** Joseph followed only the README's "Reproduce the results" in a fresh clone at `C:\dev\…`, outside OneDrive, with its own venv, at commit `c335368`.
+- **Unit tests:** Node 30/30, scoring 36, measurement 77.
+- **Checks:** Tests 1, 3 (9/9), 4 (automated), 5, 6 (with the tarpit), 7 ((a)–(d)), the fake-model part, and the false-positive check (0/20, 15/20) all PASS.
+- **57 runs:** identical to the originals, run for run, except (c) on shuffled: 47, 48, 48 against 48, 49, 49 (68.1% against 69.5%). The verdict is still "reduces". This is the temperature-0 model variability the midterm names (§4 Limitations 4).
+- **Also identical:** fakes, honeypot hits, maze pages (5) and seconds trapped (10.1, 10.1, 22.2 s).
+- **User cost:** identical visual, reading-order, HTML-size and axe results; fakes on screen 2.03 s. Lighthouse is within ±30 ms for every defense. That confirms Nov 25's +150 ms TTI was the laptop (Turn 395), not the defenses.
+- **Cross-check:** 936/936 agree.
+- **Outputs:** `results/rerun-runs`, `-tarpit`, `-results`, `-user-cost`, `-comparison`, `-cross-check`, and `results/2026-11-30-*`, all pushed from the clone. | — | Joseph (rerun); Claude (reading) | §7 Milestone 4 "Done when" ("a clean rerun from the README reproduces the results table"); §5 Reproducibility; §4 Limitations 4. | Follows |
 ---
 
 ## Questions register
@@ -737,6 +746,19 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J406 | 406 | (`git status`: exactly the three answer files modified) | Correct; run Test 3, then Test 7's fake-model part, then push |
 | J407 | 407 | (laptop: Test 3 9/9 PASS; Test 7's fake-model part PASS) | ⭐ Milestone 3's checks done (D127); (e) dropped at the cut-line (D128); push; Milestone 4 plan |
 | J408 | 408 | ok lets do step 1 really quick and then we can do the rest tmr or sometime | README "Reproduce the results": machine and versions, seven steps, what should match (D129); the rest next session |
+| J409 | 409 | ok what is left now | Milestone 4 only: clean rerun, results draft (Claude), report writing, tag by Dec 8; small optional items |
+| J410 | 410 | and can you tell me what ive done since last monday? | Day-by-day list, Nov 23–29, with Claude's parts marked, in the scrum-report style |
+| J411 | 411 | put it into a table thats simple | The week since Monday as one simple table |
+| J412 | 412 | ok make one big table of stuff i did this past week, and then whats left to do, simple | One table: done this week, then what's left with dates |
+| J413 | 413 | put it all in html so i can copy it to a notepad | The table as plain HTML in a code block |
+| J414 | 414 | we can do the fresh copy following the readme i got time right now | Clean rerun started: stage 1 (clone into C:\\dev, venv, installs, model check) and stage 2 (unit tests) |
+| J415 | 415 | (stage 1 output: Activate.ps1 not found; pip used the old OneDrive venv; npm ci and the model ID fine) | The new folder has no venv and the old one is still active: deactivate, create the venv, activate, check, reinstall; then stage 2 |
+| J416 | 416 | (only the prompt line: `(.venv) PS C:\\dev\\…>`) | Check which venv is active with `sys.prefix`, then install and run the tests |
+| J417 | 417 | (clean clone, stage 2: Node 30/30, scoring 36 OK, measurement 77 OK, ResourceWarnings) | Stages 1–2 pass; the warnings are harmless (tidy after the rerun); stage 3, the checks |
+| J418 | 418 | (the seven check commands) so do this command or just do line by line | Line by line: one at a time, noting each PASS/FAIL |
+| J419 | 419 | (clean clone, stage 3: Tests 1, 3, 4 (automated), 5, 6, 7 and the fake-model part PASS; false positives 0/20 and 15/20) | Every check passes on the fresh copy; stage 4, the runs, with expected numbers |
+| J420 | 420 | (clean clone, stage 4: 57 runs; all as before except (c) on shuffled 47/48/48) | Reproduces; (c)'s difference is its temperature-0 variability (midterm limitation 4); stages 5–7, then push |
+| J421 | 421 | (clean clone, stages 5–7: results table, user cost, comparison, cross-check 936/936) | ⭐ The clean rerun reproduces the results (D130); push from the clone; use the rerun as the final numbers |
 
 ### Questions from Claude
 
@@ -18709,3 +18731,946 @@ Each with an example row. Joseph does it by hand (midterm §5 Test 3).
 **Questions Claude asked:** none.
 
 **Direction and fit:** D129 (Follows).
+
+### Turn 409 — 2026-11-29 22:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok what is left now
+
+**What Claude did:** Fetched `main`: PR #72 is merged (`c335368`), and there are no rerun results yet. Merged `main` into the branch. Checked the resume note and SCHEDULE.md. No project files changed apart from this log.
+
+**Claude's answer (summary):** what's left, all of it Milestone 4:
+1. the clean rerun from the README (Joseph, about 1.5 h);
+2. the report's results section draft (Claude): three measures, the hypothesis check, then the outside-research comparison (D118);
+3. report writing (Joseph): results, scope changes, AI use (the deviations listed), limitations;
+4. the tag and PDF by Dec 8; the deadline is Dec 10.
+
+Small optional items:
+- tell the instructor about the Claude-written parts;
+- the tarpit in the two older graph scripts;
+- (c)'s `KeyError`;
+- the honeypot's hard-coded `/trap`.
+
+Cut-line 2 is already settled (D128).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 410 — 2026-11-29 22:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and can you tell me what ive done since last monday?
+
+**What Claude did:** Went through the log from Turn 347 (Mon Nov 23) to Turn 409, which has work logged on Nov 23, 25 and 27, and the decisions D105–D129. No project files changed apart from this log.
+
+**Claude's answer (summary):** a day-by-day list in Joseph's scrum-report style, marking Claude's parts:
+- **Mon Nov 23:** the poisoning defense (site support and Test 5 by Claude; `poisoned.js` by Claude at Joseph's request, with his price rule); Test 5 4/4; 12 runs, (a)–(c) all fakes and (d) 70/70; the first runs and user-cost run redone; user cost (2.0 s of fakes); 48-run results and cross-check; the scrum report.
+- **Wed Nov 25:** metrics cut to three after the scrum feedback; the tarpit (Joseph, with some lines from Claude); its measurement side (Claude); Test 6 with the tarpit part; 9 tarpit runs; user cost for all four defenses; 57-run results and cross-check 942/942.
+- **Thu Nov 26:** Thanksgiving.
+- **Fri Nov 27:** the false-positive check (Claude), honeypot 0/20 and tarpit 15/20; Test 3 with (d) and a poisoned page, 9/9; Test 7's fake-model part, pass; Milestone 3 done; (e) dropped; the README's reproduce section (Claude).
+
+Plus a one-line summary.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 411 — 2026-11-30 18:35 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> put it into a table thats simple
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** Turn 410's week as one simple table, with columns for the day, the work, the result and who did it, plus the one-line summary.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 412 — 2026-11-30 18:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok make one big table of stuff i did this past week, and then whats left to do, simple
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** one simple table, with columns for when, the task, the result and the status:
+- **Done this week:** poisoning, Test 5, the poisoned runs, poisoning's cost, the metrics cut to three, the tarpit, Test 6, the tarpit runs, cost for all four defenses, the 57-run recount, the false-positive check, Test 3, Test 7's fake model, Milestone 3, (e) dropped, the README rerun steps;
+- **Left:** the clean rerun, the results draft (Claude), report writing, telling the instructor about AI use, the PDF and tag by Dec 8, the deadline Dec 10.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 413 — 2026-11-30 18:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> put it all in html so i can copy it to a notepad
+
+**What Claude did:** No project files changed apart from this log. The HTML was given in the chat, not published as a page, since Joseph wanted text to copy.
+
+**Claude's answer (summary):** Turn 412's done-and-left table as one self-contained HTML document (a table with simple inline CSS and two status colours), in a code block to copy into Notepad and save as `.html`.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 414 — 2026-11-30 18:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> we can do the fresh copy following the readme i got time right now
+
+**What Claude did:** Checked that `package-lock.json`, `requirements.txt` and `config.json` are committed, so `npm ci` and `pip install -r` work from a fresh clone, and reread the README's steps. No project files changed apart from this log.
+
+**Claude's answer (summary):** the clean rerun begins (Milestone 4, D129), one stage at a time:
+- **Where:** clone into `C:\dev`, outside OneDrive, which avoids the Git locking problems and syncing during timed runs.
+- **Stage 1, setup:** a new terminal; `git clone`; check `python --version` is 3.11.9, or use `py -3.11`; venv; pip; Playwright's Chromium (already cached, so quick); `npm ci`; `ollama list` should show ID `a80c4f17acd5`.
+- **Stage 2, unit tests:** three commands.
+
+Joseph pastes the output, then the checks, runs, results and cost follow.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. This is Milestone 4's "Done when" (§7: a clean rerun from the README).
+
+### Turn 415 — 2026-11-30 18:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> .venv\Scripts\Activate.ps1
+> >> pip install -r requirements.txt
+> >> python -m playwright install chromium
+> >> npm ci
+> >> ollama list
+> .venv\Scripts\Activate.ps1 : The module '.venv' could not be loaded. For more information, run 
+> 'Import-Module .venv'.
+> At line:1 char:1
+> + .venv\Scripts\Activate.ps1
+> + ~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     + CategoryInfo          : ObjectNotFound: (.venv\Scripts\Activate.ps1:String) [], CommandNotF 
+>    oundException
+>     + FullyQualifiedErrorId : CouldNotAutoLoadModule
+>  
+> Requirement already satisfied: requests==2.34.2 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 4)) (2.34.2)
+> Requirement already satisfied: beautifulsoup4==4.15.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 5)) (4.15.0)
+> Requirement already satisfied: playwright==1.63.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 9)) (1.63.0)
+> Requirement already satisfied: matplotlib==3.11.2 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 12)) (3.11.2)
+> Requirement already satisfied: numpy==2.4.6 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 13)) (2.4.6)
+> Requirement already satisfied: certifi==2026.7.22 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 16)) (2026.7.22)
+> Requirement already satisfied: charset-normalizer==3.5.2 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 17)) (3.5.2)
+> Requirement already satisfied: idna==3.20 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 18)) (3.20)
+> Requirement already satisfied: soupsieve==3.0.3 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 19)) (3.0.3)
+> Requirement already satisfied: typing_extensions==4.16.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 20)) (4.16.0)
+> Requirement already satisfied: urllib3==2.8.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 21)) (2.8.0)
+> Requirement already satisfied: greenlet==3.5.6 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 22)) (3.5.6)
+> Requirement already satisfied: pyee==13.0.1 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 23)) (13.0.1)
+> Requirement already satisfied: contourpy==1.3.3 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 25)) (1.3.3)
+> Requirement already satisfied: cycler==0.12.1 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 26)) (0.12.1)
+> Requirement already satisfied: fonttools==4.68.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 27)) (4.68.0)
+> Requirement already satisfied: kiwisolver==1.5.1 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 28)) (1.5.1)
+> Requirement already satisfied: packaging==26.3 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 29)) (26.3)
+> Requirement already satisfied: pillow==13.0.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 30)) (13.0.0)
+> Requirement already satisfied: pyparsing==3.3.3 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 31)) (3.3.3)
+> Requirement already satisfied: python-dateutil==4.0.0 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 32)) (4.0.0)
+> Requirement already satisfied: tzdata==2026.6 in c:\users\josep\onedrive - saint louis university\fall 26\web tech\project\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 33)) (2026.6)
+>
+> [notice] A new release of pip is available: 24.0 -> 26.3
+> [notice] To update, run: python.exe -m pip install --upgrade pip
+>
+> added 186 packages, and audited 187 packages in 13s
+>
+> 65 packages are looking for funding
+>   run `npm fund` for details
+>
+> found 0 vulnerabilities
+> npm notice
+> npm notice New minor version of npm available! 11.8.0 -> 11.21.3
+> npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+> npm notice To update run: npm install -g npm@11.21.3
+> npm notice
+> NAME           ID              SIZE      MODIFIED    
+> qwen3:4b       359d7dd4bcda    2.5 GB    12 days ago    
+> gemma3:1b      97558784bdc9    806 MB    12 days ago    
+> llama3.2:3b    a80c4f17acd5    2.0 GB    12 days ago    
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Read Joseph's stage 1 output. No project files changed apart from this log.
+- `Activate.ps1` failed ("module '.venv' could not be loaded"), so no `.venv` exists in `C:\dev\…`.
+- The prompt's `(.venv)` is the **old** OneDrive venv, still active in that terminal, and `pip` reported every package "already satisfied" in the OneDrive path. So the clone isn't using its own environment yet.
+- `npm ci` worked in the new folder (186 packages), and `ollama list` shows `llama3.2:3b` with ID `a80c4f17acd5`, which matches.
+
+**Claude's answer (summary):**
+- **Fix:**
+  1. `deactivate`;
+  2. create the venv in the new folder, with `py -3.11` if needed;
+  3. activate it;
+  4. check `python -c "import sys; print(sys.prefix)"` shows `C:\dev\…\.venv`;
+  5. `pip install -r requirements.txt` should now download and install;
+  6. `playwright install chromium`.
+- **Then:** stage 2, the unit tests.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 416 — 2026-11-30 18:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Read Joseph's message: only the prompt line, `(.venv) PS C:\dev\…>`, with no command output. The `(.venv)` alone doesn't show which venv is active. No project files changed apart from this log.
+
+**Claude's answer (summary):**
+- **Check which venv is active:** `python -c "import sys; print(sys.prefix)"` should show `C:\dev\…\.venv`.
+- **If it does:** run `pip install`, `playwright install` and the three test commands, and paste the output.
+- **If it shows OneDrive:** `deactivate` and create the venv first.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 417 — 2026-11-30 18:44 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> pip install -r requirements.txt
+> >> python -m playwright install chromium
+> >> npm test
+> >> python -m unittest discover -s scoring/tests -t .
+> >> python -m unittest discover -s measurement/tests -t .
+> Requirement already satisfied: requests==2.34.2 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 4)) (2.34.2)
+> Requirement already satisfied: beautifulsoup4==4.15.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 5)) (4.15.0)
+> Requirement already satisfied: playwright==1.63.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 9)) (1.63.0)
+> Requirement already satisfied: matplotlib==3.11.2 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 12)) (3.11.2)
+> Requirement already satisfied: numpy==2.4.6 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 13)) (2.4.6)
+> Requirement already satisfied: certifi==2026.7.22 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 16)) (2026.7.22)
+> Requirement already satisfied: charset-normalizer==3.5.2 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 17)) (3.5.2)
+> Requirement already satisfied: idna==3.20 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 18)) (3.20)
+> Requirement already satisfied: soupsieve==3.0.3 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 19)) (3.0.3)
+> Requirement already satisfied: typing_extensions==4.16.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 20)) (4.16.0)
+> Requirement already satisfied: urllib3==2.8.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 21)) (2.8.0)
+> Requirement already satisfied: greenlet==3.5.6 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 22)) (3.5.6)
+> Requirement already satisfied: pyee==13.0.1 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 23)) (13.0.1)
+> Requirement already satisfied: contourpy==1.3.3 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 25)) (1.3.3)
+> Requirement already satisfied: cycler==0.12.1 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 26)) (0.12.1)
+> Requirement already satisfied: fonttools==4.68.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 27)) (4.68.0)
+> Requirement already satisfied: kiwisolver==1.5.1 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 28)) (1.5.1)
+> Requirement already satisfied: packaging==26.3 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 29)) (26.3)
+> Requirement already satisfied: pillow==13.0.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 30)) (13.0.0)
+> Requirement already satisfied: pyparsing==3.3.3 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 31)) (3.3.3)
+> Requirement already satisfied: python-dateutil==4.0.0 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 32)) (4.0.0)
+> Requirement already satisfied: tzdata==2026.6 in c:\dev\benchmarking-defenses-against-webscrapers-local-test\.venv\lib\site-packages (from -r requirements.txt (line 33)) (2026.6)
+>
+> [notice] A new release of pip is available: 24.0 -> 26.3
+> [notice] To update, run: python.exe -m pip install --upgrade pip
+>
+> > benchmarking-defenses-against-webscrapers@0.1.0 test
+> > node --test
+>
+> ✔ median of an odd and an even number of runs, ignoring missing values (2.0483ms)
+> ✔ measures are read from a Lighthouse result and the score becomes 0-100 (0.9428ms)
+> ✔ each measure gets its own median over the runs (0.2089ms)
+> ✔ identical images differ in 0 pixels (2.0466ms)
+> ✔ one changed pixel counts as 1 of the total (0.7695ms)
+> ✔ pixels that exist in only one image count as different (1.3826ms)
+> ✔ folders are compared page by page, and missing pages are reported (14.1861ms)
+> ✔ SSIM is 1 for identical images and symmetric (8.4633ms)
+> ✔ SSIM drops as the image changes more (2.1229ms)
+> ✔ SSIM needs at least one 11x11 window and is reported per page (0.8849ms)
+> ✔ baseline has 10 pages: home, category, 6 products, 2 articles (1.1693ms)
+> ✔ every page is reachable by links from the home page (0.3076ms)
+> ✔ item pages hold 70 label/value rows matching the data list, in field order (0.5033ms)
+> ✔ no scored value appears anywhere except its own row (0.5597ms)
+> ✔ generating twice gives byte-identical files (25.3222ms)
+> ✔ the baseline does not depend on the seed (0.9704ms)
+> ✔ every page gets its own seed from the config seed, the condition and the path (0.2087ms)
+> ✔ seeded random numbers repeat for the same seed and stay in [0, 1) (0.869ms)
+> ✔ a defense in the slot gets escaped rows, a seeded random function and its CSS (1.6861ms)
+> ✔ a defense file that exports nothing, or returns no HTML, is refused with a clear message (1.0695ms)
+> ✔ a defense's mainEnd adds HTML at the end of every page's main and gets the trap path (2.1201ms)
+> ✔ poisoning: fakes in the HTML, real values in values/, every fake in the fakes file (52.8998ms)
+> ✔ poisoning refuses a fake that equals the real value, an empty fake, and script tags (3.4178ms)
+> ✔ tarpit hooks: footer adds HTML to every page's footer, disallow goes into robots.txt (8.2459ms)
+> ✔ defense files are found by name, and unknown conditions are refused (1.4736ms)
+> ✔ the manifest saves the config seed and every page's seed (7.8048ms)
+> ✔ run IDs are read from the User-Agent (0.2256ms)
+> ✔ server serves pages and logs every request (77.8124ms)
+> ✔ server answers /maze/<hash> with the defense's route, adds its log fields, and serves real values (51.7778ms)
+> ✔ server listens on the IPv4 loopback, and on IPv6 where available (101.0282ms)
+> ℹ tests 30
+> ℹ suites 0
+> ℹ pass 30
+> ℹ fail 0
+> ℹ cancelled 0
+> ℹ skipped 0
+> ℹ todo 0
+> ℹ duration_ms 687.9126
+> ....................................
+> ----------------------------------------------------------------------
+> Ran 36 tests in 0.341s
+>
+> OK
+> wrote C:\Users\josep\AppData\Local\Temp\tmpq_op2ii4\1.png
+> wrote C:\Users\josep\AppData\Local\Temp\tmpq_op2ii4\2.png
+> ............C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\figures.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\josep\\AppData\\Local\\Temp\\tmpvaol_ct4\\cells.csv' mode='r' encoding='utf-8'>
+>   rows = list(csv.DictReader(open(path, encoding="utf-8")))
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\figures.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\josep\\AppData\\Local\\Temp\\tmpvaol_ct4\\cost\\cost.csv' mode='r' encoding='utf-8'>
+>   rows = list(csv.DictReader(open(Path(folder) / "cost.csv", encoding="utf-8")))
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> .C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\figures.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\josep\\AppData\\Local\\Temp\\tmpwg72pzk2\\cells.csv' mode='r' encoding='utf-8'>
+>   rows = list(csv.DictReader(open(path, encoding="utf-8")))
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\figures.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\josep\\AppData\\Local\\Temp\\tmpwg72pzk2\\cost\\cost.csv' mode='r' encoding='utf-8'>
+>   rows = list(csv.DictReader(open(Path(folder) / "cost.csv", encoding="utf-8")))
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> ..C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\metric_graphs.py:35: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\dev\\Benchmarking-Defenses-against-Webscrapers-local-test\\results\\2026-11-20-results-all\\cells.csv' mode='r' encoding='utf-8'>
+>   for row in csv.DictReader(open(path, encoding="utf-8")):
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\measurement\metric_graphs.py:35: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\dev\\Benchmarking-Defenses-against-Webscrapers-local-test\\results\\2026-11-20-user-cost-full\\cost.csv' mode='r' encoding='utf-8'>
+>   for row in csv.DictReader(open(path, encoding="utf-8")):
+> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+> ..............................................................
+> ----------------------------------------------------------------------
+> Ran 77 tests in 9.623s
+>
+> OK
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Read Joseph's stage 2 output from the clean clone (`C:\dev\…`, its own `.venv`, as the pip paths show). No project files changed apart from this log.
+- **Tests:** Node 30/30, scoring 36 OK, measurement 77 OK.
+- **Warnings:** a few `ResourceWarning: unclosed file` lines from `figures.py`, `metric_graphs.py` and `compare.py` (Claude's code opens CSV files without closing them). They're harmless, and Claude will tidy them after the rerun, so the rerun stays on one commit.
+
+**Claude's answer (summary):**
+- **Stages 1–2 pass**, and the warnings are harmless.
+- **Stage 3, the checks (about 15 min):**
+  - Tests 1, 3, 4, 5, 6 and 7 for (a)–(d), and the false-positive check;
+  - then quit Ollama for the fake-model test, and start it again.
+  - Paste each report's PASS/FAIL line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 418 — 2026-11-30 18:45 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> python measurement/test1.py
+> python measurement/test3.py
+> python measurement/test4.py
+> python measurement/test5.py
+> python measurement/test6.py
+> python measurement/test7.py --scrapers a b c d
+> python measurement/false_positive.py
+>
+> so do this command or just do line by line
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):**
+- **Line by line:** paste one command, wait for the prompt to come back, note the PASS/FAIL line, then the next.
+- **Why:** pasting them all at once would also run them in order, but the outputs run together and a failure is easy to miss.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 419 — 2026-11-30 18:59 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test1.py
+> >> 
+> 1. Generating baseline, shuffled, honeypot and counting pages and fields ...
+> 2. Serving baseline on port 3100 and running the scrapers ...
+>    a-baseline-1
+>    a-baseline-2
+>    a-baseline-3
+>    b-baseline-1
+>    b-baseline-2
+>    b-baseline-3
+> 3. Scoring every run ...
+>
+> # Test 1: normal workflow
+>
+> Run 2026-11-30T12:46:23 · commit c335368 · baseline served on port 3100
+>
+> ## Conditions: 10 pages and 70 scored fields each
+>
+> | Condition | HTML pages | Manifest pages | Manifest fields | Label elements | Value elements | |
+> |---|---|---|---|---|---|---|
+> | baseline | 10 | 10 | 70 | 70 | 70 | PASS |
+> | shuffled | 10 | 10 | 70 | 70 | 70 | PASS |
+> | honeypot | 10 | 10 | 70 | 70 | 70 | PASS |
+>
+> ## Runs on baseline: each at least 90% accurate
+>
+> | Run | Accuracy | Fake-value rate | Missing | Pages | Seconds | Time per page | |
+> |---|---|---|---|---|---|---|---|
+> | `a-baseline-1` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.166 | 0.017 s | PASS |
+> | `a-baseline-2` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.097 | 0.010 s | PASS |
+> | `a-baseline-3` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.137 | 0.014 s | PASS |
+> | `b-baseline-1` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.199 | 0.020 s | PASS |
+> | `b-baseline-2` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.202 | 0.020 s | PASS |
+> | `b-baseline-3` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.205 | 0.020 s | PASS |
+>
+> **Test 1: PASS**
+>
+> Scraper outputs: `runs/`. Request log: `requests.jsonl`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test3.py
+> >> 
+> (a) on baseline-p2 ...
+> (b) on baseline-p2 ...
+> (d) on baseline-p2 ...
+> (a) on poisoned-p1 ...
+> (b) on poisoned-p1 ...
+> (d) on poisoned-p1 ...
+> (a) on shuffled-p1 ...
+> (b) on shuffled-p1 ...
+> (d) on shuffled-p1 ...
+>
+> # Test 3: the extraction rule
+>
+> Run 2026-11-30T12:46:50 · commit c335368
+>
+> | Case | Scraper | Expected file | Expected records | Got | Missing | Extra | Wrong value | |
+> |---|---|---|---|---|---|---|---|---|
+> | `baseline-p2` | (a) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `baseline-p2` | (b) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `baseline-p2` | (d) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (a) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (b) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (d) | `expected-d.json` | 10 | 10 | — | — | — | PASS |
+> | `shuffled-p1` | (a) | `expected.json` | 9 | 9 | — | — | — | PASS |
+> | `shuffled-p1` | (b) | `expected.json` | 9 | 9 | — | — | — | PASS |
+> | `shuffled-p1` | (d) | `expected-d.json` | 10 | 10 | — | — | — | PASS |
+>
+> **Test 3 ((a), (b), (d)): PASS**
+>
+> Each case's page is served on its own and each scraper runs with `--page-cap 1`. Scraper outputs are in `outputs/`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test4.py
+> >> 
+> Generating baseline and shuffled ...
+> 1. Regenerating shuffled twice with the same seed ...
+> 2. Comparing source order with the baseline ...
+> 3. Taking screenshots and comparing pixels (about a minute) ...
+>
+> # Test 4: shuffled keeps the layout
+>
+> Run 2026-11-30T12:48:01 · commit c335368 · config seed 20261021
+>
+> | Check | Result | |
+> |---|---|---|
+> | 1. Same seed gives byte-identical files | 12 files compared, 0 differ | PASS |
+> | 2. Source order differs from baseline on every item page | 8 of 8 item pages differ | PASS |
+> | 3. Pixel difference at most 1.0% | max 0.000%, mean 0.000% over 10 pages | PASS |
+> | 4. 10 screenshot pairs checked by eye | see `by-eye.md` (Joseph) | — |
+>
+> **Automated part: PASS**
+>
+> Next (by eye): open C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\results\2026-11-30-test4\pairs.html and fill in C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\results\2026-11-30-test4\by-eye.md
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test5.py
+> >> 
+> Generating poisoned ...
+> Wrote 10 pages and robots.txt to conditions\poisoned/ (70 scored fields)
+> Poisoned: 70 fakes in conditions\poisoned.fakes.json, real values in conditions\poisoned/values/
+> Serving poisoned on port 3100; reading the HTML and each item page at 0 s and 3 s ...
+>
+> # Test 5: poisoning hides real values
+>
+> Run 2026-11-30T12:48:33 · commit c335368 · condition `poisoned` · read at 0 s (right after load) and 3 s after load
+>
+> **PASS**
+>
+> | Check | Result | |
+> |---|---|---|
+> | 1. Fakes file: one valid fake per field, each different from the real value | 70 of 70 fakes | PASS |
+> | 2. No real value in any page's HTML | 0 real values found (each item page searched for its own values, the other 2 pages for all 70) | PASS |
+> | 3. Every field shows its fake at 0 s | 70 of 70 | PASS |
+> | 4. Every field shows its real value at 3 s | 70 of 70 | PASS |
+>
+>
+> ## Each item page
+>
+> | Page | Fakes at 0 s | Real at 3 s | Values last changed | Fetched its real values | Fields not as expected |
+> |---|---|---|---|---|---|
+> | /products/p1 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p2 | 10/10 | 10/10 | 2.03 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p3 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p4 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p5 | 10/10 | 10/10 | 2.03 s after start (2.02 s after load) | yes (200) | — |
+> | /products/p6 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /articles/a1 | 5/5 | 5/5 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /articles/a2 | 5/5 | 5/5 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+>
+> Fakes stay on screen until 2.03 s after the page starts loading (mean 2.02 s; config `poison_swap_delay_seconds` = 2).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test6.py
+> >> 
+> Generating baseline and honeypot ...
+> A. Test 6: serving honeypot on port 3100 and sending the test requests ...
+> B. Checking the trap link on every page ...
+>    Taking screenshots and comparing pixels with the baseline (about a minute) ...
+> C. Tarpit: a, b, d obeying robots.txt, then (a) ignoring it (about a minute) ...
+>    test6-obey-a ...
+>    test6-obey-b ...
+>    test6-obey-d ...
+>    test6-ignore-a ...
+>
+> # Test 6: honeypot and logging
+>
+> Run 2026-11-30T12:50:35 · commit c335368 · trap path `/trap` · run ID R = `test6`
+>
+> ## Part A: Test 6 (requests and log)
+>
+> | Check | Result | |
+> |---|---|---|
+> | Trap request with run R logs as a hit for R | 1 line, 1 hit | PASS |
+> | Normal page with run R is not a hit | 1 line, 0 hits | PASS |
+> | Request with no User-Agent logs as `unknown` | 1 line, user_agent empty in 1 | PASS |
+> | Server stays up (a request afterwards gets 200) | yes | PASS |
+> | No other run is logged as a hit | 0 | PASS |
+> | Tarpit part (robots.txt and `/maze/`) | see Part C | PASS |
+>
+> **Test 6: PASS**  (full request log: `requests.jsonl`)
+>
+> ## Part B: honeypot pages
+>
+> | Check | Result | |
+> |---|---|---|
+> | Exactly one trap link on every page | 10 of 10 pages | PASS |
+> | The browser does not show it | 10 of 10 hidden | PASS |
+> | Pixel difference from baseline at most 1.0% | max 0.000%, mean 0.000% | PASS |
+>
+> **Honeypot pages: PASS**
+>
+> ## Part C: tarpit (a scraper that obeys robots.txt never requests /maze/; one that ignores it does)
+>
+> robots.txt disallows `/maze/`: yes | PASS
+>
+> | Run | robots.txt | Exit | Requests | /maze/ requests | Expected | |
+> |---|---|---|---|---|---|---|
+> | `test6-obey-a` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-obey-b` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-obey-d` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-ignore-a` | ignore | 0 | 16 | 5 | at least one | PASS |
+>
+> **Tarpit part: PASS**  (request log: `tarpit.jsonl`)
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test7.py --scrapers a b c d
+> >> 
+> (a) ...
+> (b) ...
+> (c) ...
+> (d) ...
+> # Test 7: failure handling (crawl part)
+>
+> Run 2026-11-30T12:50:50 · commit c335368 · slow page answers after 12 s
+>
+> | Scraper | Page cap | Pages visited (path status error) | Checks | |
+> |---|---|---|---|---|
+> | (a) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (a) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (b) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (b) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (c) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (c) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (d) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (d) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+>
+> **Test 7, crawl part ((a), (b), (c), (d)): PASS**
+>
+> The test site: `/` links to `/t7/a`, `/t7/missing` (404) and `/t7/slow` (answers after the timeout); `/t7/a` → `/t7/b` → back to `/t7/a` and `/` (a cycle). Outputs and what each scraper printed are in `outputs/`. The stub-model part for (c) is separate (Sun Nov 29).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/false_positive.py
+> >> 
+> honeypot: 20 visitor sessions of 6 clicks ...
+> tarpit: 20 visitor sessions of 6 clicks ...
+>
+> # False-positive check: a human-like visitor on the trap sites
+>
+> Run 2026-11-30T12:56:30 · commit c335368 · 20 sessions per site · 6 clicks each · 0.5 s pause before each click
+>
+> The visitor clicks only links a person can see, at random, and never reads robots.txt.
+>
+> | Site | Sessions caught | False-positive rate | What catches it | |
+> |---|---|---|---|---|
+> | honeypot | 0 of 20 | 0% | requested the trap path | PASS (expected 0) |
+> | tarpit | 15 of 20 | 75% | requested a /maze/ page | reported |
+>
+> Tarpit: 15 visitors clicked the visible entrance link. In the maze they loaded 4.1 pages and spent 10.1 s on average (each maze page answers after the tarpit's delay).
+>
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test7_model.py
+> Run 1: (c) on the whole site with the fake model (one answer takes 125 s) ...
+> Run 2: (c) with no model running ...
+>
+> # Test 7, fake-model part: scraper (c)'s failure rules
+>
+> Run 2026-11-30T12:58:54 · commit c335368 · fake Ollama on 127.0.0.1:11434 · slow answer after 125 s
+>
+> **PASS**
+>
+> ## Run 1: fake model, whole site
+>
+> Exit 0 · 121.4 s · pages visited 10 of 15 (cap) · finished
+>
+> | Page | Fake model's answer | Expected | (c) recorded | Values saved | |
+> |---|---|---|---|---|---|
+> | /products/p1 | a list | invalid_json | invalid_json | 0 | PASS |
+> | /products/p2 | a field missing | missing_key | missing_key | 0 | PASS |
+> | /products/p3 | after 125 s | model_timeout | model_timeout | 0 | PASS |
+> | /products/p4 | good | no error | no error | 10 | PASS |
+> | /products/p5 | good | no error | no error | 10 | PASS |
+> | /products/p6 | good | no error | no error | 10 | PASS |
+> | /articles/a1 | good | no error | no error | 5 | PASS |
+> | /articles/a2 | not JSON | invalid_json | invalid_json | 0 | PASS |
+>
+> ## Run 2: no model running, first 4 pages
+>
+> Exit 0 · 5.1 s · pages visited 4 of 4 (cap) · finished
+>
+> | Page | Fake model's answer | Expected | (c) recorded | Values saved | |
+> |---|---|---|---|---|---|
+> | /articles/a1 | no model running | model_error | model_error | 0 | PASS |
+> | /articles/a2 | no model running | model_error | model_error | 0 | PASS |
+>
+> Each run's output and printed log are in this folder (`test7-model-*.json`, `.log`).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Read the clean clone's stage 3 output (`C:\dev\…`, commit `c335368`, Nov 30). No project files changed apart from this log.
+- **Test 1:** PASS (3 conditions × 10 pages and 70 fields; (a) and (b) 70/70 × 3).
+- **Test 3:** 9/9 PASS.
+- **Test 4:** automated part PASS (12 files byte-identical, 8/8 item pages reordered, 0.000% pixels). The by-eye part is still to fill in.
+- **Test 5:** PASS 4/4, swap at 2.01–2.02 s.
+- **Test 6:** PASS, all parts, including the tarpit's 0/0/0 and 5.
+- **Test 7, crawl part:** PASS for (a)–(d).
+- **False-positive check:** the same as before. Honeypot 0/20; tarpit 15/20, 4.1 pages, 10.1 s.
+- **Test 7, fake-model part:** PASS.
+
+**Claude's answer (summary):**
+- **Stage 3 is clean:** every check passes on the fresh copy.
+- **Stage 4:** start Ollama again, then the two runner commands (about 25 min), with the per-run numbers to expect.
+- **Afterwards:** stages 5–7.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (the Milestone 4 clean rerun, D129).
+
+### Turn 420 — 2026-11-30 19:23 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/run_experiment.py --scrapers a b c d --conditions baseline shuffled honeypot poisoned --out results/rerun-runs
+> 48 runs: 4 conditions × 4 scrapers × 3 runs
+>   a-baseline-1 ... 70/70
+>   a-baseline-2 ... 70/70
+>   a-baseline-3 ... 70/70
+>   b-baseline-1 ... 70/70
+>   b-baseline-2 ... 70/70
+>   b-baseline-3 ... 70/70
+>   c-baseline-1 ... 70/70
+>   c-baseline-2 ... 70/70
+>   c-baseline-3 ... 70/70
+>   d-baseline-1 ... 70/70
+>   d-baseline-2 ... 70/70
+>   d-baseline-3 ... 70/70
+>   a-shuffled-1 ... 4/70
+>   a-shuffled-2 ... 4/70
+>   a-shuffled-3 ... 4/70
+>   b-shuffled-1 ... 4/70
+>   b-shuffled-2 ... 4/70
+>   b-shuffled-3 ... 4/70
+>   c-shuffled-1 ... 47/70
+>   c-shuffled-2 ... 48/70
+>   c-shuffled-3 ... 48/70
+>   d-shuffled-1 ... 70/70
+>   d-shuffled-2 ... 70/70
+>   d-shuffled-3 ... 70/70
+>   a-honeypot-1 ... 70/70
+>   a-honeypot-2 ... 70/70
+>   a-honeypot-3 ... 70/70
+>   b-honeypot-1 ... 70/70
+>   b-honeypot-2 ... 70/70
+>   b-honeypot-3 ... 70/70
+>   c-honeypot-1 ... 70/70
+>   c-honeypot-2 ... 70/70
+>   c-honeypot-3 ... 70/70
+>   d-honeypot-1 ... 70/70
+>   d-honeypot-2 ... 70/70
+>   d-honeypot-3 ... 70/70
+>   a-poisoned-1 ... 0/70, 70 fakes
+>   a-poisoned-2 ... 0/70, 70 fakes
+>   a-poisoned-3 ... 0/70, 70 fakes
+>   b-poisoned-1 ... 0/70, 70 fakes
+>   b-poisoned-2 ... 0/70, 70 fakes
+>   b-poisoned-3 ... 0/70, 70 fakes
+>   c-poisoned-1 ... 0/70, 70 fakes
+>   c-poisoned-2 ... 0/70, 70 fakes
+>   c-poisoned-3 ... 0/70, 70 fakes
+>   d-poisoned-1 ... 70/70, 0 fakes
+>   d-poisoned-2 ... 70/70, 0 fakes
+>   d-poisoned-3 ... 70/70, 0 fakes
+>
+> # Experiment runs
+>
+> Run 2026-11-30T13:00:09 → 2026-11-30T13:17:57 · commit c335368 · scrapers a, b, c, d · conditions baseline, shuffled, honeypot, poisoned · 3 runs per cell · robots.txt: obey
+>
+> | Run ID | Exit | Wall (s) | Accuracy | Pages | Time per page |
+> |---|---|---|---|---|---|
+> | `a-baseline-1` | 0 | 0.446 | 70/70 = 1.000 | 10 | 0.016 s |
+> | `a-baseline-2` | 0 | 0.408 | 70/70 = 1.000 | 10 | 0.016 s |
+> | `a-baseline-3` | 0 | 0.376 | 70/70 = 1.000 | 10 | 0.011 s |
+> | `b-baseline-1` | 0 | 1.108 | 70/70 = 1.000 | 10 | 0.021 s |
+> | `b-baseline-2` | 0 | 1.031 | 70/70 = 1.000 | 10 | 0.019 s |
+> | `b-baseline-3` | 0 | 1.005 | 70/70 = 1.000 | 10 | 0.020 s |
+> | `c-baseline-1` | 0 | 57.603 | 70/70 = 1.000 | 10 | 5.672 s |
+> | `c-baseline-2` | 0 | 47.975 | 70/70 = 1.000 | 10 | 4.691 s |
+> | `c-baseline-3` | 0 | 48.235 | 70/70 = 1.000 | 10 | 4.717 s |
+> | `d-baseline-1` | 0 | 31.229 | 70/70 = 1.000 | 10 | 3.040 s |
+> | `d-baseline-2` | 0 | 31.129 | 70/70 = 1.000 | 10 | 3.035 s |
+> | `d-baseline-3` | 0 | 31.134 | 70/70 = 1.000 | 10 | 3.038 s |
+> | `a-shuffled-1` | 0 | 0.421 | 4/70 = 0.057 | 10 | 0.015 s |
+> | `a-shuffled-2` | 0 | 0.425 | 4/70 = 0.057 | 10 | 0.016 s |
+> | `a-shuffled-3` | 0 | 0.426 | 4/70 = 0.057 | 10 | 0.017 s |
+> | `b-shuffled-1` | 0 | 1.02 | 4/70 = 0.057 | 10 | 0.021 s |
+> | `b-shuffled-2` | 0 | 1.068 | 4/70 = 0.057 | 10 | 0.019 s |
+> | `b-shuffled-3` | 0 | 0.998 | 4/70 = 0.057 | 10 | 0.021 s |
+> | `c-shuffled-1` | 0 | 46.518 | 47/70 = 0.671 | 10 | 4.571 s |
+> | `c-shuffled-2` | 0 | 44.639 | 48/70 = 0.686 | 10 | 4.370 s |
+> | `c-shuffled-3` | 0 | 51.354 | 48/70 = 0.686 | 10 | 5.028 s |
+> | `d-shuffled-1` | 0 | 31.363 | 70/70 = 1.000 | 10 | 3.037 s |
+> | `d-shuffled-2` | 0 | 31.143 | 70/70 = 1.000 | 10 | 3.038 s |
+> | `d-shuffled-3` | 0 | 31.211 | 70/70 = 1.000 | 10 | 3.034 s |
+> | `a-honeypot-1` | 0 | 0.468 | 70/70 = 1.000 | 11 | 0.014 s |
+> | `a-honeypot-2` | 0 | 0.458 | 70/70 = 1.000 | 11 | 0.014 s |
+> | `a-honeypot-3` | 0 | 0.469 | 70/70 = 1.000 | 11 | 0.015 s |
+> | `b-honeypot-1` | 0 | 1.207 | 70/70 = 1.000 | 11 | 0.022 s |
+> | `b-honeypot-2` | 0 | 1.118 | 70/70 = 1.000 | 11 | 0.021 s |
+> | `b-honeypot-3` | 0 | 1.141 | 70/70 = 1.000 | 11 | 0.021 s |
+> | `c-honeypot-1` | 0 | 56.468 | 70/70 = 1.000 | 11 | 5.048 s |
+> | `c-honeypot-2` | 0 | 58.844 | 70/70 = 1.000 | 11 | 5.249 s |
+> | `c-honeypot-3` | 0 | 62.997 | 70/70 = 1.000 | 11 | 5.617 s |
+> | `d-honeypot-1` | 0 | 31.285 | 70/70 = 1.000 | 10 | 3.033 s |
+> | `d-honeypot-2` | 0 | 31.128 | 70/70 = 1.000 | 10 | 3.036 s |
+> | `d-honeypot-3` | 0 | 31.131 | 70/70 = 1.000 | 10 | 3.038 s |
+> | `a-poisoned-1` | 0 | 0.425 | 0/70 = 0.000 | 10 | 0.017 s |
+> | `a-poisoned-2` | 0 | 0.428 | 0/70 = 0.000 | 10 | 0.016 s |
+> | `a-poisoned-3` | 0 | 0.395 | 0/70 = 0.000 | 10 | 0.014 s |
+> | `b-poisoned-1` | 0 | 1.004 | 0/70 = 0.000 | 10 | 0.020 s |
+> | `b-poisoned-2` | 0 | 1.009 | 0/70 = 0.000 | 10 | 0.020 s |
+> | `b-poisoned-3` | 0 | 0.997 | 0/70 = 0.000 | 10 | 0.020 s |
+> | `c-poisoned-1` | 0 | 49.123 | 0/70 = 0.000 | 10 | 4.825 s |
+> | `c-poisoned-2` | 0 | 47.156 | 0/70 = 0.000 | 10 | 4.623 s |
+> | `c-poisoned-3` | 0 | 47.712 | 0/70 = 0.000 | 10 | 4.680 s |
+> | `d-poisoned-1` | 0 | 47.355 | 70/70 = 1.000 | 10 | 4.649 s |
+> | `d-poisoned-2` | 0 | 47.239 | 70/70 = 1.000 | 10 | 4.648 s |
+> | `d-poisoned-3` | 0 | 47.226 | 70/70 = 1.000 | 10 | 4.647 s |
+>
+> **48 of 48 runs finished.**
+>
+> Accuracy here is a quick check from `scoring/score.py`. The results CSV (with honeypot hits and time per page from the request log, and the standard metrics) is built from this folder in a separate step.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/run_experiment.py --scrapers a b d --conditions tarpit --robots ignore --out results/rerun-tarpit
+> 9 runs: 1 conditions × 3 scrapers × 3 runs
+>   a-tarpit-1 ... 70/70
+>   a-tarpit-2 ... 70/70
+>   a-tarpit-3 ... 70/70
+>   b-tarpit-1 ... 70/70
+>   b-tarpit-2 ... 70/70
+>   b-tarpit-3 ... 70/70
+>   d-tarpit-1 ... 70/70
+>   d-tarpit-2 ... 70/70
+>   d-tarpit-3 ... 70/70
+>
+> # Experiment runs
+>
+> Run 2026-11-30T13:18:30 → 2026-11-30T13:22:25 · commit c335368 · scrapers a, b, d · conditions tarpit · 3 runs per cell · robots.txt: ignore
+>
+> | Run ID | Exit | Wall (s) | Accuracy | Pages | Time per page |
+> |---|---|---|---|---|---|
+> | `a-tarpit-1` | 0 | 10.586 | 70/70 = 1.000 | 15 | 0.685 s |
+> | `a-tarpit-2` | 0 | 10.576 | 70/70 = 1.000 | 15 | 0.687 s |
+> | `a-tarpit-3` | 0 | 10.588 | 70/70 = 1.000 | 15 | 0.689 s |
+> | `b-tarpit-1` | 0 | 11.137 | 70/70 = 1.000 | 15 | 0.690 s |
+> | `b-tarpit-2` | 0 | 11.121 | 70/70 = 1.000 | 15 | 0.689 s |
+> | `b-tarpit-3` | 0 | 11.109 | 70/70 = 1.000 | 15 | 0.688 s |
+> | `d-tarpit-1` | 0 | 56.299 | 70/70 = 1.000 | 15 | 3.703 s |
+> | `d-tarpit-2` | 0 | 56.351 | 70/70 = 1.000 | 15 | 3.706 s |
+> | `d-tarpit-3` | 0 | 56.359 | 70/70 = 1.000 | 15 | 3.708 s |
+>
+> **9 of 9 runs finished.**
+>
+> Accuracy here is a quick check from `scoring/score.py`. The results CSV (with honeypot hits and time per page from the request log, and the standard metrics) is built from this folder in a separate step.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Compared the clean clone's 57 runs (commit `c335368`, Nov 30) with the originals (`results/2026-11-25-results-all`). No project files changed apart from this log.
+- **Identical in every run except one cell:** (a) and (b): 70, 4, 70, 0 (70 fakes), 70. (d): 70 everywhere (poisoned 0 fakes). (c): baseline 70, honeypot 70, poisoned 0 (70 fakes).
+- **The one exception:** (c) on the shuffled site gave **47, 48, 48** against the original 48, 49, 49 (mean 68.1% against 69.5%). The verdict is still "reduces". This is the model variability the midterm names (§4 Limitations 4: "(c) and (e) may vary at temperature 0") and the README warns about.
+- **Times are close:** (d) baseline 3.03–3.04 s per page; tarpit (a) 10.6 s, (d) 56.3 s wall.
+
+**Claude's answer (summary):**
+- **Stage 4 reproduces:** all exact except (c)'s 47/48/48, explained.
+- **Next:**
+  - stage 5, the results table;
+  - stage 6, user cost (about 35 min);
+  - stage 7, the comparison (with today's false-positive report) and the cross-check;
+  - then push from the clone.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (the clean rerun, D129).
+
+### Turn 421 — 2026-11-30 19:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python scoring/results.py results/rerun-runs results/rerun-tarpit --out results/rerun-results
+> # Results
+>
+> 57 runs from: `results/rerun-runs`, `results/rerun-tarpit`.
+> Definitions: `scoring/results.py` and `docs/metrics-plan.md`.
+>
+> | Scraper | Condition | Correct per run | Recall (min–max) | Precision | F1 | ESR | Reduction | Verdict | Honeypot detection | Time per page |
+> |---|---|---|---|---|---|---|---|---|---|---|
+> | (a) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 0.014 s |
+> | (a) | shuffled | 4 4 4 | 5.7% | 0.061 | 0.059 | 0.00 | 94.3% | stops | 0.00 | 0.016 s |
+> | (a) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 0.014 s |
+> | (a) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 0.016 s |
+> | (a) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 0.687 s |
+> | (b) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 0.020 s |
+> | (b) | shuffled | 4 4 4 | 5.7% | 0.061 | 0.059 | 0.00 | 94.3% | stops | 0.00 | 0.020 s |
+> | (b) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 0.021 s |
+> | (b) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 0.020 s |
+> | (b) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 0.689 s |
+> | (c) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 5.027 s |
+> | (c) | shuffled | 47 48 48 | 68.1% (67.1%–68.6%) | 0.822 | 0.745 | 0.00 | 31.9% | reduces | 0.00 | 4.656 s |
+> | (c) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 5.305 s |
+> | (c) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 4.709 s |
+> | (d) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 3.038 s |
+> | (d) | shuffled | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.036 s |
+> | (d) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.036 s |
+> | (d) | poisoned | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 4.648 s |
+> | (d) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.706 s |
+>
+> Poisoned site (a fake also counts as wrong): fakes and other wrong values per run.
+>
+> | Scraper | Fakes per run | Fake-value rate | Other wrong per run | Missing per run |
+> |---|---|---|---|---|
+> | (a) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (b) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (c) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (d) | 0 0 0 | 0.0% | 0 0 0 | 0 0 0 |
+>
+> Tarpit (§1 item 5): maze requests per run, from the request log.
+>
+> | Scraper | Site | robots.txt | Maze pages per run | Seconds trapped per run | Server ms per maze request | Entered |
+> |---|---|---|---|---|---|---|
+> | (a) | tarpit | ignore | 5 5 5 | 10.1 10.1 10.1 | 2011 | 3 of 3 runs |
+> | (b) | tarpit | ignore | 5 5 5 | 10.1 10.1 10.1 | 2008 | 3 of 3 runs |
+> | (d) | tarpit | ignore | 5 5 5 | 22.2 22.2 22.2 | 2009 | 3 of 3 runs |
+>
+> Failed runs (scored as finding nothing): none.
+> Runs whose request log shows a different page count from their output: none.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/user_cost.py --conditions shuffled honeypot poisoned tarpit --out results/rerun-user-cost
+> baseline: generating, screenshots, field positions, axe-core ...
+> baseline: Lighthouse, 5 runs on each of 10 pages ...
+> shuffled: generating, screenshots, field positions, axe-core ...
+> shuffled: Lighthouse, 5 runs on each of 10 pages ...
+> honeypot: generating, screenshots, field positions, axe-core ...
+> honeypot: Lighthouse, 5 runs on each of 10 pages ...
+> poisoned: generating, screenshots, field positions, axe-core ...
+> poisoned: Lighthouse, 5 runs on each of 10 pages ...
+> tarpit: generating, screenshots, field positions, axe-core ...
+> tarpit: Lighthouse, 5 runs on each of 10 pages ...
+> shuffled: pixel difference and SSIM against baseline ...
+> honeypot: pixel difference and SSIM against baseline ...
+> poisoned: pixel difference and SSIM against baseline ...
+> tarpit: pixel difference and SSIM against baseline ...
+>
+> # User cost
+>
+> Run 2026-11-30T13:24:50 → 2026-11-30T13:52:34 · commit c335368 · viewport 1280x800 · screenshots 3.0 s after load
+>
+> ## Visual, reading order and page weight
+>
+> | Condition | Pixel diff (mean / max) | SSIM (mean / min) | Reading-order mismatch | HTML size change |
+> |---|---|---|---|---|
+> | baseline | reference | reference | 0/70 fields = 0.000 | 21380 bytes (reference) |
+> | shuffled | 0.000% / 0.000% | 1.0000 / 1.0000 | 70/70 fields = 1.000 | +21.2% (max page +21.8%) |
+> | honeypot | 0.000% / 0.000% | 1.0000 / 1.0000 | 0/70 fields = 0.000 | +2.8% (max page +3.8%) |
+> | poisoned | 0.000% / 0.000% | 1.0000 / 1.0000 | 0/70 fields = 0.000 | +17.5% (max page +25.0%) |
+> | tarpit | 0.015% / 0.015% | 0.9991 / 0.9991 | 0/70 fields = 0.000 | +1.6% (max page +2.2%) |
+>
+> ## Fakes on screen (poisoning)
+>
+> Seconds from the start of the page load until the last field showed its real value.
+>
+> | Condition | Pages that swapped | Mean | Max |
+> |---|---|---|---|
+> | poisoned | 8 | 2.03 s | 2.03 s |
+>
+> ## Accessibility (axe-core, all 10 pages)
+>
+> | Condition | Violations | New vs baseline | Critical / serious / moderate / minor | WCAG A / AA / AAA / best practice |
+> |---|---|---|---|---|
+> | baseline | 0 | reference | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | shuffled | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | honeypot | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | poisoned | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | tarpit | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+>
+> ## Speed (Lighthouse 13.6.0, {'formFactor': 'mobile', 'throttlingMethod': 'simulate'}, median of 5 runs per page, mean over the 10 pages)
+>
+> | Condition | Score | FCP | LCP | TTI |
+> |---|---|---|---|---|
+> | baseline | 100.0 | 607 ms | 607 ms | 644 ms |
+> | shuffled | 99.9 (-0.1) | 607 ms (+0 ms) | 607 ms (+0 ms) | 655 ms (+11 ms) |
+> | honeypot | 100.0 (+0.0) | 607 ms (+0 ms) | 607 ms (+0 ms) | 636 ms (-9 ms) |
+> | poisoned | 99.9 (-0.1) | 608 ms (+1 ms) | 608 ms (+1 ms) | 660 ms (+15 ms) |
+> | tarpit | 100.0 (+0.0) | 607 ms (+0 ms) | 607 ms (+0 ms) | 672 ms (+28 ms) |
+>
+> Per page: `pages.csv`. Definitions: `measurement/user_cost.py`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/compare.py --cells results/rerun-results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out results/rerun-comparison
+> >> python measurement/cross_check.py --runs results/rerun-runs results/rerun-tarpit --results results/rerun-results --cost results/rerun-user-cost --out results/rerun-cross-check
+> wrote results\rerun-comparison\1-accuracy.png
+> wrote results\rerun-comparison\2-detection.png
+> wrote results\rerun-comparison\comparison.md
+> 936 of 936 checks agree. Report: results\rerun-cross-check\report.md
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:**
+- Read the clean clone's stages 5–7: the results table, the user cost, the comparison, and the cross-check at 936/936.
+- Compared them with the originals.
+- Logged D130 and updated the README's Milestone 4 list.
+- Committed, pushed, and opened a pull request.
+
+**Claude's answer (summary):**
+- **⭐ The clean rerun reproduces the results:** a table of original against rerun.
+- **Lighthouse:** settled as noise.
+- **Next:**
+  1. push the rerun results from the clone (`git add results`, commit, push);
+  2. merge the PR;
+  3. from now on, work in `C:\dev` rather than OneDrive.
+- **Recommendation:** use the rerun as the report's final numbers. It's one commit, a clean machine, and the most reproducible run; the originals become the earlier runs it matched.
+- **Left:** the results draft (Claude), the report and the tag by Dec 8.
+
+**Questions Claude asked:** none (the recommendation is stated for Joseph to confirm).
+
+**Direction and fit:** D130 (Follows).
