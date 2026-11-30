@@ -1,0 +1,16 @@
+{"timestamp":"2026-11-30T18:56:47.853Z","run_id":"test7-model-fake","path":"/robots.txt","status":200,"response_ms":7.246,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.306Z","run_id":"test7-model-fake","path":"/","status":200,"response_ms":2.167,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.343Z","run_id":"test7-model-fake","path":"/products/","status":200,"response_ms":1.495,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.359Z","run_id":"test7-model-fake","path":"/articles/a1","status":200,"response_ms":1.721,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.423Z","run_id":"test7-model-fake","path":"/articles/a2","status":200,"response_ms":1.983,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.471Z","run_id":"test7-model-fake","path":"/products/p1","status":200,"response_ms":1.484,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.523Z","run_id":"test7-model-fake","path":"/products/p2","status":200,"response_ms":1.513,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:56:48.574Z","run_id":"test7-model-fake","path":"/products/p3","status":200,"response_ms":1.548,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:58:48.660Z","run_id":"test7-model-fake","path":"/products/p4","status":200,"response_ms":2.267,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:58:48.710Z","run_id":"test7-model-fake","path":"/products/p5","status":200,"response_ms":2.275,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:58:48.766Z","run_id":"test7-model-fake","path":"/products/p6","status":200,"response_ms":1.458,"honeypot_hit":false,"user_agent":"run=test7-model-fake"}
+{"timestamp":"2026-11-30T18:58:49.637Z","run_id":"test7-model-none","path":"/robots.txt","status":200,"response_ms":1.35,"honeypot_hit":false,"user_agent":"run=test7-model-none"}
+{"timestamp":"2026-11-30T18:58:50.080Z","run_id":"test7-model-none","path":"/","status":200,"response_ms":1.331,"honeypot_hit":false,"user_agent":"run=test7-model-none"}
+{"timestamp":"2026-11-30T18:58:50.112Z","run_id":"test7-model-none","path":"/products/","status":200,"response_ms":1.377,"honeypot_hit":false,"user_agent":"run=test7-model-none"}
+{"timestamp":"2026-11-30T18:58:50.128Z","run_id":"test7-model-none","path":"/articles/a1","status":200,"response_ms":1.467,"honeypot_hit":false,"user_agent":"run=test7-model-none"}
+{"timestamp":"2026-11-30T18:58:52.231Z","run_id":"test7-model-none","path":"/articles/a2","status":200,"response_ms":1.405,"honeypot_hit":false,"user_agent":"run=test7-model-none"}

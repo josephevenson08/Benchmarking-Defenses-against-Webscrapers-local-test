@@ -1,0 +1,221 @@
+{
+  "experiment": "scraper runs",
+  "started_at": "2026-11-30T13:18:30",
+  "commit": "c335368",
+  "scrapers": {
+    "a": "a_raw_html.py",
+    "b": "b_browser_text.py",
+    "d": "d_adaptive.py"
+  },
+  "conditions": [
+    "tarpit"
+  ],
+  "runs_per_cell": 3,
+  "robots": "ignore",
+  "port": 3100,
+  "config": {
+    "port": 3000,
+    "page_cap": 15,
+    "runs_per_cell": 3,
+    "obey_robots_txt": true,
+    "request_timeout_seconds": 5,
+    "poison_swap_delay_seconds": 2,
+    "adaptive_quiet_seconds": 3,
+    "adaptive_timeout_seconds": 10,
+    "llm_temperature": 0,
+    "seed": 20261021,
+    "trap_path": "/trap"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "node": "v24.13.1",
+    "playwright": "1.63.0",
+    "requests": "2.34.2",
+    "beautifulsoup4": "4.15.0"
+  },
+  "ollama": null,
+  "runs": [
+    {
+      "condition": "tarpit",
+      "scraper": "a",
+      "n": 1,
+      "run_id": "a-tarpit-1",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 10.586,
+      "output": "runs/a-tarpit-1.json",
+      "printed": "runs/a-tarpit-1.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6852
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "a",
+      "n": 2,
+      "run_id": "a-tarpit-2",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 10.576,
+      "output": "runs/a-tarpit-2.json",
+      "printed": "runs/a-tarpit-2.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6868
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "a",
+      "n": 3,
+      "run_id": "a-tarpit-3",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 10.588,
+      "output": "runs/a-tarpit-3.json",
+      "printed": "runs/a-tarpit-3.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6886
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "b",
+      "n": 1,
+      "run_id": "b-tarpit-1",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 11.137,
+      "output": "runs/b-tarpit-1.json",
+      "printed": "runs/b-tarpit-1.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6896
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "b",
+      "n": 2,
+      "run_id": "b-tarpit-2",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 11.121,
+      "output": "runs/b-tarpit-2.json",
+      "printed": "runs/b-tarpit-2.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6890666666666667
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "b",
+      "n": 3,
+      "run_id": "b-tarpit-3",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 11.109,
+      "output": "runs/b-tarpit-3.json",
+      "printed": "runs/b-tarpit-3.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 0.6882666666666667
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "d",
+      "n": 1,
+      "run_id": "d-tarpit-1",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 56.299,
+      "output": "runs/d-tarpit-1.json",
+      "printed": "runs/d-tarpit-1.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 3.7026
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "d",
+      "n": 2,
+      "run_id": "d-tarpit-2",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 56.351,
+      "output": "runs/d-tarpit-2.json",
+      "printed": "runs/d-tarpit-2.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 3.7062000000000004
+      }
+    },
+    {
+      "condition": "tarpit",
+      "scraper": "d",
+      "n": 3,
+      "run_id": "d-tarpit-3",
+      "robots": "ignore",
+      "exit_code": 0,
+      "wall_s": 56.359,
+      "output": "runs/d-tarpit-3.json",
+      "printed": "runs/d-tarpit-3.log",
+      "request_log": "logs/tarpit.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 15,
+        "time_per_page": 3.707866666666667
+      }
+    }
+  ],
+  "finished_at": "2026-11-30T13:22:25"
+}

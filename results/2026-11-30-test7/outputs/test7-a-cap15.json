@@ -1,0 +1,39 @@
+{
+  "run": {
+    "run_id": "test7-a-cap15",
+    "scraper": "a",
+    "start_url": "http://127.0.0.1:63505/",
+    "page_cap": 15,
+    "obey_robots_txt": true,
+    "started_at": "2026-11-30T18:50:51.425664+00:00",
+    "seconds": 5.071
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "error": null
+    },
+    {
+      "path": "/t7/a",
+      "status": 200,
+      "error": null
+    },
+    {
+      "path": "/t7/missing",
+      "status": 404,
+      "error": null
+    },
+    {
+      "path": "/t7/slow",
+      "status": null,
+      "error": "timeout"
+    },
+    {
+      "path": "/t7/b",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "records": []
+}

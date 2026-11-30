@@ -1,0 +1,8 @@
+http://127.0.0.1:62475/ 3 run=test7-d-cap3 ['http://127.0.0.1:62475/']
+200 http://127.0.0.1:62475/
+page quiet after 3002 ms http://127.0.0.1:62475/
+200 http://127.0.0.1:62475/t7/a
+page quiet after 3011 ms http://127.0.0.1:62475/t7/a
+404 http://127.0.0.1:62475/t7/missing
+page quiet after 3016 ms http://127.0.0.1:62475/t7/missing
+0 records written to C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\results\2026-11-30-test7\outputs\test7-d-cap3.json

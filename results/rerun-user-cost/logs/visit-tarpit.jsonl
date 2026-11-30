@@ -1,0 +1,10 @@
+{"timestamp":"2026-11-30T19:46:52.712Z","run_id":"user-cost","path":"/","status":200,"response_ms":6.832,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:46:55.942Z","run_id":"user-cost","path":"/products/","status":200,"response_ms":1.726,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:46:59.132Z","run_id":"user-cost","path":"/products/p1","status":200,"response_ms":1.77,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:02.342Z","run_id":"user-cost","path":"/products/p2","status":200,"response_ms":1.729,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:05.543Z","run_id":"user-cost","path":"/products/p3","status":200,"response_ms":1.811,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:08.740Z","run_id":"user-cost","path":"/products/p4","status":200,"response_ms":1.686,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:11.941Z","run_id":"user-cost","path":"/products/p5","status":200,"response_ms":1.525,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:15.137Z","run_id":"user-cost","path":"/products/p6","status":200,"response_ms":1.458,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:18.342Z","run_id":"user-cost","path":"/articles/a1","status":200,"response_ms":1.821,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}
+{"timestamp":"2026-11-30T19:47:21.532Z","run_id":"user-cost","path":"/articles/a2","status":200,"response_ms":1.636,"honeypot_hit":false,"user_agent":"bench-user-cost (run=user-cost)"}

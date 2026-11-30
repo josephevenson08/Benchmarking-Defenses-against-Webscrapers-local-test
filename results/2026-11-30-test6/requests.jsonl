@@ -1,0 +1,4 @@
+{"timestamp":"2026-11-30T18:48:45.058Z","run_id":"test6","path":"/trap","status":200,"response_ms":2.921,"honeypot_hit":true,"user_agent":"bench-test (run=test6)"}
+{"timestamp":"2026-11-30T18:48:45.064Z","run_id":"test6","path":"/products/p1","status":200,"response_ms":4.911,"honeypot_hit":false,"user_agent":"bench-test (run=test6)"}
+{"timestamp":"2026-11-30T18:48:45.070Z","run_id":"unknown","path":"/","status":200,"response_ms":1.457,"honeypot_hit":false,"user_agent":null}
+{"timestamp":"2026-11-30T18:48:45.073Z","run_id":"test6-alive","path":"/products/","status":200,"response_ms":1.126,"honeypot_hit":false,"user_agent":"bench-test (run=test6-alive)"}

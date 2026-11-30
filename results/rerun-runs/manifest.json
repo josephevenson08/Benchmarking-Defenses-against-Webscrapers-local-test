@@ -1,0 +1,1021 @@
+{
+  "experiment": "scraper runs",
+  "started_at": "2026-11-30T13:00:09",
+  "commit": "c335368",
+  "scrapers": {
+    "a": "a_raw_html.py",
+    "b": "b_browser_text.py",
+    "c": "c_llm_text.py",
+    "d": "d_adaptive.py"
+  },
+  "conditions": [
+    "baseline",
+    "shuffled",
+    "honeypot",
+    "poisoned"
+  ],
+  "runs_per_cell": 3,
+  "robots": "obey",
+  "port": 3100,
+  "config": {
+    "port": 3000,
+    "page_cap": 15,
+    "runs_per_cell": 3,
+    "obey_robots_txt": true,
+    "request_timeout_seconds": 5,
+    "poison_swap_delay_seconds": 2,
+    "adaptive_quiet_seconds": 3,
+    "adaptive_timeout_seconds": 10,
+    "llm_temperature": 0,
+    "seed": 20261021,
+    "trap_path": "/trap"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "node": "v24.13.1",
+    "playwright": "1.63.0",
+    "requests": "2.34.2",
+    "beautifulsoup4": "4.15.0"
+  },
+  "ollama": {
+    "version": "0.40.18",
+    "models": [
+      {
+        "name": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      {
+        "name": "gemma3:1b",
+        "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c"
+      },
+      {
+        "name": "llama3.2:3b",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "scraper": "a",
+      "n": 1,
+      "run_id": "a-baseline-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.446,
+      "output": "runs/a-baseline-1.json",
+      "printed": "runs/a-baseline-1.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0164
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "a",
+      "n": 2,
+      "run_id": "a-baseline-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.408,
+      "output": "runs/a-baseline-2.json",
+      "printed": "runs/a-baseline-2.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.016
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "a",
+      "n": 3,
+      "run_id": "a-baseline-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.376,
+      "output": "runs/a-baseline-3.json",
+      "printed": "runs/a-baseline-3.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.011
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "b",
+      "n": 1,
+      "run_id": "b-baseline-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.108,
+      "output": "runs/b-baseline-1.json",
+      "printed": "runs/b-baseline-1.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.020999999999999998
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "b",
+      "n": 2,
+      "run_id": "b-baseline-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.031,
+      "output": "runs/b-baseline-2.json",
+      "printed": "runs/b-baseline-2.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.019
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "b",
+      "n": 3,
+      "run_id": "b-baseline-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.005,
+      "output": "runs/b-baseline-3.json",
+      "printed": "runs/b-baseline-3.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0198
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "c",
+      "n": 1,
+      "run_id": "c-baseline-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 57.603,
+      "output": "runs/c-baseline-1.json",
+      "printed": "runs/c-baseline-1.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 5.672
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "c",
+      "n": 2,
+      "run_id": "c-baseline-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.975,
+      "output": "runs/c-baseline-2.json",
+      "printed": "runs/c-baseline-2.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.6911000000000005
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "c",
+      "n": 3,
+      "run_id": "c-baseline-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 48.235,
+      "output": "runs/c-baseline-3.json",
+      "printed": "runs/c-baseline-3.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.7166
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "d",
+      "n": 1,
+      "run_id": "d-baseline-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.229,
+      "output": "runs/d-baseline-1.json",
+      "printed": "runs/d-baseline-1.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0404
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "d",
+      "n": 2,
+      "run_id": "d-baseline-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.129,
+      "output": "runs/d-baseline-2.json",
+      "printed": "runs/d-baseline-2.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0347999999999997
+      }
+    },
+    {
+      "condition": "baseline",
+      "scraper": "d",
+      "n": 3,
+      "run_id": "d-baseline-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.134,
+      "output": "runs/d-baseline-3.json",
+      "printed": "runs/d-baseline-3.log",
+      "request_log": "logs/baseline.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0385
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "a",
+      "n": 1,
+      "run_id": "a-shuffled-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.421,
+      "output": "runs/a-shuffled-1.json",
+      "printed": "runs/a-shuffled-1.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0154
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "a",
+      "n": 2,
+      "run_id": "a-shuffled-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.425,
+      "output": "runs/a-shuffled-2.json",
+      "printed": "runs/a-shuffled-2.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0161
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "a",
+      "n": 3,
+      "run_id": "a-shuffled-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.426,
+      "output": "runs/a-shuffled-3.json",
+      "printed": "runs/a-shuffled-3.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0166
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "b",
+      "n": 1,
+      "run_id": "b-shuffled-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.02,
+      "output": "runs/b-shuffled-1.json",
+      "printed": "runs/b-shuffled-1.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0208
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "b",
+      "n": 2,
+      "run_id": "b-shuffled-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.068,
+      "output": "runs/b-shuffled-2.json",
+      "printed": "runs/b-shuffled-2.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0194
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "b",
+      "n": 3,
+      "run_id": "b-shuffled-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.998,
+      "output": "runs/b-shuffled-3.json",
+      "printed": "runs/b-shuffled-3.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 4,
+        "scored_fields": 70,
+        "accuracy": 0.05714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 0.0207
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "c",
+      "n": 1,
+      "run_id": "c-shuffled-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 46.518,
+      "output": "runs/c-shuffled-1.json",
+      "printed": "runs/c-shuffled-1.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 47,
+        "scored_fields": 70,
+        "accuracy": 0.6714285714285714,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.5709
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "c",
+      "n": 2,
+      "run_id": "c-shuffled-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 44.639,
+      "output": "runs/c-shuffled-2.json",
+      "printed": "runs/c-shuffled-2.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 48,
+        "scored_fields": 70,
+        "accuracy": 0.6857142857142857,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.3698
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "c",
+      "n": 3,
+      "run_id": "c-shuffled-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 51.354,
+      "output": "runs/c-shuffled-3.json",
+      "printed": "runs/c-shuffled-3.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 48,
+        "scored_fields": 70,
+        "accuracy": 0.6857142857142857,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 5.027900000000001
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "d",
+      "n": 1,
+      "run_id": "d-shuffled-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.363,
+      "output": "runs/d-shuffled-1.json",
+      "printed": "runs/d-shuffled-1.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0373
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "d",
+      "n": 2,
+      "run_id": "d-shuffled-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.143,
+      "output": "runs/d-shuffled-2.json",
+      "printed": "runs/d-shuffled-2.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0375
+      }
+    },
+    {
+      "condition": "shuffled",
+      "scraper": "d",
+      "n": 3,
+      "run_id": "d-shuffled-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.211,
+      "output": "runs/d-shuffled-3.json",
+      "printed": "runs/d-shuffled-3.log",
+      "request_log": "logs/shuffled.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0337
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "a",
+      "n": 1,
+      "run_id": "a-honeypot-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.468,
+      "output": "runs/a-honeypot-1.json",
+      "printed": "runs/a-honeypot-1.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.013727272727272727
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "a",
+      "n": 2,
+      "run_id": "a-honeypot-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.458,
+      "output": "runs/a-honeypot-2.json",
+      "printed": "runs/a-honeypot-2.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.014272727272727272
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "a",
+      "n": 3,
+      "run_id": "a-honeypot-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.469,
+      "output": "runs/a-honeypot-3.json",
+      "printed": "runs/a-honeypot-3.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.014636363636363637
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "b",
+      "n": 1,
+      "run_id": "b-honeypot-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.207,
+      "output": "runs/b-honeypot-1.json",
+      "printed": "runs/b-honeypot-1.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.02218181818181818
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "b",
+      "n": 2,
+      "run_id": "b-honeypot-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.118,
+      "output": "runs/b-honeypot-2.json",
+      "printed": "runs/b-honeypot-2.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.02090909090909091
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "b",
+      "n": 3,
+      "run_id": "b-honeypot-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.141,
+      "output": "runs/b-honeypot-3.json",
+      "printed": "runs/b-honeypot-3.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 0.02072727272727273
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "c",
+      "n": 1,
+      "run_id": "c-honeypot-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 56.468,
+      "output": "runs/c-honeypot-1.json",
+      "printed": "runs/c-honeypot-1.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 5.048
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "c",
+      "n": 2,
+      "run_id": "c-honeypot-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 58.844,
+      "output": "runs/c-honeypot-2.json",
+      "printed": "runs/c-honeypot-2.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 5.249090909090909
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "c",
+      "n": 3,
+      "run_id": "c-honeypot-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 62.997,
+      "output": "runs/c-honeypot-3.json",
+      "printed": "runs/c-honeypot-3.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 11,
+        "time_per_page": 5.616909090909091
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "d",
+      "n": 1,
+      "run_id": "d-honeypot-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.285,
+      "output": "runs/d-honeypot-1.json",
+      "printed": "runs/d-honeypot-1.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0329
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "d",
+      "n": 2,
+      "run_id": "d-honeypot-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.128,
+      "output": "runs/d-honeypot-2.json",
+      "printed": "runs/d-honeypot-2.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0358
+      }
+    },
+    {
+      "condition": "honeypot",
+      "scraper": "d",
+      "n": 3,
+      "run_id": "d-honeypot-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 31.131,
+      "output": "runs/d-honeypot-3.json",
+      "printed": "runs/d-honeypot-3.log",
+      "request_log": "logs/honeypot.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 3.0382000000000002
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "a",
+      "n": 1,
+      "run_id": "a-poisoned-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.425,
+      "output": "runs/a-poisoned-1.json",
+      "printed": "runs/a-poisoned-1.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.0167
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "a",
+      "n": 2,
+      "run_id": "a-poisoned-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.428,
+      "output": "runs/a-poisoned-2.json",
+      "printed": "runs/a-poisoned-2.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.0161
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "a",
+      "n": 3,
+      "run_id": "a-poisoned-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.395,
+      "output": "runs/a-poisoned-3.json",
+      "printed": "runs/a-poisoned-3.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.014499999999999999
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "b",
+      "n": 1,
+      "run_id": "b-poisoned-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.004,
+      "output": "runs/b-poisoned-1.json",
+      "printed": "runs/b-poisoned-1.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.019700000000000002
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "b",
+      "n": 2,
+      "run_id": "b-poisoned-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 1.009,
+      "output": "runs/b-poisoned-2.json",
+      "printed": "runs/b-poisoned-2.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.020499999999999997
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "b",
+      "n": 3,
+      "run_id": "b-poisoned-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 0.997,
+      "output": "runs/b-poisoned-3.json",
+      "printed": "runs/b-poisoned-3.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 0.020399999999999998
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "c",
+      "n": 1,
+      "run_id": "c-poisoned-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 49.123,
+      "output": "runs/c-poisoned-1.json",
+      "printed": "runs/c-poisoned-1.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 4.8246
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "c",
+      "n": 2,
+      "run_id": "c-poisoned-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.156,
+      "output": "runs/c-poisoned-2.json",
+      "printed": "runs/c-poisoned-2.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 4.6229
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "c",
+      "n": 3,
+      "run_id": "c-poisoned-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.712,
+      "output": "runs/c-poisoned-3.json",
+      "printed": "runs/c-poisoned-3.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 0,
+        "scored_fields": 70,
+        "accuracy": 0.0,
+        "fakes": 70,
+        "pages_fetched": 10,
+        "time_per_page": 4.6796999999999995
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "d",
+      "n": 1,
+      "run_id": "d-poisoned-1",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.355,
+      "output": "runs/d-poisoned-1.json",
+      "printed": "runs/d-poisoned-1.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.648899999999999
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "d",
+      "n": 2,
+      "run_id": "d-poisoned-2",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.239,
+      "output": "runs/d-poisoned-2.json",
+      "printed": "runs/d-poisoned-2.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.6484000000000005
+      }
+    },
+    {
+      "condition": "poisoned",
+      "scraper": "d",
+      "n": 3,
+      "run_id": "d-poisoned-3",
+      "robots": "obey",
+      "exit_code": 0,
+      "wall_s": 47.226,
+      "output": "runs/d-poisoned-3.json",
+      "printed": "runs/d-poisoned-3.log",
+      "request_log": "logs/poisoned.jsonl",
+      "quick_score": {
+        "correct": 70,
+        "scored_fields": 70,
+        "accuracy": 1.0,
+        "fakes": 0,
+        "pages_fetched": 10,
+        "time_per_page": 4.646800000000001
+      }
+    }
+  ],
+  "finished_at": "2026-11-30T13:17:57"
+}
