@@ -770,6 +770,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J425 | 425 | ok see you next time | Session end; PR for the last two log entries; next: the report draft |
 | J426 | 426 | what are my measurements now for the project | The three measures (accuracy, detection rate, cost to visitors) with the final rerun numbers |
 | J427 | 427 | are these good measurements to have? | Yes, with caveats: why they fit, five weaknesses to state, how to present them |
+| J428 | 428 | ok for the measurements put it in a html table to add onto my page | An HTML fragment with the three measurement tables, to paste before `</body>` |
 
 ### Questions from Claude
 
@@ -19807,3 +19808,22 @@ Also: the other metrics are still computed for the later comparison with publish
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (D118 stands; the presentation suggestions go into the report draft).
+
+### Turn 428 — 2026-11-30 21:19 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok for the measurements put it in a html table to add onto my page
+
+**What Claude did:** No project files changed apart from this log. The HTML was given in the chat to paste into Joseph's scrum page (Turn 424).
+
+**Claude's answer (summary):** an HTML fragment to paste just before `</body>` of the Nov 30 page, reusing its styles. It has three measurement tables from the clean rerun:
+1. accuracy by scraper and site;
+2. detection rate for the honeypot and the tarpit, plus a small table of false positives and the tarpit's time wasted;
+3. cost to visitors.
+
+Each table has a one-line explanation, with a short caveat line at the end.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
