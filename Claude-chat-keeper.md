@@ -741,6 +741,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J410 | 410 | and can you tell me what ive done since last monday? | Day-by-day list, Nov 23–29, with Claude's parts marked, in the scrum-report style |
 | J411 | 411 | put it into a table thats simple | The week since Monday as one simple table |
 | J412 | 412 | ok make one big table of stuff i did this past week, and then whats left to do, simple | One table: done this week, then what's left with dates |
+| J413 | 413 | put it all in html so i can copy it to a notepad | The table as plain HTML in a code block |
 
 ### Questions from Claude
 
@@ -18785,6 +18786,20 @@ Plus a one-line summary.
 **Claude's answer (summary):** one simple table, with columns for when, the task, the result and the status:
 - **Done this week:** poisoning, Test 5, the poisoned runs, poisoning's cost, the metrics cut to three, the tarpit, Test 6, the tarpit runs, cost for all four defenses, the 57-run recount, the false-positive check, Test 3, Test 7's fake model, Milestone 3, (e) dropped, the README rerun steps;
 - **Left:** the clean rerun, the results draft (Claude), report writing, telling the instructor about AI use, the PDF and tag by Dec 8, the deadline Dec 10.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 413 — 2026-11-30 18:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> put it all in html so i can copy it to a notepad
+
+**What Claude did:** No project files changed apart from this log. The HTML was given in the chat, not published as a page, since Joseph wanted text to copy.
+
+**Claude's answer (summary):** Turn 412's done-and-left table as one self-contained HTML document (a table with simple inline CSS and two status colours), in a code block to copy into Notepad and save as `.html`.
 
 **Questions Claude asked:** none.
 
