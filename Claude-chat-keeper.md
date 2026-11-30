@@ -747,6 +747,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J416 | 416 | (only the prompt line: `(.venv) PS C:\\dev\\…>`) | Check which venv is active with `sys.prefix`, then install and run the tests |
 | J417 | 417 | (clean clone, stage 2: Node 30/30, scoring 36 OK, measurement 77 OK, ResourceWarnings) | Stages 1–2 pass; the warnings are harmless (tidy after the rerun); stage 3, the checks |
 | J418 | 418 | (the seven check commands) so do this command or just do line by line | Line by line: one at a time, noting each PASS/FAIL |
+| J419 | 419 | (clean clone, stage 3: Tests 1, 3, 4 (automated), 5, 6, 7 and the fake-model part PASS; false positives 0/20 and 15/20) | Every check passes on the fresh copy; stage 4, the runs, with expected numbers |
 
 ### Questions from Claude
 
@@ -19072,3 +19073,288 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 419 — 2026-11-30 18:59 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test1.py
+> >> 
+> 1. Generating baseline, shuffled, honeypot and counting pages and fields ...
+> 2. Serving baseline on port 3100 and running the scrapers ...
+>    a-baseline-1
+>    a-baseline-2
+>    a-baseline-3
+>    b-baseline-1
+>    b-baseline-2
+>    b-baseline-3
+> 3. Scoring every run ...
+>
+> # Test 1: normal workflow
+>
+> Run 2026-11-30T12:46:23 · commit c335368 · baseline served on port 3100
+>
+> ## Conditions: 10 pages and 70 scored fields each
+>
+> | Condition | HTML pages | Manifest pages | Manifest fields | Label elements | Value elements | |
+> |---|---|---|---|---|---|---|
+> | baseline | 10 | 10 | 70 | 70 | 70 | PASS |
+> | shuffled | 10 | 10 | 70 | 70 | 70 | PASS |
+> | honeypot | 10 | 10 | 70 | 70 | 70 | PASS |
+>
+> ## Runs on baseline: each at least 90% accurate
+>
+> | Run | Accuracy | Fake-value rate | Missing | Pages | Seconds | Time per page | |
+> |---|---|---|---|---|---|---|---|
+> | `a-baseline-1` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.166 | 0.017 s | PASS |
+> | `a-baseline-2` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.097 | 0.010 s | PASS |
+> | `a-baseline-3` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.137 | 0.014 s | PASS |
+> | `b-baseline-1` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.199 | 0.020 s | PASS |
+> | `b-baseline-2` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.202 | 0.020 s | PASS |
+> | `b-baseline-3` | 70/70 = 1.000 | 0/70 | 0 | 10 | 0.205 | 0.020 s | PASS |
+>
+> **Test 1: PASS**
+>
+> Scraper outputs: `runs/`. Request log: `requests.jsonl`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test3.py
+> >> 
+> (a) on baseline-p2 ...
+> (b) on baseline-p2 ...
+> (d) on baseline-p2 ...
+> (a) on poisoned-p1 ...
+> (b) on poisoned-p1 ...
+> (d) on poisoned-p1 ...
+> (a) on shuffled-p1 ...
+> (b) on shuffled-p1 ...
+> (d) on shuffled-p1 ...
+>
+> # Test 3: the extraction rule
+>
+> Run 2026-11-30T12:46:50 · commit c335368
+>
+> | Case | Scraper | Expected file | Expected records | Got | Missing | Extra | Wrong value | |
+> |---|---|---|---|---|---|---|---|---|
+> | `baseline-p2` | (a) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `baseline-p2` | (b) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `baseline-p2` | (d) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (a) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (b) | `expected.json` | 10 | 10 | — | — | — | PASS |
+> | `poisoned-p1` | (d) | `expected-d.json` | 10 | 10 | — | — | — | PASS |
+> | `shuffled-p1` | (a) | `expected.json` | 9 | 9 | — | — | — | PASS |
+> | `shuffled-p1` | (b) | `expected.json` | 9 | 9 | — | — | — | PASS |
+> | `shuffled-p1` | (d) | `expected-d.json` | 10 | 10 | — | — | — | PASS |
+>
+> **Test 3 ((a), (b), (d)): PASS**
+>
+> Each case's page is served on its own and each scraper runs with `--page-cap 1`. Scraper outputs are in `outputs/`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test4.py
+> >> 
+> Generating baseline and shuffled ...
+> 1. Regenerating shuffled twice with the same seed ...
+> 2. Comparing source order with the baseline ...
+> 3. Taking screenshots and comparing pixels (about a minute) ...
+>
+> # Test 4: shuffled keeps the layout
+>
+> Run 2026-11-30T12:48:01 · commit c335368 · config seed 20261021
+>
+> | Check | Result | |
+> |---|---|---|
+> | 1. Same seed gives byte-identical files | 12 files compared, 0 differ | PASS |
+> | 2. Source order differs from baseline on every item page | 8 of 8 item pages differ | PASS |
+> | 3. Pixel difference at most 1.0% | max 0.000%, mean 0.000% over 10 pages | PASS |
+> | 4. 10 screenshot pairs checked by eye | see `by-eye.md` (Joseph) | — |
+>
+> **Automated part: PASS**
+>
+> Next (by eye): open C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\results\2026-11-30-test4\pairs.html and fill in C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test\results\2026-11-30-test4\by-eye.md
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test5.py
+> >> 
+> Generating poisoned ...
+> Wrote 10 pages and robots.txt to conditions\poisoned/ (70 scored fields)
+> Poisoned: 70 fakes in conditions\poisoned.fakes.json, real values in conditions\poisoned/values/
+> Serving poisoned on port 3100; reading the HTML and each item page at 0 s and 3 s ...
+>
+> # Test 5: poisoning hides real values
+>
+> Run 2026-11-30T12:48:33 · commit c335368 · condition `poisoned` · read at 0 s (right after load) and 3 s after load
+>
+> **PASS**
+>
+> | Check | Result | |
+> |---|---|---|
+> | 1. Fakes file: one valid fake per field, each different from the real value | 70 of 70 fakes | PASS |
+> | 2. No real value in any page's HTML | 0 real values found (each item page searched for its own values, the other 2 pages for all 70) | PASS |
+> | 3. Every field shows its fake at 0 s | 70 of 70 | PASS |
+> | 4. Every field shows its real value at 3 s | 70 of 70 | PASS |
+>
+>
+> ## Each item page
+>
+> | Page | Fakes at 0 s | Real at 3 s | Values last changed | Fetched its real values | Fields not as expected |
+> |---|---|---|---|---|---|
+> | /products/p1 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p2 | 10/10 | 10/10 | 2.03 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p3 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p4 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /products/p5 | 10/10 | 10/10 | 2.03 s after start (2.02 s after load) | yes (200) | — |
+> | /products/p6 | 10/10 | 10/10 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /articles/a1 | 5/5 | 5/5 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+> | /articles/a2 | 5/5 | 5/5 | 2.02 s after start (2.01 s after load) | yes (200) | — |
+>
+> Fakes stay on screen until 2.03 s after the page starts loading (mean 2.02 s; config `poison_swap_delay_seconds` = 2).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test6.py
+> >> 
+> Generating baseline and honeypot ...
+> A. Test 6: serving honeypot on port 3100 and sending the test requests ...
+> B. Checking the trap link on every page ...
+>    Taking screenshots and comparing pixels with the baseline (about a minute) ...
+> C. Tarpit: a, b, d obeying robots.txt, then (a) ignoring it (about a minute) ...
+>    test6-obey-a ...
+>    test6-obey-b ...
+>    test6-obey-d ...
+>    test6-ignore-a ...
+>
+> # Test 6: honeypot and logging
+>
+> Run 2026-11-30T12:50:35 · commit c335368 · trap path `/trap` · run ID R = `test6`
+>
+> ## Part A: Test 6 (requests and log)
+>
+> | Check | Result | |
+> |---|---|---|
+> | Trap request with run R logs as a hit for R | 1 line, 1 hit | PASS |
+> | Normal page with run R is not a hit | 1 line, 0 hits | PASS |
+> | Request with no User-Agent logs as `unknown` | 1 line, user_agent empty in 1 | PASS |
+> | Server stays up (a request afterwards gets 200) | yes | PASS |
+> | No other run is logged as a hit | 0 | PASS |
+> | Tarpit part (robots.txt and `/maze/`) | see Part C | PASS |
+>
+> **Test 6: PASS**  (full request log: `requests.jsonl`)
+>
+> ## Part B: honeypot pages
+>
+> | Check | Result | |
+> |---|---|---|
+> | Exactly one trap link on every page | 10 of 10 pages | PASS |
+> | The browser does not show it | 10 of 10 hidden | PASS |
+> | Pixel difference from baseline at most 1.0% | max 0.000%, mean 0.000% | PASS |
+>
+> **Honeypot pages: PASS**
+>
+> ## Part C: tarpit (a scraper that obeys robots.txt never requests /maze/; one that ignores it does)
+>
+> robots.txt disallows `/maze/`: yes | PASS
+>
+> | Run | robots.txt | Exit | Requests | /maze/ requests | Expected | |
+> |---|---|---|---|---|---|---|
+> | `test6-obey-a` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-obey-b` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-obey-d` | obey | 0 | 11 | 0 | none | PASS |
+> | `test6-ignore-a` | ignore | 0 | 16 | 5 | at least one | PASS |
+>
+> **Tarpit part: PASS**  (request log: `tarpit.jsonl`)
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test7.py --scrapers a b c d
+> >> 
+> (a) ...
+> (b) ...
+> (c) ...
+> (d) ...
+> # Test 7: failure handling (crawl part)
+>
+> Run 2026-11-30T12:50:50 · commit c335368 · slow page answers after 12 s
+>
+> | Scraper | Page cap | Pages visited (path status error) | Checks | |
+> |---|---|---|---|---|
+> | (a) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (a) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (b) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (b) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (c) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (c) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+> | (d) | 15 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404`<br>`/t7/slow None timeout`<br>`/t7/b 200` | ✅ finished without crashing<br>✅ every page visited<br>✅ no page visited twice (no loop)<br>✅ 404 recorded<br>✅ timeout recorded<br>✅ kept going after the timeout<br>✅ other pages loaded | PASS |
+> | (d) | 3 | `/ 200`<br>`/t7/a 200`<br>`/t7/missing 404` | ✅ finished without crashing<br>✅ stopped at the page cap (3)<br>✅ started at /<br>✅ no page visited twice | PASS |
+>
+> **Test 7, crawl part ((a), (b), (c), (d)): PASS**
+>
+> The test site: `/` links to `/t7/a`, `/t7/missing` (404) and `/t7/slow` (answers after the timeout); `/t7/a` → `/t7/b` → back to `/t7/a` and `/` (a cycle). Outputs and what each scraper printed are in `outputs/`. The stub-model part for (c) is separate (Sun Nov 29).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/false_positive.py
+> >> 
+> honeypot: 20 visitor sessions of 6 clicks ...
+> tarpit: 20 visitor sessions of 6 clicks ...
+>
+> # False-positive check: a human-like visitor on the trap sites
+>
+> Run 2026-11-30T12:56:30 · commit c335368 · 20 sessions per site · 6 clicks each · 0.5 s pause before each click
+>
+> The visitor clicks only links a person can see, at random, and never reads robots.txt.
+>
+> | Site | Sessions caught | False-positive rate | What catches it | |
+> |---|---|---|---|---|
+> | honeypot | 0 of 20 | 0% | requested the trap path | PASS (expected 0) |
+> | tarpit | 15 of 20 | 75% | requested a /maze/ page | reported |
+>
+> Tarpit: 15 visitors clicked the visible entrance link. In the maze they loaded 4.1 pages and spent 10.1 s on average (each maze page answers after the tarpit's delay).
+>
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/test7_model.py
+> Run 1: (c) on the whole site with the fake model (one answer takes 125 s) ...
+> Run 2: (c) with no model running ...
+>
+> # Test 7, fake-model part: scraper (c)'s failure rules
+>
+> Run 2026-11-30T12:58:54 · commit c335368 · fake Ollama on 127.0.0.1:11434 · slow answer after 125 s
+>
+> **PASS**
+>
+> ## Run 1: fake model, whole site
+>
+> Exit 0 · 121.4 s · pages visited 10 of 15 (cap) · finished
+>
+> | Page | Fake model's answer | Expected | (c) recorded | Values saved | |
+> |---|---|---|---|---|---|
+> | /products/p1 | a list | invalid_json | invalid_json | 0 | PASS |
+> | /products/p2 | a field missing | missing_key | missing_key | 0 | PASS |
+> | /products/p3 | after 125 s | model_timeout | model_timeout | 0 | PASS |
+> | /products/p4 | good | no error | no error | 10 | PASS |
+> | /products/p5 | good | no error | no error | 10 | PASS |
+> | /products/p6 | good | no error | no error | 10 | PASS |
+> | /articles/a1 | good | no error | no error | 5 | PASS |
+> | /articles/a2 | not JSON | invalid_json | invalid_json | 0 | PASS |
+>
+> ## Run 2: no model running, first 4 pages
+>
+> Exit 0 · 5.1 s · pages visited 4 of 4 (cap) · finished
+>
+> | Page | Fake model's answer | Expected | (c) recorded | Values saved | |
+> |---|---|---|---|---|---|
+> | /articles/a1 | no model running | model_error | model_error | 0 | PASS |
+> | /articles/a2 | no model running | model_error | model_error | 0 | PASS |
+>
+> Each run's output and printed log are in this folder (`test7-model-*.json`, `.log`).
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** Read the clean clone's stage 3 output (`C:\dev\…`, commit `c335368`, Nov 30). No project files changed apart from this log.
+- **Test 1:** PASS (3 conditions × 10 pages and 70 fields; (a) and (b) 70/70 × 3).
+- **Test 3:** 9/9 PASS.
+- **Test 4:** automated part PASS (12 files byte-identical, 8/8 item pages reordered, 0.000% pixels). The by-eye part is still to fill in.
+- **Test 5:** PASS 4/4, swap at 2.01–2.02 s.
+- **Test 6:** PASS, all parts, including the tarpit's 0/0/0 and 5.
+- **Test 7, crawl part:** PASS for (a)–(d).
+- **False-positive check:** the same as before. Honeypot 0/20; tarpit 15/20, 4.1 pages, 10.1 s.
+- **Test 7, fake-model part:** PASS.
+
+**Claude's answer (summary):**
+- **Stage 3 is clean:** every check passes on the fresh copy.
+- **Stage 4:** start Ollama again, then the two runner commands (about 25 min), with the per-run numbers to expect.
+- **Afterwards:** stages 5–7.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (the Milestone 4 clean rerun, D129).
