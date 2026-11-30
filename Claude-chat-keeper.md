@@ -771,6 +771,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J426 | 426 | what are my measurements now for the project | The three measures (accuracy, detection rate, cost to visitors) with the final rerun numbers |
 | J427 | 427 | are these good measurements to have? | Yes, with caveats: why they fit, five weaknesses to state, how to present them |
 | J428 | 428 | ok for the measurements put it in a html table to add onto my page | An HTML fragment with the three measurement tables, to paste before `</body>` |
+| J429 | 429 | instead of putting the numbers in just list out the measurement and how i calculate it simply | HTML table: each measurement, how it's calculated, what it shows (no numbers) |
 
 ### Questions from Claude
 
@@ -19823,6 +19824,25 @@ Also: the other metrics are still computed for the later comparison with publish
 3. cost to visitors.
 
 Each table has a one-line explanation, with a short caveat line at the end.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 429 — 2026-11-30 21:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> instead of putting the numbers in just list out the measurement and how i calculate it simply
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** an HTML block, without numbers, listing each measurement, how it's calculated and what it shows:
+- accuracy, with its verdict rules;
+- detection rate, with the false-positive rate and the tarpit's time wasted;
+- cost to visitors: load-time change, reading order, fakes on screen.
+
+Each definition is taken from `scoring/results.py`, `measurement/false_positive.py` and `measurement/user_cost.py` (D118, D121, D123). It goes in place of the Turn 428 block.
 
 **Questions Claude asked:** none.
 
