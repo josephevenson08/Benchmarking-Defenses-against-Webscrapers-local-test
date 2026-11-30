@@ -488,10 +488,11 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Scraper (e): dropped at Cut-line 2 and reported as not done (D128): a vision model on the CPU-only laptop was too slow to fit before Dec 1; its parts of hypotheses 1 and 2 stay untested
 
 ### Milestone 4: Dec 2 – Dec 10
-- [ ] Remaining Ambitious runs (only if ready)
-- [ ] Final tables with the standard metrics, and the figure of protection against user cost
+- [x] Remaining Ambitious runs: none left; all four defenses and (a)–(d) ran by Nov 25; (e) dropped (D128)
+- [ ] Final tables and figures for the report: the three measures are built (`measurement/compare.py`, D118); the report's results section is still to draft
 - [ ] Related-work comparison and a scope-change section in the report
-- [ ] Reproducibility manifest and final README
+- [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
+- [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
 - [ ] Report PDF
 - [ ] Tag the submission commit by Dec 8
 

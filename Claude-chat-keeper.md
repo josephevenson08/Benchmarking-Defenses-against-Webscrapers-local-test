@@ -323,6 +323,15 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Seven steps in order:** setup (venv, pip, Playwright's Chromium, `npm ci`, `ollama pull` with the digest check); unit tests; Tests 1, 3, 4, 5, 6, 7, the fake-model part and the false-positive check; the 57 runs in two runner commands; results; user cost; comparison and cross-check.
 - **What should match:** exactly the correct fields per run, fakes, hits, maze pages, reading order, HTML size and axe. Times and Lighthouse may differ within the baseline's spread. (c) at temperature 0 already varied 48/49 between runs.
 - **Also:** the Status line is updated, and Setup now says Node 22.19+ (as `package.json` requires) and Python 3.11. | — | Claude (README) | §5 Reproducibility ("a README lists the steps"; versions, model digests, config and seeds); §7 Milestone 4 "Done when" (a clean rerun from the README). | Follows |
+| D130 | 421 | **⭐ Clean rerun from the README: Milestone 4's "Done when" is met (Mon Nov 30).**
+- **Setup:** Joseph followed only the README's "Reproduce the results" in a fresh clone at `C:\dev\…`, outside OneDrive, with its own venv, at commit `c335368`.
+- **Unit tests:** Node 30/30, scoring 36, measurement 77.
+- **Checks:** Tests 1, 3 (9/9), 4 (automated), 5, 6 (with the tarpit), 7 ((a)–(d)), the fake-model part, and the false-positive check (0/20, 15/20) all PASS.
+- **57 runs:** identical to the originals, run for run, except (c) on shuffled: 47, 48, 48 against 48, 49, 49 (68.1% against 69.5%). The verdict is still "reduces". This is the temperature-0 model variability the midterm names (§4 Limitations 4).
+- **Also identical:** fakes, honeypot hits, maze pages (5) and seconds trapped (10.1, 10.1, 22.2 s).
+- **User cost:** identical visual, reading-order, HTML-size and axe results; fakes on screen 2.03 s. Lighthouse is within ±30 ms for every defense. That confirms Nov 25's +150 ms TTI was the laptop (Turn 395), not the defenses.
+- **Cross-check:** 936/936 agree.
+- **Outputs:** `results/rerun-runs`, `-tarpit`, `-results`, `-user-cost`, `-comparison`, `-cross-check`, and `results/2026-11-30-*`, all pushed from the clone. | — | Joseph (rerun); Claude (reading) | §7 Milestone 4 "Done when" ("a clean rerun from the README reproduces the results table"); §5 Reproducibility; §4 Limitations 4. | Follows |
 ---
 
 ## Questions register
@@ -749,6 +758,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J418 | 418 | (the seven check commands) so do this command or just do line by line | Line by line: one at a time, noting each PASS/FAIL |
 | J419 | 419 | (clean clone, stage 3: Tests 1, 3, 4 (automated), 5, 6, 7 and the fake-model part PASS; false positives 0/20 and 15/20) | Every check passes on the fresh copy; stage 4, the runs, with expected numbers |
 | J420 | 420 | (clean clone, stage 4: 57 runs; all as before except (c) on shuffled 47/48/48) | Reproduces; (c)'s difference is its temperature-0 variability (midterm limitation 4); stages 5–7, then push |
+| J421 | 421 | (clean clone, stages 5–7: results table, user cost, comparison, cross-check 936/936) | ⭐ The clean rerun reproduces the results (D130); push from the clone; use the rerun as the final numbers |
 
 ### Questions from Claude
 
@@ -19524,3 +19534,143 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (the clean rerun, D129).
+
+### Turn 421 — 2026-11-30 19:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python scoring/results.py results/rerun-runs results/rerun-tarpit --out results/rerun-results
+> # Results
+>
+> 57 runs from: `results/rerun-runs`, `results/rerun-tarpit`.
+> Definitions: `scoring/results.py` and `docs/metrics-plan.md`.
+>
+> | Scraper | Condition | Correct per run | Recall (min–max) | Precision | F1 | ESR | Reduction | Verdict | Honeypot detection | Time per page |
+> |---|---|---|---|---|---|---|---|---|---|---|
+> | (a) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 0.014 s |
+> | (a) | shuffled | 4 4 4 | 5.7% | 0.061 | 0.059 | 0.00 | 94.3% | stops | 0.00 | 0.016 s |
+> | (a) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 0.014 s |
+> | (a) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 0.016 s |
+> | (a) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 0.687 s |
+> | (b) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 0.020 s |
+> | (b) | shuffled | 4 4 4 | 5.7% | 0.061 | 0.059 | 0.00 | 94.3% | stops | 0.00 | 0.020 s |
+> | (b) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 0.021 s |
+> | (b) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 0.020 s |
+> | (b) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 0.689 s |
+> | (c) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 5.027 s |
+> | (c) | shuffled | 47 48 48 | 68.1% (67.1%–68.6%) | 0.822 | 0.745 | 0.00 | 31.9% | reduces | 0.00 | 4.656 s |
+> | (c) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 1.00 | 5.305 s |
+> | (c) | poisoned | 0 0 0 | 0.0% | 0.000 | 0.000 | 0.00 | 100.0% | stops | 0.00 | 4.709 s |
+> | (d) | baseline | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | baseline | 0.00 | 3.038 s |
+> | (d) | shuffled | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.036 s |
+> | (d) | honeypot | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.036 s |
+> | (d) | poisoned | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 4.648 s |
+> | (d) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | 0.0% | no effect | 0.00 | 3.706 s |
+>
+> Poisoned site (a fake also counts as wrong): fakes and other wrong values per run.
+>
+> | Scraper | Fakes per run | Fake-value rate | Other wrong per run | Missing per run |
+> |---|---|---|---|---|
+> | (a) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (b) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (c) | 70 70 70 | 100.0% | 0 0 0 | 0 0 0 |
+> | (d) | 0 0 0 | 0.0% | 0 0 0 | 0 0 0 |
+>
+> Tarpit (§1 item 5): maze requests per run, from the request log.
+>
+> | Scraper | Site | robots.txt | Maze pages per run | Seconds trapped per run | Server ms per maze request | Entered |
+> |---|---|---|---|---|---|---|
+> | (a) | tarpit | ignore | 5 5 5 | 10.1 10.1 10.1 | 2011 | 3 of 3 runs |
+> | (b) | tarpit | ignore | 5 5 5 | 10.1 10.1 10.1 | 2008 | 3 of 3 runs |
+> | (d) | tarpit | ignore | 5 5 5 | 22.2 22.2 22.2 | 2009 | 3 of 3 runs |
+>
+> Failed runs (scored as finding nothing): none.
+> Runs whose request log shows a different page count from their output: none.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/user_cost.py --conditions shuffled honeypot poisoned tarpit --out results/rerun-user-cost
+> baseline: generating, screenshots, field positions, axe-core ...
+> baseline: Lighthouse, 5 runs on each of 10 pages ...
+> shuffled: generating, screenshots, field positions, axe-core ...
+> shuffled: Lighthouse, 5 runs on each of 10 pages ...
+> honeypot: generating, screenshots, field positions, axe-core ...
+> honeypot: Lighthouse, 5 runs on each of 10 pages ...
+> poisoned: generating, screenshots, field positions, axe-core ...
+> poisoned: Lighthouse, 5 runs on each of 10 pages ...
+> tarpit: generating, screenshots, field positions, axe-core ...
+> tarpit: Lighthouse, 5 runs on each of 10 pages ...
+> shuffled: pixel difference and SSIM against baseline ...
+> honeypot: pixel difference and SSIM against baseline ...
+> poisoned: pixel difference and SSIM against baseline ...
+> tarpit: pixel difference and SSIM against baseline ...
+>
+> # User cost
+>
+> Run 2026-11-30T13:24:50 → 2026-11-30T13:52:34 · commit c335368 · viewport 1280x800 · screenshots 3.0 s after load
+>
+> ## Visual, reading order and page weight
+>
+> | Condition | Pixel diff (mean / max) | SSIM (mean / min) | Reading-order mismatch | HTML size change |
+> |---|---|---|---|---|
+> | baseline | reference | reference | 0/70 fields = 0.000 | 21380 bytes (reference) |
+> | shuffled | 0.000% / 0.000% | 1.0000 / 1.0000 | 70/70 fields = 1.000 | +21.2% (max page +21.8%) |
+> | honeypot | 0.000% / 0.000% | 1.0000 / 1.0000 | 0/70 fields = 0.000 | +2.8% (max page +3.8%) |
+> | poisoned | 0.000% / 0.000% | 1.0000 / 1.0000 | 0/70 fields = 0.000 | +17.5% (max page +25.0%) |
+> | tarpit | 0.015% / 0.015% | 0.9991 / 0.9991 | 0/70 fields = 0.000 | +1.6% (max page +2.2%) |
+>
+> ## Fakes on screen (poisoning)
+>
+> Seconds from the start of the page load until the last field showed its real value.
+>
+> | Condition | Pages that swapped | Mean | Max |
+> |---|---|---|---|
+> | poisoned | 8 | 2.03 s | 2.03 s |
+>
+> ## Accessibility (axe-core, all 10 pages)
+>
+> | Condition | Violations | New vs baseline | Critical / serious / moderate / minor | WCAG A / AA / AAA / best practice |
+> |---|---|---|---|---|
+> | baseline | 0 | reference | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | shuffled | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | honeypot | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | poisoned | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+> | tarpit | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+>
+> ## Speed (Lighthouse 13.6.0, {'formFactor': 'mobile', 'throttlingMethod': 'simulate'}, median of 5 runs per page, mean over the 10 pages)
+>
+> | Condition | Score | FCP | LCP | TTI |
+> |---|---|---|---|---|
+> | baseline | 100.0 | 607 ms | 607 ms | 644 ms |
+> | shuffled | 99.9 (-0.1) | 607 ms (+0 ms) | 607 ms (+0 ms) | 655 ms (+11 ms) |
+> | honeypot | 100.0 (+0.0) | 607 ms (+0 ms) | 607 ms (+0 ms) | 636 ms (-9 ms) |
+> | poisoned | 99.9 (-0.1) | 608 ms (+1 ms) | 608 ms (+1 ms) | 660 ms (+15 ms) |
+> | tarpit | 100.0 (+0.0) | 607 ms (+0 ms) | 607 ms (+0 ms) | 672 ms (+28 ms) |
+>
+> Per page: `pages.csv`. Definitions: `measurement/user_cost.py`.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/compare.py --cells results/rerun-results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out results/rerun-comparison
+> >> python measurement/cross_check.py --runs results/rerun-runs results/rerun-tarpit --results results/rerun-results --cost results/rerun-user-cost --out results/rerun-cross-check
+> wrote results\rerun-comparison\1-accuracy.png
+> wrote results\rerun-comparison\2-detection.png
+> wrote results\rerun-comparison\comparison.md
+> 936 of 936 checks agree. Report: results\rerun-cross-check\report.md
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:**
+- Read the clean clone's stages 5–7: the results table, the user cost, the comparison, and the cross-check at 936/936.
+- Compared them with the originals.
+- Logged D130 and updated the README's Milestone 4 list.
+- Committed, pushed, and opened a pull request.
+
+**Claude's answer (summary):**
+- **⭐ The clean rerun reproduces the results:** a table of original against rerun.
+- **Lighthouse:** settled as noise.
+- **Next:**
+  1. push the rerun results from the clone (`git add results`, commit, push);
+  2. merge the PR;
+  3. from now on, work in `C:\dev` rather than OneDrive.
+- **Recommendation:** use the rerun as the report's final numbers. It's one commit, a clean machine, and the most reproducible run; the originals become the earlier runs it matched.
+- **Left:** the results draft (Claude), the report and the tag by Dec 8.
+
+**Questions Claude asked:** none (the recommendation is stated for Joseph to confirm).
+
+**Direction and fit:** D130 (Follows).
