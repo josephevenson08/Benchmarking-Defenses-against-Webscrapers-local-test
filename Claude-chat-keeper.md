@@ -332,6 +332,11 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **User cost:** identical visual, reading-order, HTML-size and axe results; fakes on screen 2.03 s. Lighthouse is within ±30 ms for every defense. That confirms Nov 25's +150 ms TTI was the laptop (Turn 395), not the defenses.
 - **Cross-check:** 936/936 agree.
 - **Outputs:** `results/rerun-runs`, `-tarpit`, `-results`, `-user-cost`, `-comparison`, `-cross-check`, and `results/2026-11-30-*`, all pushed from the clone. | — | Joseph (rerun); Claude (reading) | §7 Milestone 4 "Done when" ("a clean rerun from the README reproduces the results table"); §5 Reproducibility; §4 Limitations 4. | Follows |
+| D131 | 422 | **The report's numbers: the Nov 30 clean rerun is the main result, shown next to the original runs.** Joseph left it open ("use the rerun numbers or even list both and show the comparison between the runs etc or use both runs").
+- **The rerun is the main result:** one commit (`c335368`), a quiet machine, the README's steps, 3 runs per cell as planned (§5).
+- **A short reproducibility table:** original (Nov 18–25) against rerun (Nov 30), cell by cell. It shows the results held: identical except (c) on shuffled, 69.5% against 68.1%, with the same verdict.
+- **Not pooled into 6 runs per cell:** that would mix commits and change the plan's 3 runs per cell.
+- **Next session:** the report draft starts from `results/rerun-*` and this table. | Rerun only; both, with the rerun main (chosen); both pooled (rejected: mixes commits, breaks §5's 3 runs per cell) | Claude (recommendation); Joseph left it open | §5 (3 runs per cell, mean and min–max); §7 Milestone 4 "Done when"; §4 Limitations 4. | Interprets |
 ---
 
 ## Questions register
@@ -759,6 +764,8 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J419 | 419 | (clean clone, stage 3: Tests 1, 3, 4 (automated), 5, 6, 7 and the fake-model part PASS; false positives 0/20 and 15/20) | Every check passes on the fresh copy; stage 4, the runs, with expected numbers |
 | J420 | 420 | (clean clone, stage 4: 57 runs; all as before except (c) on shuffled 47/48/48) | Reproduces; (c)'s difference is its temperature-0 variability (midterm limitation 4); stages 5–7, then push |
 | J421 | 421 | (clean clone, stages 5–7: results table, user cost, comparison, cross-check 936/936) | ⭐ The clean rerun reproduces the results (D130); push from the clone; use the rerun as the final numbers |
+| J422 | 422 | ok i pushed and mergered use the rerun numbers or even list both and show the comparison between the runs etc or use both runs for rerun result | Rerun as the main numbers with an original-against-rerun table (D131) |
+| J423 | 423 | we can actually stop for now so that the next step is drafting the report | Stopped; resume note updated; next session: the report draft |
 
 ### Questions from Claude
 
@@ -811,7 +818,14 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 
 ## Open items
 
-**▶ Resume here (Turn 408, Fri Nov 27):** Experiments complete. All four defenses and scrapers (a)–(d): 57 runs (D112, D122), cross-check 942/942, user cost with all four defenses, Tests 1–7 and the fake-model part pass, false-positive check (D123), (e) dropped (D128). The report uses three measures (D118, `measurement/compare.py`, `results/2026-11-27-comparison`). README "Reproduce the results" written (D129). **Next:** (1) Joseph's clean rerun on a fresh clone following the README; (2) Claude drafts the report's results section (tables, charts, hypothesis check, then the outside-research comparison, D118); (3) Joseph writes the report, with the scope-change and AI-use sections (deviations: D39, D66, D67, D98, D99, D106, D110, D119, D126); (4) tag by Dec 8. Optional: the tarpit in `metric_graphs.py` and `figures.py`; (c)'s `KeyError` on an Ollama error reply (Joseph's code, D125).
+**▶ Resume here (Turn 423, Mon Nov 30):** Everything is measured and reproduced. ⭐ The clean rerun from the README passed (D130: fresh clone in `C:\dev`, commit `c335368`; every check passes; the 57 runs match the originals except (c) on shuffled, 47/48/48 against 48/49/49; cross-check 936/936). The report uses the rerun as its main numbers, with a short original-against-rerun table (D131), and three measures (D118; `results/rerun-comparison`). **Next session: draft the report.**
+1. Claude drafts the results section: the three measures' tables and figures from `results/rerun-*`, the reproducibility table, the check of hypotheses 1–5, and then the comparison with published work (D118).
+2. Joseph writes the rest: introduction, methods, the scope-change section ((c) and (d) moved earlier, D66 and D67; (e) dropped, D128; the tarpit started early, D106), the AI-use section (deviations: D39, D98, D99, D110, D119, D126; scraper (d) and `poisoned.js` written by Claude), and limitations (designer bias, timing designed in, fixed fakes, model variability, a random-clicking visitor).
+3. Tag the submission by Dec 8; the deadline is Dec 10.
+
+Joseph now works in `C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test`, outside OneDrive. Optional: tell the instructor about the Claude-written parts; Test 4's by-eye checklist (`results/2026-11-30-test4/by-eye.md`); the `ResourceWarning` tidy in `figures.py`, `metric_graphs.py` and `compare.py`; (c)'s `KeyError` on an Ollama error reply.
+
+**Earlier resume note (Turn 408, Fri Nov 27):** Experiments complete. All four defenses and scrapers (a)–(d): 57 runs (D112, D122), cross-check 942/942, user cost with all four defenses, Tests 1–7 and the fake-model part pass, false-positive check (D123), (e) dropped (D128). The report uses three measures (D118, `measurement/compare.py`, `results/2026-11-27-comparison`). README "Reproduce the results" written (D129). **Next:** (1) Joseph's clean rerun on a fresh clone following the README; (2) Claude drafts the report's results section (tables, charts, hypothesis check, then the outside-research comparison, D118); (3) Joseph writes the report, with the scope-change and AI-use sections (deviations: D39, D66, D67, D98, D99, D106, D110, D119, D126); (4) tag by Dec 8. Optional: the tarpit in `metric_graphs.py` and `figures.py`; (c)'s `KeyError` on an Ollama error reply (Joseph's code, D125).
 
 **Earlier resume note (Turn 347, Mon Nov 23):** Poisoning and the tarpit started. Poisoning's site and scoring side is ready (D105): the generator's `fakeValue` and `script` hooks, the real-values JSON, the fakes file, fakes in the runner, results and cross-check, and Test 5 (`measurement/test5.py`). **Next, Joseph:** write `site/defenses/poisoned.js` (fakes, then the swap), `npm run generate -- poisoned`, `python measurement/test5.py` until all 4 checks pass, then (a)–(d) on `poisoned` × 3 and `scoring/results.py` over all folders. **Next, Claude:** serve pages in the user-cost runner, so poisoned pages can fetch their JSON, and add the seconds fakes stay visible; add `poisoned` to the graphs. Tarpit (D106, Deviates, Joseph's choice): the slot is ready (D107); after poisoning, Joseph writes `site/defenses/tarpit.js`, then Claude adds the runner's robots.txt setting, the maze measures and Test 6's maze part. Still open in Milestone 3: the (d) part of Test 3; Test 7's stub-model part for (c); the honeypot false-positive check; our column of the related-work table; Cut-line 2 (Tue Dec 1). Open from before: Figure 2 and the per-field chart (D100); the honeypot `${page.trapPath}` tidy-up; OneDrive (`git config gc.auto 0`); the prompt-hook fix.
 
@@ -19681,7 +19695,15 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
 
 > ok i pushed and mergered use the rerun numbers or even list both and show the comparison between the runs etc or use both runs for rerun result
 
-<!-- chat-keeper:pending -->
+**What Claude did:** Merged `main`: Joseph pushed the rerun results (`results/rerun-*`, `results/2026-11-30-*`) and merged PR #73. Read the rerun's comparison. Joseph asked to stop during this turn (Turn 423), so no draft was started. Logged D131.
+
+**Claude's answer (summary):**
+- **Recommendation:** the rerun is the main set of numbers; a short original-against-rerun table shows they held; no pooling of the two (D131).
+- **Next:** see Turn 423.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D131 (Interprets).
 
 ### Turn 423 — 2026-11-30 20:02 UTC
 
@@ -19689,4 +19711,17 @@ Joseph pastes the output, then the checks, runs, results and cost follow.
 
 > we can actually stop for now so that the next step is drafting the report
 
-<!-- chat-keeper:pending -->
+**What Claude did:**
+- Stopped as asked, without starting the draft.
+- Updated the resume note: the report draft is next, with the parts listed.
+- Committed, pushed, and opened a pull request for the log.
+
+**Claude's answer (summary):**
+- **Stopped.**
+- **Next session:** drafting the report. Claude drafts the results section from the rerun (three measures, the reproducibility table, hypotheses 1–5, then the outside comparison); Joseph writes the rest.
+- **Deadline:** the tag by Dec 8.
+- ⚠️ Merge needed (the link is in the reply).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
