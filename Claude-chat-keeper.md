@@ -773,6 +773,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J428 | 428 | ok for the measurements put it in a html table to add onto my page | An HTML fragment with the three measurement tables, to paste before `</body>` |
 | J429 | 429 | instead of putting the numbers in just list out the measurement and how i calculate it simply | HTML table: each measurement, how it's calculated, what it shows (no numbers) |
 | J430 | 430 | and what is my reports draft outline | Report outline: each section's content, sources in the repo and who writes it |
+| J431 | 431 | put it in a simple html output | The report outline as a simple HTML block |
 
 ### Questions from Claude
 
@@ -19871,6 +19872,20 @@ Each definition is taken from `scoring/results.py`, `measurement/false_positive.
 11. conclusion; references; appendix (reproduce steps, test results).
 
 Claude drafts the results section and can supply tables or figures for method and discussion; Joseph writes the prose.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 431 — 2026-11-30 21:23 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> put it in a simple html output
+
+**What Claude did:** No project files changed apart from this log.
+
+**Claude's answer (summary):** Turn 430's report outline as a simple HTML block to paste above `</body>` of Joseph's page. It has columns for the number, the section, what goes in it and who writes it, plus the one-sentence main finding.
 
 **Questions Claude asked:** none.
 
