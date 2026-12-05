@@ -774,6 +774,8 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J429 | 429 | instead of putting the numbers in just list out the measurement and how i calculate it simply | HTML table: each measurement, how it's calculated, what it shows (no numbers) |
 | J430 | 430 | and what is my reports draft outline | Report outline: each section's content, sources in the repo and who writes it |
 | J431 | 431 | put it in a simple html output | The report outline as a simple HTML block |
+| J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
+| J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 
 ### Questions from Claude
 
@@ -826,7 +828,14 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 
 ## Open items
 
-**▶ Resume here (Turn 423, Mon Nov 30):** Everything is measured and reproduced. ⭐ The clean rerun from the README passed (D130: fresh clone in `C:\dev`, commit `c335368`; every check passes; the 57 runs match the originals except (c) on shuffled, 47/48/48 against 48/49/49; cross-check 936/936). The report uses the rerun as its main numbers, with a short original-against-rerun table (D131), and three measures (D118; `results/rerun-comparison`). **Next session: draft the report.**
+**▶ Resume here (Turn 433, Sat Dec 5):** the report draft is next. The syllabus (Joseph's Drive) is the only requirement found:
+- **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
+- **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
+- **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
+- **No page limit or template** is given; Joseph should check Canvas.
+- **Auto-compact is off** in this session (Turn 433).
+
+**Earlier resume note (Turn 423, Mon Nov 30):** Everything is measured and reproduced. ⭐ The clean rerun from the README passed (D130: fresh clone in `C:\dev`, commit `c335368`; every check passes; the 57 runs match the originals except (c) on shuffled, 47/48/48 against 48/49/49; cross-check 936/936). The report uses the rerun as its main numbers, with a short original-against-rerun table (D131), and three measures (D118; `results/rerun-comparison`). **Next session: draft the report.**
 1. Claude drafts the results section: the three measures' tables and figures from `results/rerun-*`, the reproducibility table, the check of hypotheses 1–5, and then the comparison with published work (D118).
 2. Joseph writes the rest: introduction, methods, the scope-change section ((c) and (d) moved earlier, D66 and D67; (e) dropped, D128; the tarpit started early, D106), the AI-use section (deviations: D39, D98, D99, D110, D119, D126; scraper (d) and `poisoned.js` written by Claude), and limitations (designer bias, timing designed in, fixed fakes, model variability, a random-clicking visitor).
 3. Tag the submission by Dec 8; the deadline is Dec 10.
@@ -19890,3 +19899,48 @@ Claude drafts the results section and can supply tables or figures for method an
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 432 — 2026-12-05 15:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like
+
+**What Claude did:** No project files changed apart from this log.
+- Read the course syllabus in Joseph's Google Drive ("4360 - 5360 Web Technologies Syllabus - Fall2026.pdf") and listed the course folder. The folder has no project guidelines, template or rubric beyond the syllabus. The syllabus says the details come "in class and on Canvas", which Claude can't see.
+- Read the midterm's wording from earlier in this session (the PDF is no longer on disk), plus the README, `docs/metrics-plan.md`, the decisions log and the `results/rerun-*` reports, to plan the draft.
+- Checked where the related-work papers came from: Joseph supplied them (D69, D70), so they are his sources, not ones Claude found.
+- Started loading the docs tools for the draft; Joseph interrupted (Turn 433) before anything was written.
+
+**Claude's answer (summary):** cut short by the interruption; the findings are given in Turn 433's answer. What the syllabus says the final submission needs:
+- a working implementation and source code;
+- instructions to run or reproduce it;
+- a technical report on the architecture, design decisions, implementation and evaluation;
+- a final demo and project defense with a poster.
+
+For the Blue Track, the work should be able to grow into a short research paper (the syllabus points to The Web Conference's short papers). It should state a clear research question, say what is new compared with existing work, and include a meaningful experimental evaluation. Grading: ambition and technical depth, architecture and implementation quality, correct use of web technologies, testing and evaluation, and Joseph's understanding (oral questions at the demo).
+
+The syllabus also has an AI rule for the report: **AI tools must not generate citations or references.** Every source must be one Joseph has read himself. No page limit or template is given.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 433 — 2026-12-05 15:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> dont auto compact
+
+**What Claude did:**
+- Turned off auto-compact for this cloud session: set `autoCompactEnabled` to `false` in the Claude Code config (`/root/.claude.json`, backed up first). This is a session setting, not a project file. It lasts only while this container lives; a new session starts with auto-compact on again.
+- Filled in Turn 432's entry.
+
+**Claude's answer (summary):**
+- Auto-compact is off. When the conversation fills up, the session will stop instead of summarizing itself. Joseph can then run `/compact` himself or start a new session; the log and resume note carry the state.
+- What the course documents say the report needs (Turn 432's findings).
+- The draft is paused until Joseph says to go ahead.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. The config change is about the tool, not the project.
