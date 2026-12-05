@@ -349,6 +349,14 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Numbers:** all from `results/rerun-*`, `results/2026-11-30-*` and the original folders. One claim (no model failures in (c)'s final runs) was checked against `results.csv` before it was written.
 - **References:** only the 14 already in the README: the midterm's 1–8 and the papers Joseph supplied (D69, D70). None were added. The syllabus forbids AI-generated citations.
 - **To check:** the hypothesis wording is paraphrased from the log, because the midterm PDF is no longer on disk. A draft note at the top lists what Joseph checks before submitting. | Claude drafts results only (Turn 423 plan); Claude drafts all (chosen) | Joseph | Syllabus "Final Deliverables" (technical report) and GAI policy (AI allowed for documentation, not for citations); midterm §5 Analysis (final outputs: the accuracy and fake-value table, honeypot hits and time per page, user cost, one pairing; cell-by-cell check); §2 AI assistance doesn't cover the report. | **Adds** (not in the midterm's AI split; disclosed in the report's §11) |
+| D133 | 435 | **The report draft checked against the syllabus and the midterm; gaps filled** (Joseph: "check it against the documetns … check everything once again against what else we need in this project and what is requireed").
+- **Added to the draft (all from committed results):**
+  - §7.1: the spread over runs, since only (c) on shuffled varied, and the fake-value rate by scraper;
+  - §7.4: a drawn protection-against-cost figure, the midterm's planned "pairing" figure;
+  - §7.5: a cell-by-cell table of predicted against measured results; 15 cells, all match;
+  - a new §13 on ethics, licenses and availability, with the repository link. It holds a placeholder for the model license check that the midterm planned and Joseph never confirmed.
+- **README (Claude's Sat Dec 5 task, "Final README"):** updated the status line, Milestone 4 (tables and figures, related work and scope change done in the draft; report PDF; poster and demo added from the syllabus) and the AI-use paragraph (D119, D132).
+- **Research agent (Joseph asked for one):** researches the format of WWW short papers, professional measurement reports and research posters. It covers format only and suggests no citations. Its findings are applied when it returns. | Leave the pairing as a table; skip the cell-by-cell grid | Joseph (asked for the check); Claude (gaps) | Midterm §5 Analysis (final outputs; "compare results with the predicted pattern cell by cell and report every mismatch"; mean and min–max); §4 ethics (license check); §7 Milestone 4; `SCHEDULE.md` Fri Dec 4 (figure) and Sat Dec 5 (README); syllabus "Final Deliverables" (poster and demo). | Follows |
 ---
 
 ## Questions register
@@ -789,6 +797,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J435 | 435 | check it against the documetns and then make an agent to research documentation for a reserach blue team scenario i did like this, i want it to look kinda professional in a sense but check everything once again against what else we need in this project and what is requireed | Draft checked against the syllabus and the midterm; gaps filled (D133); README updated; research agent started for the format; requirements checklist given |
 
 ### Questions from Claude
 
@@ -841,7 +850,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 
 ## Open items
 
-**▶ Resume here (Turn 434, Sat Dec 5):** the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 435, Sat Dec 5):** the draft is checked against the syllabus and the midterm (D133); the research agent's format findings are still to be applied. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -19985,3 +19994,28 @@ The syllabus also has an AI rule for the report: **AI tools must not generate ci
 **Questions Claude asked:** none.
 
 **Direction and fit:** D132 (Adds; disclosed in the report's AI-use section).
+
+### Turn 435 — 2026-12-05 15:57 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> check it against the documetns and then make an agent to research documentation for a reserach blue team scenario i did like this, i want it to look kinda professional in a sense but check everything once again against what else we need in this project and what is requireed
+
+**What Claude did:**
+- **Started a research agent** (background) on the format of WWW short papers, professional measurement reports and research posters. It covers format only and suggests no citations.
+- **Checked the draft** against the syllabus's final deliverables, the midterm's committed outputs (§5 Analysis), its ethics plan, and `SCHEDULE.md`'s Milestone 4.
+- **Filled the gaps (D133):**
+  - the spread over runs and the fake-value rate (§7.1);
+  - the protection-against-cost figure (§7.4), checked by screenshot;
+  - the cell-by-cell predicted-against-measured table (§7.5);
+  - §13 on ethics, licenses and availability.
+- **Merged `origin/main`** (PR #75 had merged). Updated the README's status, Milestone 4 checklist and AI-use paragraph.
+
+**Claude's answer (summary):** a requirements checklist.
+- **Done:** the code; the README reproduction (rerun-tested); the report draft; the midterm's committed tables and figure; the AI disclosure.
+- **Left:** Joseph's revision and the PDF; the poster and demo; the tag by Dec 8; confirming the model license; telling the instructor about the Claude-written parts; preparing to explain (d) and `poisoned.js` at the defense.
+- **Format:** the agent's findings get applied when it returns.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D133 (Follows).

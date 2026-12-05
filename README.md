@@ -4,7 +4,7 @@
 
 - **Author:** Joseph Evenson
 - **Track:** Blue Track (Research)
-- **Status:** Experiments complete (Nov 27). All four defenses and scrapers (a)–(d) measured: 57 scraper runs, user cost, Tests 1–7 and the false-positive check pass; scraper (e) dropped at Cut-line 2 (D128). Milestone 4 (Dec 2–10): the clean rerun, the report and the Dec 8 tag. To reproduce everything, see [Reproduce the results](#reproduce-the-results).
+- **Status:** Experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) measured: 57 scraper runs, user cost, Tests 1–7 and the false-positive check pass; scraper (e) dropped at Cut-line 2 (D128). Report drafted (Dec 5, D132). Left for Dec 10: the final report PDF, the poster and demo, and the submission tag. To reproduce everything, see [Reproduce the results](#reproduce-the-results).
 
 This project builds a small local test site and five scrapers of increasing capability, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
 
@@ -489,11 +489,12 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 
 ### Milestone 4: Dec 2 – Dec 10
 - [x] Remaining Ambitious runs: none left; all four defenses and (a)–(d) ran by Nov 25; (e) dropped (D128)
-- [ ] Final tables and figures for the report: the three measures are built (`measurement/compare.py`, D118); the report's results section is still to draft
-- [ ] Related-work comparison and a scope-change section in the report
+- [x] Final tables and figures for the report: the three measures (`measurement/compare.py`, D118); the report draft adds the accuracy grid, the protection-against-cost figure and the cell-by-cell check against the predictions (Dec 5, D132)
+- [x] Related-work comparison and a scope-change section in the report (drafted Dec 5, D132: sections 2, 8 and 10)
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
-- [ ] Report PDF
+- [ ] Report PDF: the draft (Dec 5, D132) is a private Claude Docs page that Joseph revises in his own words, then exports to PDF
+- [ ] Poster and demo for the final project defense (syllabus, "Final Deliverables")
 - [ ] Tag the submission commit by Dec 8
 
 **Cut-lines:** if (a), (b), shuffling, and the honeypot aren't working on Nov 17, no Ambitious work starts. Any Ambitious item that isn't running on Dec 1 is dropped and reported as not done.
@@ -512,7 +513,7 @@ The day-by-day plan is in [`SCHEDULE.md`](SCHEDULE.md).
 
 ## AI assistance
 
-This project uses AI assistance (Claude). The test site, the measurement tooling, and the setup of scraper (e) (model choice and request format) are drafted with AI assistance. The page defenses, the tarpit route, scrapers (a)–(c), and the prompt, parsing, and failure rules for (e) are written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
+This project uses AI assistance (Claude). The test site, the measurement tooling, and the setup of scraper (e) (model choice and request format) are drafted with AI assistance. The page defenses, the tarpit route, scrapers (a)–(c), and the prompt, parsing, and failure rules for (e) are written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). Some lines of the tarpit's maze function also came from Claude (D119). The final report was first drafted by Claude from this repository and the midterm, at the author's request (Dec 5, D132), and revised by the author; its references come from the midterm and from papers the author read, not from AI. All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
 
 Every prompt, question, and design decision made with AI assistance is logged in [`Claude-chat-keeper.md`](Claude-chat-keeper.md), with each decision checked against the midterm plan.
 
