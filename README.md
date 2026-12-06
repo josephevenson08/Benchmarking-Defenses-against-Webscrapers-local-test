@@ -6,7 +6,7 @@
 - **Track:** Blue Track (Research)
 - **Status:** Experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) measured: 57 scraper runs, user cost, Tests 1–7 and the false-positive check pass; scraper (e) dropped at Cut-line 2 (D128). Report drafted (Dec 5, D132). Left for Dec 10: the final report PDF, the poster and demo, and the submission tag. To reproduce everything, see [Reproduce the results](#reproduce-the-results).
 
-This project builds a small local test site and five scrapers of increasing capability, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
+This project builds a small local test site and four scrapers of increasing capability, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
 
 > Everything runs locally on one laptop against a synthetic site on `localhost`. No real or third-party websites are scraped, and no personal data is used.
 
