@@ -14,9 +14,9 @@ This project builds a small local test site and four scrapers of increasing capa
 
 ## Research question
 
-Which of four page-level defenses (DOM shuffling, honeypot links, live DOM poisoning, and an optional tarpit) stop which of five scrapers of increasing capability, and what does each defense cost real visitors in speed, visual fidelity, and accessibility?
+Which of four page-level defenses (DOM shuffling, honeypot links, live DOM poisoning, and an optional tarpit) stop which of four scrapers of increasing capability, and what does each defense cost real visitors in speed, visual fidelity, and accessibility?
 
-**Hypothesis (capability matching):** a defense lowers a scraper's accuracy only if the scraper lacks the capability that the defense targets. No single defense is expected to stop all five scrapers.
+**Hypothesis (capability matching):** a defense lowers a scraper's accuracy only if the scraper lacks the capability that the defense targets. No single defense is expected to stop all four scrapers.
 
 ---
 
