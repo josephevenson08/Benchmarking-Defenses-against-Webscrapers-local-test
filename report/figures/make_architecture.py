@@ -84,5 +84,5 @@ for i, (kind, label) in enumerate((("midterm", "in the midterm's design"), ("new
     ax.text(x + 0.30, 0.095, label, va="center", fontsize=6.2, color="#333333")
 
 fig.savefig(OUT / "architecture.pdf", bbox_inches="tight", pad_inches=0.02)
-fig.savefig(OUT / "architecture.png", dpi=200, bbox_inches="tight", pad_inches=0.02)
+fig.savefig(OUT / "architecture.png", dpi=300, bbox_inches="tight", pad_inches=0.02)
 print("wrote", OUT / "architecture.pdf")

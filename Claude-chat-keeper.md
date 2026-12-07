@@ -1131,6 +1131,7 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J556 | 556 | (pasted his Word report text) ? | Content matches the handout; formatting fixes (figure, code font, appendix commands, the "(red)" caption, links out of the report, the placeholder); about 4 pages, so move Table 2 to the appendix; 300 dpi figure sent; PR opened |
 | J555 | 555 | ok so look athe report you gave me and make sure its upto date with the guidelines i gave | Checked line by line; 8 gaps fixed in a revised text (D170); flagged the LaTeX source, PR #84 and the fourth link |
 | J554 | 554 | are the values in this correct as the ones on my presentation | Yes: every value matches the poster; three presentation differences (LCP decimals, trap columns, "none" vs "0 s") with matching rows offered |
 | J553 | 553 | just give me the copy and paste here for each of the sections: ill make my own doc | Copy-paste text for every handout section in chat (D168's content); no file |
@@ -22980,3 +22981,137 @@ Claude gave replacement rows that match the poster, if Joseph wants them identic
 **Questions Claude asked:** none.
 
 **Direction and fit:** D170 (Follows).
+
+### Turn 556 — 2026-12-07 23:24 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Which Page Defenses Stop Which Web Scrapers? Testing Four Defenses Against Scrapers, from HTML Parsers to an LLM
+> Web Technologies Fall 2026
+> Joseph Evenson · Saint Louis University · Blue Track (research) · github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test
+> Main finding: No single page defense stopped every scraper. Shuffling the HTML and poisoning it with fake values stopped the simple scrapers (0–6% of fields right). A hidden honeypot link caught every scraper that follows hidden links. An adaptive scraper that waits, skips hidden links and reads the page in on-screen order beat all three (100% of fields, never caught). Only the tarpit caught it, because it was set to ignore robots.txt.
+> 1. What I built
+> Project: Benchmarking Defenses Against Automated and LLM-Based Web Scraping. Track: Blue Track (research).
+> Objective (research question): Which of four page-level defenses (DOM shuffling, a honeypot link, live DOM poisoning and a tarpit) stop which of four scrapers, and what does each defense cost real visitors in speed, visual fidelity and accessibility [5]?
+> Problem and goal: People who run websites, such as stores, news and data sites, have their content copied by scrapers, from short scripts to LLM-driven agents [1, 2]. Page tricks such as bot traps are already in use [4], but each study tests one side: a defense, a set of scrapers, or a bot detector [1–3]. So it's unclear which trick stops which scraper, or what it costs visitors. Success means a clear verdict for every scraper–defense pair, plus each defense's cost in load time, reading order, accessibility and visitors wrongly caught. A defense "stops" a scraper when fewer than 10% of the 70 fields are right, and "reduces" it when the score falls below its undefended score. To answer this, I built a local test site with 70 known answers, four scrapers with different abilities, four defenses, and tools that score every run and measure each defense's cost.
+> Table 1. The five tasks from my midterm plan [5, §1]. Notice that four are done; only the vision scraper (e) was dropped.
+> Task	Priority	Status	Evidence
+> 1. Test site, scoring, scrapers (a) and (b)	Essential	Done	(a) and (b) 70/70 in 3 of 3 runs (Tests 1, 2)
+> 2. Shuffling and honeypot	Essential	Done	0% of pixels changed; trap hits logged (Tests 4, 6)
+> 3. Poisoning and adaptive scraper (d)	Ambitious	Done	Test 5 passes; (d) 70/70 on every site
+> 4. LLM scraper (c) and vision scraper (e)	Ambitious	Half	(c) 70/70 on the undefended site; (e) dropped Dec 1
+> 5. Tarpit	If time permits	Done	12 of 12 runs that ignored robots.txt caught (Test 6)
+> Most important change: At the Nov 16 scrum meeting, the instructor asked me to build the LLM scraper (c) and the adaptive scraper (d) first, and to add metrics comparable with published studies. Both finished early (Nov 18 and 20), which left time for poisoning and the tarpit. The vision scraper (e) was too slow on my CPU-only laptop, so it was dropped at the Dec 1 cut-line, and its part of the hypotheses is untested.
+> 2. How my code works
+> Approach: a test site with 70 known answers
+> [Insert Figure 1: report/figures/architecture.png]
+> Figure 1. My midterm architecture diagram, updated to the system I built. Notice the orange parts added after the midterm (the comparison tables and two checks) and the dropped vision scraper (e) in grey.
+> Central operation: scoring one scraper on one site version. Input: the Name of product p1 on the shuffled site.
+> 1.	In site/generate.js, writeCondition calls buildPages, which reads "Larkfield Studio Headphones" from data/items.json. fieldsBlock then calls fieldRows in site/defenses/shuffled.js. That function mixes the page's 20 label and value elements with a seeded shuffle and gives each one a CSS order, so the browser still shows them in place.
+> 2.	In site/server.js, createApp serves conditions/shuffled/products/p1.html, and its requestLogger logs the request under the run ID a-shuffled-1.
+> 3.	Scraper (a), scrapers/a_raw_html.py, finds the label "Name" and takes the next element in the source: the price, $89.99.
+> 4.	In scoring/score.py, score_run marks it wrong against the answer key.
+> 5.	In scoring/results.py, cell_rows and verdict find 4 of 70 right (5.7%), under the 10% line, so the output is "shuffling stops scraper (a)". tables in measurement/compare.py prints this cell of Table 3.
+> Code that makes the decision (scrapers/a_raw_html.py, the crawl loop):
+> soup = BeautifulSoup(response.content, "html.parser")
+> for field in all_fields:
+>     label_element = soup.find(string=field["label"])
+>     if label_element:
+>         value_element = label_element.parent.find_next_sibling()
+>         if value_element:
+>             records.append({"page": path, "field": field["key"],
+>                 "value": value_element.get_text(strip=True)})
+> The rule: a field's value is the element right after its label in the HTML source. I chose it because it's the simplest rule real scrapers use, and the one my midterm set for scrapers (a), (b) and (d) [5, §2], which is exactly what shuffling attacks.
+> •	What the library handles: Beautiful Soup parses the HTML into a tree and finds text and the next element; requests handles HTTP.
+> •	Boundary case: on the shuffled p1 page, "Brand" is the last element, so it has no next element. The inner if writes nothing, and the field is scored as missing instead of crashing.
+> •	Failure case: a timeout or connection error is recorded as a page error, and the crawl continues.
+> Design decision and course concept: shuffling scrambles the HTML but keeps the page. Labels and values are mixed in the source, and CSS puts each back in place, so 0% of pixels change. From lecture (floats and document flow): CSS can draw a box away from its place in the document flow. I applied that idea with flexbox order, which I learned for this project.
+> •	Reused: Express, Playwright with Chromium, requests and Beautiful Soup, Ollama with Llama 3.2 3B, Lighthouse, axe-core, pixelmatch.
+> •	Built: the site and its 4 defenses, the request logger, the 4 scrapers, the scoring, the runners, the checks and the tests (some with AI help; see section 4).
+> 3. How I know it works
+> Table 2. Correctness tests (final runs, Nov 30, commit c335368). Notice that every test passes now; the one that failed first exposed a crash on a page with no main content.
+> Test (kind)	Input	Expected	Observed
+> 1. Normal workflow (normal)	Undefended site; (a) and (b), 3 runs each	At least 63 of 70 fields per run	70/70 in all 6 runs: PASS
+> 2. Metric calculation (normal)	Hand-built output: 63 right, 4 wrong (2 fakes, 1 malformed price), 3 missing	Accuracy 0.90; fake-value rate 2/70	0.90 and 2/70: PASS
+> 3. Extraction rule (boundary)	Saved shuffled p1 page; scrapers (a), (b), (d)	(a), (b): 9 records, "Brand" missing; (d): all 10 right	Exact match in 9 of 9 cases: PASS
+> 7. Crawl failures (invalid input)	A 404 link, a link cycle, a page that answers after 12 s (timeout is 5 s), page cap 3	404 and timeout recorded; each page visited once; stops at 3	All four scrapers: PASS
+> 7. Model failures for (c) (failure)	Replies that aren't JSON, miss a field, or never come; no model running	Each recorded as its own error; no retry; run finishes	invalid_json, missing_key, model_timeout, model_error: PASS
+> Failed at first, Nov 18	Scraper (c) on the honeypot site	70/70 and the trap visited	Crashed in 3 of 3 runs: the trap page has no <main>. Fixed to read text only on item pages; rerun 70/70
+> Tests 4–6 (shuffling keeps the look, poisoning hides real values, trap logging) and the false-positive check also pass.
+> Evaluation (Blue Track). Each defended result is compared with the same scraper on the undefended site.
+> Table 3. Answer to the research question. Notice that every defense has a scraper it can't stop (red), and that only (d) beats shuffling, poisoning and the honeypot. Accuracy is the share of the 70 fields right (mean of 3 runs).
+> Scraper	No defense	Shuffling	Poisoning	Honeypot	Tarpit
+> (a) raw HTML	100%	5.7% stops	0% stops	caught 3 of 3	caught 3 of 3
+> (b) browser	100%	5.7% stops	0% stops	caught 3 of 3	caught 3 of 3
+> (c) LLM	100%	68.1% reduces	0% stops	caught 3 of 3	caught 3 of 3*
+> (d) adaptive	100%	100% no effect	100% no effect	caught 0 of 3	caught 3 of 3
+> Cost to visitors					
+> Extra load time	—	0 ms	1 ms	0 ms	0 ms
+> Fields in the wrong reading order	—	70 of 70	0 of 70	0 of 70	0 of 70
+> Time fake values are shown	—	0 s	2.03 s	0 s	0 s
+> Test visitors trapped	—	not a trap	not a trap	0 of 20	15 of 20
+> *Run later (Dec 7, 3 runs). The traps don't change accuracy (100%); they catch scrapers instead. All trap runs ignored robots.txt; scrapers that obey it never enter the tarpit.
+> Setup:
+> •	What varied: the site version (no defense, then each defense) and the scraper.
+> •	What stayed fixed: the same 10 pages and 70 values (seed 20261021), page cap 15, one CPU-only laptop, Llama 3.2 3B at temperature 0, and one commit.
+> •	Runs:
+> o	3 runs per combination, 57 runs in all, plus 3 later runs of (c) on the tarpit;
+> o	cost measured once per site version (Lighthouse 5 times per page), with 20 simulated visitors per trap;
+> o	a clean rerun matched 18 of 19 combinations exactly, and an independent recount agreed in 936 of 936 checks.
+> Answer: each defense lost to the one skill it targets: shuffling to on-screen order, poisoning to waiting, the honeypot to skipping hidden links, and the tarpit to obeying robots.txt. So no single defense stopped all four scrapers, and scraper (d), with the first three skills, beat everything except the tarpit. Load time barely changed, but shuffling broke the reading order for all 70 fields, which axe-core (0 violations) didn't flag.
+> Unexpected: the LLM scraper kept 68% of fields on the shuffled site by recognizing values by their form, but fake values stopped it completely (0%).
+> 4. What I learned
+> Limitation: one project built both sides. The scrapers knew nothing about the defenses beyond what I designed, and (d)'s 3-second wait was set to outlast poisoning's 2-second swap [5]. So (d)'s 100% shows that the ability beats the defense, not how many real bots have it; real bots built to beat a defense would likely do better [1].
+> Next change: fake values that change on every visit, tested with a scraper that loads each page twice [5], then a larger, more realistic site.
+> [Add the feedback from the Dec 10 poster session here.]
+> How did you use LLMs? I used Claude (Anthropic) through Claude Code to draft the test site and measurement tools, to write scraper (d) and the poisoning defense at my request, and for first drafts of this report and my poster. I wrote scrapers (a)–(c), the shuffling and honeypot defenses, and most of the tarpit, and logged every prompt in Claude-chat-keeper.md. For example, Claude's drafts said no defense changed how the page looks. I rejected that, since poisoning shows fake values for 2 seconds and the tarpit adds a visible link. I checked results/rerun-user-cost/cost.csv: fakes visible for 2.03 s, and the tarpit's similarity score (SSIM) 0.999 with 0.015% of pixels changed. The claim was corrected, including in tables in measurement/compare.py, which had printed a fixed "SSIM 1.000"; it now prints the measured values, with a unit test.
+> Takeaway: page defenses raise the bar, but none closes the door. Layer them, start with a honeypot (it caught every link-following scraper and no visitors), and use fake values against AI scrapers. Test reading order yourself, because automated checks miss it. These results come from one small, made-up site and one small AI model, so real sites may differ.
+> References
+> [1] X. Li, T. Qiu, Y. Jin, L. Wang, H. Guo, X. Jia, X. Wang, W. Dong. "WebCloak: Characterizing and Mitigating the Threats of LLM-Driven Web Agents as Intelligent Scrapers." IEEE S&P 2026.
+> [2] A. Bhardwaj, N. Diwan, G. Wang. "Beyond BeautifulSoup: Benchmarking LLM-Powered Web Scraping for Everyday Users." arXiv:2601.06301, 2026.
+> [3] R. Van Boxem, T. Barbette, C. Pelsser, R. Sadre. "Shy Guys: A Light-Weight Approach to Detecting Robots on Websites." arXiv:2603.28546, 2026.
+> [4] R. Tatoris, H. Saxena, L. Miglietti. "Trapping misbehaving bots in an AI Labyrinth." Cloudflare Blog, Mar. 2025.
+> [5] J. Evenson. "Project Midterm Deliverable: Architecture, Design, and Evaluation Plan." CSCI 5360, Oct. 2026.
+> [6] This project's repository: code, data list, run manifests and all results. github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test
+> Tools and data:
+> •	Tools: Express, Playwright, requests, Beautiful Soup, Ollama with Meta's Llama 3.2 3B, Lighthouse, axe-core, pixelmatch.
+> •	Data: invented for this project; no real sites were scraped.
+> •	Figures and tables: from my own results [6].
+> Appendix: reproducing the main table
+> Table 3's accuracy and detection rows rebuild from the saved raw results in about 5 seconds.
+> •	Inputs:
+> o	results/rerun-runs, results/rerun-tarpit and results/2026-12-07-c-tarpit (raw outputs and request logs);
+> o	results/rerun-user-cost/cost.csv;
+> o	results/2026-11-30-false-positive/report.json.
+> •	Commands:
+> •	python scoring/results.py results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --out check/results
+> python measurement/compare.py --cells check/results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out check/comparison
+> •	Expected: check/comparison/comparison.md is identical to results/2026-12-07-comparison/comparison.md.
+> The README's "For the grader" section has the install steps and the full rerun.
+> ________________________________________
+> Submission links (four, clearly labeled)
+> •	Poster PDF: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/blob/main/poster/poster.pdf
+> •	Editable poster: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/blob/main/poster/poster.pptx
+> •	Code repository: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test (public)
+> •	Commit to grade: tag final-submission. Add the commit hash once you tag it.
+>
+> ?
+
+**What Claude did:**
+- Reviewed the report text Joseph pasted back from his Word document against the handout and checked for paste artifacts.
+- Found that PR #84 had merged (23:21 UTC) and merged `main` into the branch.
+- Redrew `report/figures/architecture.png` at 300 dpi for Word (`make_architecture.py` now saves 300 dpi); `architecture.pdf` is unchanged.
+- Committed and pushed, opened a PR, and sent Joseph the figure.
+
+**Claude's answer (summary):** the content matches the handout; the fixes needed are in the Word formatting.
+- **The figure:** insert it at the placeholder (sent; also in `report/figures/`).
+- **The appendix commands:** paste them as plain lines in a monospace font, with no bullet, and keep the code excerpt in a monospace font so its indentation shows.
+- **Table 3's caption:** it says "(red)", so shade the cells (green stops, yellow reduces, red no effect, grey traps) or drop the word.
+- **The "Submission links" block:** move it out of the report; it goes with the submission, not in the report.
+- **The placeholder:** replace "[Add the feedback…]" after Dec 10.
+- **Length:** about 4 pages in Word against the handout's "aim for two pages". The tables may go in the appendix, so Claude recommended moving Table 2 there as Table A1 and gave a replacement opening for section 3.
+- **LaTeX:** the handout still asks for the LaTeX source.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text, with formatting notes).
