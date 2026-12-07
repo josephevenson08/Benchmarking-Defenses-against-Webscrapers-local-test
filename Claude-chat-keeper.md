@@ -494,6 +494,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Takeaway:** the LLM spotting values by their form is backed by [6] (the field-by-field results).
 
 **Sizes:** References 17 pt, the tools/data/AI-use lines 16 pt. All five designs pass `validate.py`; the problem, takeaway and references were checked in renders. No new outside sources: [1]–[4] are the papers Joseph supplied (D69, D70). | Leave the claims uncited | Joseph | The professor's poster instructions (References: credit sources); syllabus GAI policy (no AI-generated citations: [1]–[4] are Joseph's sources, [5]–[6] his own work); midterm §4; report §2, §9; D147. | Follows |
+| D149 | 460 | **The final poster design is option 1, clean light** (C45; Joseph first asked for option 3's file, then chose option 1). `poster/poster.pptx`, `poster/poster.pdf` and `poster-preview.png` are now option 1, with the corrected scraper diagram, the limitations list and the citations (D146–D148). The other four designs stay in `poster/options/`; the earlier template-style design stays as `poster/poster-v1-template-style.*`. | Options 2–5 | Joseph | The professor's poster instructions; D146–D148. | Follows |
 ---
 
 ## Questions register
@@ -934,6 +935,8 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J461 | 461 | can i get the powerpoint for option 1 | Sent option-1.pptx; option 1 made the official poster (D149) |
+| J460 | 460 | actually option 1 | Option 1 chosen (C45 → D149); interrupted, then completed in Turn 461 |
 | J459 | 459 | can i have the power point for option 3 | Sent option-3.pptx; asked whether it is the final pick |
 | J458 | 458 | make sure that you have a reference to what is claimed as well so like for scrapers didnt know about the defenses, the one small local LLM | Every poster claim cited; References numbered [1]–[6] with the midterm and the repository added (D148) |
 | J457 | 457 | i think it would also be good to mention limitations of this blue team research? | A five-bullet Limitations list added to the takeaway in all five designs (D147); design pick still pending (C45) |
@@ -1008,13 +1011,13 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | C42 | 384 | Which 2–3 metrics should the report keep for comparing the scrapers and defenses against each other? (multiple choice) Options: "Recall/accuracy (Recommended)", "Detection rate (Recommended)", "Cost to visitors (Recommended)" (one table: load-time change, reading order, seconds of fakes), "Fake-value rate". | Recall/accuracy, Detection rate, Cost to visitors | Closed (Turn 384; D118) |
 | C43 | 442 | Which poster title? Options: "Question + description (Recommended)", "Same as the report" (Benchmarking Defenses Against Automated and LLM-Based Web Scraping), "Name: description" (ScraperBench: …). Each made "Web Technologies Fall 2026" the subtitle. | Question + description (Recommended) | Closed (Turn 442) → D136 |
 | C44 | 453 | (1) Which look for the redesign? Options: "Light and modern (Recommended)", "Dark and bold", "Template colors, new layout". (2) Which new visuals (multi-select)? Options: annotated screenshot, LLM field-by-field chart, scraper speed chart, capability staircase. | (1) Light and modern. (2) "what do you think is most beneficial to someone reading my poster?" + scraper speed chart → Claude chose the annotated screenshot, the staircase and the speed chart | Closed (Turn 453) → D144 |
-| C45 | 456 | Which of the five poster designs? (1 clean light, 2 soft cards mirrored, 3 SLU blue cards, 4 dark navy mirrored, 5 editorial) | Pending | Open |
+| C45 | 456 | Which of the five poster designs? (1 clean light, 2 soft cards mirrored, 3 SLU blue cards, 4 dark navy mirrored, 5 editorial) | "actually option 1" (Turn 460; option 3's file was asked for first) | Closed (Turn 460) → D149 |
 
 ---
 
 ## Open items
 
-**▶ Resume here (Turn 448, Mon Dec 7):** the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 461, Mon Dec 7):** final poster = option 1 (D149), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -20795,3 +20798,33 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** whether option 3 is the final pick (C45 still open).
 
 **Direction and fit:** no new decision.
+
+### Turn 460 — 2026-12-07 17:30 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> actually option 1
+
+**What Claude did:** started to make option 1 the official poster; Joseph interrupted before any file changed. Completed in Turn 461.
+
+**Claude's answer (summary):** see Turn 461.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** C45 answered → D149.
+
+### Turn 461 — 2026-12-07 17:30 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> can i get the powerpoint for option 1
+
+**What Claude did:**
+- Sent `poster/options/option-1.pptx`.
+- Made option 1 the official poster: copied it to `poster/poster.pptx` and `.pdf` (the copy is byte-identical to `option-1.pptx`), and regenerated `poster-preview.png` (D149).
+
+**Claude's answer (summary):** the file; option 1 is now the official poster in the repo; Joseph's remaining steps.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D149 (Follows).
