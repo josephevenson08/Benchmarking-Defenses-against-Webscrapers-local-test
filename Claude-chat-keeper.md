@@ -453,6 +453,10 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 - **Left out:** the LLM field-by-field chart, to keep the poster uncluttered (Claude's recommendation; Joseph asked what helps readers most).
 - **Files:** `poster/poster.pptx` and `.pdf` are the new design; the old design is kept as `poster/poster-v1-template-style.*`.
 - **Checks:** `validate.py --original` passes; the full render was checked (one layout fix); the QR decodes; no template leftovers. | Keep the template style; dark and bold; template colors with a new layout | Joseph | The professor's poster instructions (the template "only for the format"; 36 × 48; the required sections; figures over text; annotated screenshots); D135–D143. | Follows (format kept: size and sections; the visual style changed at Joseph's request) |
+| D145 | 455 | **Thin blue outlines around each poster section** (Joseph's request, Turns 454–455). There are five rounded outlines (SLU blue, 2.5 pt, no fill): 1 problem and goal; 2 test site; 3 results; 4 takeaway; "The results hold" with the references.
+- **Spacing:** the problem panel was shortened 0.4 in, and the bottom row (takeaway, results hold, references) moved down 0.2 in, so the outlines sit 0.25–0.35 in apart and never touch.
+- **The friend's poster** (Mathew Shereni's, shared for reference) was looked at for how it separates its sections. Nothing from it was copied. One idea noted for Joseph: results grouped under numbered questions.
+- **Checks:** `validate.py --original` passes; the render was checked, with a zoom on the outline edges. | Leave the sections unoutlined | Joseph | The professor's poster instructions (readability, clear sections); D144. | Follows |
 ---
 
 ## Questions register
@@ -893,6 +897,8 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J455 | 455 | (re-sent with the friend's poster attached) can you put a small blue outline around each section? to sectionate each part, this was my friends poster as well if you want to look at it for sections etc | Thin blue outlines around the 5 sections, with spacing so none touch (D145) |
+| J454 | 454 | can you put a small blue outline around each section? to sectionate each part | Same request as Turn 455, which re-sent it with an attachment; handled there |
 | J453 | 453 | can you make the layout and format different by chance, i dont want mine to look like everyone elses in a sense, i would also like maybe a graph as well and more visuals or different visuals, | C44 asked; poster redesigned light and modern, with a screenshot, a staircase, a flow and a speed chart (D144) |
 | J452 | 452 | ok let me see the poster | Poster preview image rendered and sent |
 | J451 | 451 | the CSS lecture slides (Lectures 6 and 7) and the midterm study guide: "i think the only flexible layout for css we covered was the floating technique" | Slides searched: no flexbox; class concept changed to floats and document flow (D143) |
@@ -20637,7 +20643,13 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 
 > can you put a small blue outline around each section? to sectionate each part
 
-<!-- chat-keeper:pending -->
+**What Claude did:** nothing separately. Turn 455 re-sent this request with the friend's poster attached, and both were handled together there.
+
+**Claude's answer (summary):** see Turn 455.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 455 (D145).
 
 ### Turn 455 — 2026-12-07 17:12 UTC
 
@@ -20645,4 +20657,14 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 
 > @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/1c240a2a-B10_poster_Mathew_Shereni.pdf" can you put a small blue outline around each section? to sectionate each part, this was my friends poster as well if you want to look at it for sections etc
 
-<!-- chat-keeper:pending -->
+**What Claude did:**
+- Rendered the friend's poster (copied to the scratchpad as untrusted input) to see how it separates its sections.
+- Added five outlines and adjusted the spacing (D145). The poster passes `validate.py`, and the render was checked, including a zoom on the outline edges.
+- Saved the poster and preview to `poster/` (commit `f7b1783`).
+- The first log write stopped at its check (two pending entries); this entry fills both.
+
+**Claude's answer (summary):** the outlined poster. One optional idea from the friend's layout: results grouped under numbered questions.
+
+**Questions Claude asked:** none (the numbered-questions idea was offered, not asked).
+
+**Direction and fit:** D145 (Follows).
