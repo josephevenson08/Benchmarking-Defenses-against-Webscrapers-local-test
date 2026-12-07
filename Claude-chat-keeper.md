@@ -550,6 +550,15 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 4. **Takeaway's first line, now plain:** "No single defense stops every scraper", with the metaphor second.
 
 Option 1 only; `validate.py` passes; the full poster was checked in a render. | Leave the abstract wording | Joseph | The professor's one-minute rule (explain the problem, what was built, what was learned); "put your main finding near the top"; captions say what to notice. | Follows |
+| D157 | 473–474 | **Clearer scraper definitions in Fig. 2, with the link behavior said once.**
+- **The four definitions:** each says what kind of program the scraper is and how it reads a page:
+  - (a) a simple script that downloads each page's code and reads it top to bottom, taking the text after each label, never running the page's scripts;
+  - (b) opens each page in a real windowless browser (headless Chromium), so scripts run, then reads the code like (a);
+  - (c) opens the page like (b), copies the text a person could see, and asks a small local AI model (Llama 3.2 3B) to pick out each value;
+  - (d) opens the page, waits until it stops changing, ignores anything hidden (links included), and reads in on-screen order; no AI model.
+- **Joseph's fix:** "Follows every link" was repeated in three boxes. It was removed and stated once in the Fig. 2 caption: "(b)–(d) use a real browser; only (c) uses an LLM; only (d) waits. (a)–(c) follow every link, even hidden ones."
+- **Sources:** D51, D99; (c)'s `inner_text`.
+- **Scope and checks:** option 1 only; `validate.py` passes; the boxes and caption were checked in a render. | Keep D154's wording | Joseph | The professor's poster instructions (approach: explain how it works); the one-minute reader; D154. | Follows |
 ---
 
 ## Questions register
@@ -990,6 +999,8 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J474 | 474 | follows every link is said for three of them thats pretty repetitive | Link behavior removed from the boxes and stated once in the Fig. 2 caption (D157) |
+| J473 | 473 | can you give me better definitions for each of the scrapers? | Clearer definitions written and put in the Fig. 2 boxes (D157) |
 | J472 | 472 | whats a short definition of chromium | Defined Chromium and headless; offered to add it to the poster |
 | J471 | 471 | ok do the fixes youd make | The four one-minute fixes applied (D156) |
 | J470 | 470 | (mid-turn) the one-minute rule: a visitor should be able to explain the problem, what was built or investigated, and what was learned; check this before the next revision | One-minute check: problem and build pass; "what you learned" at risk; four concrete fixes proposed |
@@ -21091,3 +21102,34 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** whether to add the definition to the poster (in chat).
 
 **Direction and fit:** no new decision.
+
+### Turn 473 — 2026-12-07 17:59 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> can you give me better definitions for each of the scrapers?
+
+**What Claude did:** wrote clearer scraper definitions and put them in the Fig. 2 boxes. Rebuilt option 1; it passes `validate.py`, and the render was checked. Joseph interrupted before the save (Turn 474).
+
+**Claude's answer (summary):** the four definitions (see D157).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D157.
+
+### Turn 474 — 2026-12-07 18:00 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> follows every link is said for three of them thats pretty repetitive
+
+**What Claude did:**
+- Removed "Follows every link" from the boxes and stated the link behavior once in the Fig. 2 caption (18 pt, one line).
+- Rebuilt option 1; it passes `validate.py`, and the render was checked.
+- Updated `poster/poster.*`, `option-1.*` and the preview (D157).
+
+**Claude's answer (summary):** agreed it was repetitive; the caption now carries the link behavior.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D157 (Follows).
