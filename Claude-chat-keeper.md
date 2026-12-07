@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J506 | 506 | i thought the tarpits entrance was hidden to visitors and meant for scrapers? | No: a visible footer link, kept from polite crawlers by robots.txt; why visible suits the design; the trade-off |
 | J505 | 505 | ok now downside | Revised Downside text: 15 of 20 visitors trapped about 10 s each; the random-click caveat; the lesson |
 | J504 | 504 | ok now the unexpecteed part | Revised Unexpected text with 68% against 0%; the why and the lesson explained |
 | J503 | 503 | but d is shown for all shuffling posioning and honeypot | Dropped the repeated "(d)"; one line after the list says (d) has the first three skills |
@@ -21751,3 +21752,19 @@ Color "Scraper (d)" orange.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help).
+
+### Turn 506 — 2026-12-07 18:56 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i thought the tarpits entrance was hidden to visitors and meant for scrapers?
+
+**What Claude did:** no project files changed apart from this log. Checked `site/defenses/tarpit.js`: `footer` returns a plain `<a href="/maze/start">Archive</a>` with no hiding, and `disallow = ["/maze/"]`. Checked the user-cost report: the tarpit pages differ from the baseline by 0.015% of pixels, which is that visible link.
+
+**Claude's answer (summary):** no, the tarpit's entrance is a visible link. robots.txt (`Disallow: /maze/`) keeps rule-following crawlers out; nothing hides it from people. This matches the midterm's tarpit row (a footer link plus the robots.txt rule).
+- **Why visible suits the experiment:** a hidden link would duplicate the honeypot, and (d), which skips hidden links, would never be caught. The visible link isolates the one skill the tarpit targets, obeying robots.txt.
+- **The trade-off** is the poster's Downside (15 of 20 visitors entered), and it is a good point to explain at the defense.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
