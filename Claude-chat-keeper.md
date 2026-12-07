@@ -618,6 +618,38 @@ The poster and report additions (D159) stand. | — | Claude (verification) | Mi
 - **The poster files:** Joseph's final PPTX and PDF (`validate.py` passes; 48 × 36 in) replace Claude's version as `poster/poster.pptx` and `.pdf`; the preview PNG was regenerated from his PDF. Claude's drafts stay in `poster/options/`.
 - **README:** the Milestone 4 poster line was updated.
 - **Claude's view, given in Turn 541:** restoring the line on the poster itself would be clearest; Joseph decided on the repository. | Restore the line on the poster | Joseph | Syllabus GAI policy (disclosure, no misrepresentation); D132, D135; CLAUDE.md (disclose Claude's parts). | Interprets (disclosure kept, in the repository rather than on the poster) |
+| D166 | 545 | **The repository's documents brought up to date for the final submission** (Joseph: "revise the github and make sure everything is up to date, includinf readme information and all files").
+- **`README.md`:**
+  - **New sections:** "Results at a glance" (accuracy, detection and cost tables, speed, the main finding, the checks, and links to the folders, all from the Nov 30 rerun plus the (c) tarpit runs) and "Final deliverables". The poster's QR code leads here.
+  - **Corrected:**
+    - the status line;
+    - (e) is shown as dropped, in the scraper table and the architecture diagram;
+    - (b) and (c) are described as their code works;
+    - the tarpit's visible "Archive" entrance;
+    - the grid as run (19 cells, 57 runs, plus 3);
+    - the actual repository layout (no `prompts/` folder; `poster/` added);
+    - the supplementary run's commands added to "Reproduce";
+    - the Testing table now has each test's final result;
+    - the unit-test counts (30, 36 and 78);
+    - the standard-metrics roadmap item is ticked;
+    - a supplementary-check item;
+    - the scope change as it happened, and the poster's five limitations.
+  - **AI-use section:** (e) was never built; this README and the documents are Claude's drafts.
+  - **Removed:** the stale "will be added as each part is built" line.
+- **`SCHEDULE.md`:** the rows from Nov 24 on are marked done with their dates and decision IDs. A "where things stand" note replaces the Nov 16 resume note.
+- **`docs/metrics-plan.md`:**
+  - final status;
+  - "Ours, same metric" filled for (a)–(d) from the rerun;
+  - "ladder" replaced (D154);
+  - "if built" removed.
+- **`results/README.md` (new):** an index of the 55 folders: final, supplementary, the original runs, and earlier work.
+
+Joseph's own files were not edited. Found and left for him: leftover instruction comments from D119 in `site/defenses/tarpit.js` (lines 25–27), and the blank by-eye sheet in `results/2026-11-30-test4/by-eye.md`. | Leave the README as of Dec 5 | Claude, at Joseph's request | Midterm §5 (reproducibility manifest, README) and §7 Milestone 4 ("final README"); syllabus final deliverables (code and instructions); D129, D130. | Follows |
+| D167 | 545 | **Tables for all 60 runs, and the comparison's "looks the same" line now uses the measured values.**
+- **`results/2026-12-07-results-all` and `results/2026-12-07-comparison`:** `scoring/results.py` and `measurement/compare.py` over the rerun's 57 runs plus the 3 (c) tarpit runs. They match the poster's Fig. 4 and 5 ((c) on the tarpit: 100%, caught 3 of 3).
+- **The D164 recount, rerun:** it now points at the committed results folder instead of a scratchpad path. Same 856 of 856 agree, and the same body.
+- **`measurement/compare.py`:** its last line said "no change for any defense: … SSIM 1.000", a fixed sentence. The tarpit's SSIM is 0.999 (its visible link), the same overstatement as D163. It now prints each defense's SSIM and the axe-core total from `cost.csv`, with a new unit test (measurement tests 78 pass).
+- **Kept as recorded:** `results/rerun-comparison` (the laptop's Nov 30 output). | Leave the combined tables in the scratchpad | Claude | Midterm §5 (3 runs per cell; independent check); D158, D163, D164. | **Adds** (tables beyond the 57-run grid; the headline stays 57 runs) |
 ---
 
 ## Questions register
@@ -1058,6 +1090,7 @@ The poster and report additions (D159) stand. | — | Claude (verification) | Mi
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J545 | 545 | revise the github and make sure everything is up to date, includinf readme information and all files | README, SCHEDULE, metrics plan and a new results index brought up to date; 60-run tables; compare.py's SSIM line fixed (D166, D167); PR opened |
 | J544 | 544 | ok merged | PR #80 merged; main merged into the branch; the final poster files and README disclosure are on main; only Joseph's steps remain |
 | J543 | 543 | ok now continue | #79 had merged before the final poster commit; merged main and opened PR #80 (final poster files, README disclosure, log) |
 | J542 | 542 | just mentioned it on the github not the powerpoint | Disclosure added to the README's AI section; his final poster files are now `poster/poster.*` (D165) |
@@ -1223,7 +1256,7 @@ The poster and report additions (D159) stand. | — | Claude (verification) | Mi
 
 ## Open items
 
-**▶ Resume here (Turn 544, Mon Dec 7):** PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 545, Mon Dec 7):** the repository's documents are up to date (D166): the README has "Results at a glance" and "Final deliverables", SCHEDULE and the metrics plan are current, and `results/README.md` indexes the folders. The 60-run tables are in `results/2026-12-07-*` (D167). These are on a PR for Joseph to merge. Optional for him: tidy the D119 instruction comments in `site/defenses/tarpit.js` (lines 25–27); fill in `results/2026-11-30-test4/by-eye.md`. Earlier note (Turn 544): PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -22569,3 +22602,26 @@ Also listed what the project built on top of them: the generator, the defenses, 
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (CLAUDE.md "Keep GitHub in sync", D40/D41).
+
+### Turn 545 — 2026-12-07 20:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> revise the github and make sure everything is up to date, includinf readme information and all files
+
+**What Claude did:**
+- **Merged and checked:** merged `origin/main` (PR #80) into the branch. Read every document in the repository against the final state: README, SCHEDULE, `docs/`, the defenses README, `config.json`, `package.json` and `.gitignore`. Also checked the GitHub description (fine), open PRs (none) and tags (none yet).
+- **Results:** checked every number used against `results/rerun-*`, `results/2026-11-30-*` and the (c) tarpit folders. Built the 60-run tables and comparison, and reran the D164 recount against them: 856/856, the same.
+- **`measurement/compare.py`:** fixed its fixed-text SSIM line and added a test. Ran all unit tests: Node 30, scoring 36, measurement 78; all pass.
+- **Documents:** updated `README.md`, `SCHEDULE.md` and `docs/metrics-plan.md`, and added `results/README.md` (D166, D167). Checked every README link and anchor.
+- **Committed and pushed, and opened a PR into `main`.**
+
+**Claude's answer (summary):** what was out of date and what changed in each file, with ⚠️ merge needed. Two items are Joseph's own files, which Claude did not edit:
+- leftover instruction comments from D119 in `site/defenses/tarpit.js` (lines 25–27);
+- the blank rerun by-eye sheet, `results/2026-11-30-test4/by-eye.md` (the Nov 10 sheet is filled in).
+
+The GitHub description is fine; topics could be added in the repository settings if he wants.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D166 (Follows), D167 (Adds).

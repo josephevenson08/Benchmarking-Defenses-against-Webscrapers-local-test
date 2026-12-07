@@ -4,9 +4,13 @@
 
 - **Author:** Joseph Evenson
 - **Track:** Blue Track (Research)
-- **Status:** Experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) measured: 57 scraper runs, user cost, Tests 1–7 and the false-positive check pass; scraper (e) dropped at Cut-line 2 (D128). Report drafted (Dec 5, D132). Left for Dec 10: the final report PDF, the poster and demo, and the submission tag. To reproduce everything, see [Reproduce the results](#reproduce-the-results).
+- **Course:** CSCI 5360 Web Technologies, Saint Louis University, Fall 2026
+- **Status (Dec 7):**
+  - **Done:** experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) were measured: 57 scraper runs, plus 3 supplementary runs of (c) on the tarpit (Dec 7, D158). User cost, Tests 1–7 and the false-positive check pass. Scraper (e) was dropped at Cut-line 2 (D128). The report was drafted Dec 5 (D132); the poster was finalized Dec 7 (D165).
+  - **Left for the Dec 10 deadline:** the final report PDF, printing and submitting the poster, the demo, and the submission tag.
+- **Results:** see [Results at a glance](#results-at-a-glance). To reproduce everything, see [Reproduce the results](#reproduce-the-results).
 
-This project builds a small local test site and four scrapers of increasing capability, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
+This project builds a small local test site and four scrapers, from a plain HTML parser to an LLM and an adaptive browser scraper, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
 
 > Everything runs locally on one laptop against a synthetic site on `localhost`. No real or third-party websites are scraped, and no personal data is used.
 
@@ -14,7 +18,7 @@ This project builds a small local test site and four scrapers of increasing capa
 
 ## Research question
 
-Which of four page-level defenses (DOM shuffling, honeypot links, live DOM poisoning, and an optional tarpit) stop which of four scrapers of increasing capability, and what does each defense cost real visitors in speed, visual fidelity, and accessibility?
+As stated in the midterm: which of four page-level defenses (DOM shuffling, honeypot links, live DOM poisoning, and an optional tarpit) stop which of four scrapers of increasing capability, and what does each defense cost real visitors in speed, visual fidelity, and accessibility?
 
 **Hypothesis (capability matching):** a defense lowers a scraper's accuracy only if the scraper lacks the capability that the defense targets. No single defense is expected to stop all four scrapers.
 
@@ -27,17 +31,83 @@ Which of four page-level defenses (DOM shuffling, honeypot links, live DOM poiso
 | **DOM shuffling** | Scrambles label and value elements in the HTML source with a seeded shuffle, then restores the on-screen order with the CSS `order` property in a flex layout. | Essential |
 | **Honeypot link** | Adds one `display:none` link per page that points to a trap path. Any request to the trap path is logged as a hit. | Essential |
 | **Live DOM poisoning** | Puts a same-format fake value in the HTML for each field. A page script waits 2 seconds, fetches the real values from a per-page JSON file, and swaps them in. | Ambitious |
-| **Tarpit** | A `/maze/<hash>` route that returns generated filler pages, each linking to more maze pages, with a fixed delay. `/maze/` is disallowed in `robots.txt`. | If time permits |
+| **Tarpit** | A visible footer link ("Archive") leads into a `/maze/<hash>` route that returns generated filler pages, each with 5 links to more maze pages, after a 2-second delay. `/maze/` is disallowed in `robots.txt`, so only crawlers that ignore it walk in. | If time permits |
 
 ## Scrapers
 
 | Scraper | How it works | Tier |
 |---|---|---|
-| **(a) Raw HTML** | HTTP client and HTML parser. Crawls from the home page and takes the text after each label in source order. | Essential |
-| **(b) Browser text** | Playwright with headless Chromium. Reads the rendered text right after the load event. | Essential |
-| **(c) LLM** | Sends (b)'s rendered text to a local model through Ollama at temperature 0 and parses a JSON reply. Model: `llama3.2:3b` (chosen Nov 17 after timing three models). | Ambitious |
-| **(d) Adaptive** | Playwright. Waits for 3 seconds without DOM changes (10-second timeout), ignores hidden elements, and sorts fields by computed CSS order. | Ambitious |
-| **(e) Vision** | Takes a screenshot of each listed page and sends it to a local vision model through Ollama. Follows no links. | Ambitious |
+| **(a) Raw HTML** | HTTP client (requests) and HTML parser (Beautiful Soup). Crawls from the home page and takes the text after each label in source order. | Essential |
+| **(b) Browser** | Playwright with headless Chromium, so page scripts run. Takes the page's HTML right after the load event and reads it with (a)'s rule. | Essential |
+| **(c) LLM** | Opens each page in Chromium like (b), takes the visible text of its main content, and sends it to a local model through Ollama at temperature 0; parses a JSON reply. Model: `llama3.2:3b` (chosen Nov 17 after timing three models). | Ambitious |
+| **(d) Adaptive** | Playwright. Waits for 3 seconds without DOM changes (10-second timeout), ignores hidden elements (hidden links too), and sorts fields by computed CSS order. No AI model. | Ambitious |
+| ~~**(e) Vision**~~ | Planned: a screenshot of each listed page sent to a local vision model. **Dropped at Cut-line 2 and not built** (D128): a vision model on the CPU-only laptop was too slow. | Ambitious |
+
+## Results at a glance
+
+From the clean rerun (Nov 30, commit `c335368`, 57 runs) plus the supplementary runs of (c) on the tarpit (Dec 7, 3 runs). Each cell is the mean of 3 runs.
+
+**Accuracy:** the share of the 70 fields each scraper got right. *Stops* means accuracy fell below 10%; *reduces* means a smaller drop; no label means no effect.
+
+| Scraper | No defense | Shuffling | Honeypot | Poisoning | Tarpit |
+|---|---|---|---|---|---|
+| (a) Raw HTML | 100% | 5.7% (stops) | 100% | 0% (stops) | 100% |
+| (b) Browser | 100% | 5.7% (stops) | 100% | 0% (stops) | 100% |
+| (c) LLM | 100% | 68.1% (reduces) | 100% | 0% (stops) | 100% |
+| (d) Adaptive | 100% | 100% | 100% | 100% | 100% |
+
+**Detection:** the two traps leave accuracy alone and catch scrapers instead. The tarpit runs ignored robots.txt. Scrapers that obey it never enter (Test 6).
+
+| Scraper | Honeypot caught it | Tarpit caught it | Time lost in the tarpit per run |
+|---|---|---|---|
+| (a) Raw HTML | 3 of 3 runs | 3 of 3 runs | 10.1 s |
+| (b) Browser | 3 of 3 runs | 3 of 3 runs | 10.1 s |
+| (c) LLM | 3 of 3 runs | 3 of 3 runs (Dec 7) | 10.1 s |
+| (d) Adaptive | 0 of 3 runs | 3 of 3 runs | 22.2 s |
+
+**Cost to visitors:** each defense against the undefended site. The screenshots were taken after a 3 s wait, so poisoning's first 2 s of fake values are counted separately.
+
+| Defense | Load-time change (LCP) | Fields out of reading order | Fake values on screen | Looks the same once loaded (SSIM) | axe-core violations | HTML size | Simulated visitors trapped |
+|---|---|---|---|---|---|---|---|
+| Shuffling | +0.09 ms | 70 of 70 | none | 1.000 | 0 | +21.2% | — |
+| Honeypot | +0.29 ms | 0 of 70 | none | 1.000 | 0 | +2.8% | 0 of 20 |
+| Poisoning | +1.36 ms | 0 of 70 | 2.03 s | 1.000 | 0 | +17.5% | — |
+| Tarpit | +0.01 ms | 0 of 70 | none | 0.999 (its visible link) | 0 | +1.6% | 15 of 20 |
+
+**Speed:** time per page on the undefended site was 0.014 s for (a), 0.020 s for (b), 3.04 s for (d) and 5.03 s for (c). So (d) is about 200× slower than (a), and (c) about 350×.
+
+**Main finding:** no single defense stopped every scraper. Each one is fully beaten by one skill:
+
+| Defense | Beaten by |
+|---|---|
+| Shuffling | Reading in on-screen order |
+| Poisoning | Waiting |
+| Honeypot | Skipping hidden links |
+| Tarpit | Obeying robots.txt |
+
+The adaptive scraper (d) has the first three skills, so it beat shuffling, poisoning and the honeypot. Only the tarpit caught it, because it was set to ignore robots.txt. The capability-matching prediction held in all 15 cells it covered, in the report's cell-by-cell check.
+
+**Checks:**
+- The independent recount agrees in 936 of 936 checks for the rerun, and 856 of 856 with the (c) tarpit runs.
+- The clean rerun matched 18 of 19 cells exactly. The exception is (c) on shuffled: 47, 48 and 48 fields against 48, 49 and 49, with the same verdict.
+- Tests 1–7 and the false-positive check pass.
+
+**Where the numbers come from:**
+- [`results/rerun-comparison/comparison.md`](results/rerun-comparison/comparison.md) and [`results/2026-12-07-comparison/comparison.md`](results/2026-12-07-comparison/comparison.md);
+- [`results/rerun-results/summary.md`](results/rerun-results/summary.md);
+- [`results/rerun-user-cost/report.md`](results/rerun-user-cost/report.md).
+
+[`results/README.md`](results/README.md) says which folder holds what.
+
+## Final deliverables (Dec 10)
+
+| Deliverable | Where |
+|---|---|
+| Code and instructions | This repository: [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
+| Technical report | Drafted Dec 5 (D132); the author is revising it and will submit it as a PDF |
+| Poster (36 × 48 in) | [`poster/poster.pdf`](poster/poster.pdf) and [`poster/poster.pptx`](poster/poster.pptx), the author's final files (D165). Its QR code links here. |
+| Demo and project defense | In class, with the poster |
+| AI-use record | [`Claude-chat-keeper.md`](Claude-chat-keeper.md) and [AI assistance](#ai-assistance) |
 
 ---
 
@@ -48,7 +118,7 @@ One data list is the only source of site content and also the answer key for sco
 - **6 products × 10 fields:** name, brand, category, price, SKU, rating, review count, availability, release date, description
 - **2 articles × 5 fields:** title, author, publish date, tags, summary
 
-That gives **70 scored fields**. A page generator turns the data list into a 10-page static site for each condition: `baseline`, `shuffled`, `honeypot`, `poisoned` (plus `tarpit` if built). The home page links to a products page, which lists the 6 product pages, and directly to the 2 article pages. Each item page shows its fields as label-and-value rows. Link text and page titles never contain a scored value, so each value appears only in its own row.
+That gives **70 scored fields**. A page generator turns the data list into a 10-page static site for each condition: `baseline`, `shuffled`, `honeypot`, `poisoned` and `tarpit`. The home page links to a products page, which lists the 6 product pages, and directly to the 2 article pages. Each item page shows its fields as label-and-value rows. Link text and page titles never contain a scored value, so each value appears only in its own row.
 
 An Express server on `localhost:3000` serves one condition at a time, serves `robots.txt`, and logs every request. Each scraper puts its run ID in the `User-Agent` header as `run=<id>`, so every logged request maps back to a run.
 
@@ -60,9 +130,9 @@ flowchart TB
     GEN --> COND[("Condition folders<br/>+ fake-values file")]
     COND --> SRV["Express server + request logger<br/>localhost:3000"]
     RUN["Experiment runner<br/>(Python)"] -->|starts server per condition| SRV
-    RUN -->|launches 3 runs per scraper| SCR["Scrapers (a)–(e)<br/>(Python, Playwright)"]
+    RUN -->|launches 3 runs per scraper| SCR["Scrapers (a)–(d)<br/>(Python, Playwright)"]
     SCR -->|HTTP / headless Chromium| SRV
-    SCR -.->|"(c) and (e) only"| OLL["Ollama<br/>localhost:11434"]
+    SCR -.->|"(c) only"| OLL["Ollama<br/>localhost:11434"]
     SRV --> LOG[("Request log")]
     SCR --> OUT[("Scraper output JSON")]
     DL --> SCORE["Scoring script"]
@@ -71,15 +141,16 @@ flowchart TB
     OUT --> SCORE
     SCORE --> RES[("Results tables (CSV)")]
     COST["User-cost runner<br/>pixel-diff, Lighthouse, axe-core"] --> RES
+    RES --> CHK["Comparison tables and figures<br/>+ independent recount"]
 ```
 
-All storage is plain files (JSON, CSV, and logs). There is no database.
+All storage is plain files (JSON, CSV, and logs). There is no database. Scraper (e) was planned to use Ollama too, but it was dropped (D128).
 
 | Layer | Technology |
 |---|---|
 | Test site | Node.js, Express |
 | Scrapers | Python, Playwright, an HTTP client and HTML parser |
-| Local models for (c) and (e) | Ollama (CPU) |
+| Local model for (c) | Ollama (CPU) with `llama3.2:3b` |
 | User-cost measures | Lighthouse, axe-core, pixelmatch |
 | Scoring and analysis | Python (JSON and CSV) |
 
@@ -100,10 +171,10 @@ A defense **stops** a scraper when accuracy falls below 10%. Raw accuracy is alw
 **The three measures the report uses** (after the Nov 23 scrum meeting, D118): the report compares the scrapers and defenses against each other with just three measures, and leaves the comparison with published research for later.
 
 1. **Accuracy (recall):** share of the 70 fields each scraper got right on each site. It shows what shuffling and poisoning do.
-2. **Detection rate:** share of a scraper's runs that the honeypot (and the tarpit, when built) caught. It shows the trap defenses, which don't lower accuracy.
+2. **Detection rate:** share of a scraper's runs that the honeypot or the tarpit caught. It shows the trap defenses, which don't lower accuracy.
 3. **Cost to visitors:** one row per defense, with the load-time change (Lighthouse LCP), the fields out of reading order, and the seconds of fake values on screen.
 
-`measurement/compare.py` makes the accuracy grid, the detection chart and the three tables (`results/2026-11-25-comparison`). The other metrics below are still computed in `cells.csv` and `cost.csv`.
+`measurement/compare.py` makes the accuracy grid, the detection chart and the three tables: `results/rerun-comparison` for the clean rerun's 57 runs, and `results/2026-12-07-comparison` with the 3 supplementary (c) tarpit runs added. The other metrics below are still computed in `cells.csv` and `cost.csv`.
 
 **Standard, comparable metrics** (added after the Nov 16 scrum meeting, so the results can be read against published work). Each is used by a published study; see [`docs/metrics-plan.md`](docs/metrics-plan.md) for the definitions, sources and a related-work table.
 
@@ -119,29 +190,35 @@ What scrapers write, and how the scoring script decides a value is correct, is d
 
 ## Experiment design
 
-- **Grid (as re-planned on Nov 16):** scrapers (a)–(d) on `baseline`, `shuffled`, and `honeypot`: 12 cells × 3 runs = 36 scraper runs. The midterm's full grid (19 cells × 3 = 57 runs) adds `poisoned` and scraper (e); those, and the tarpit, are run only if (c) and (d) finish early, and are otherwise reported as not done.
+- **Grid as run:** scrapers (a)–(d) on `baseline`, `shuffled`, `honeypot` and `poisoned` (16 cells), plus (a), (b) and (d) on `tarpit` with robots.txt ignored (3 cells): 19 cells × 3 runs = **57 scraper runs**. A supplementary run of (c) on `tarpit` (3 runs, Dec 7, D158) makes 60. Scraper (e) was dropped (D128).
+- **How the grid changed:** the Nov 16 re-plan made the Essential grid (a)–(d) on `baseline`, `shuffled` and `honeypot` (36 runs). Poisoning and the tarpit were added because (c) and (d) finished early (D106, D112, D122).
 - **Baseline gate:** a scraper must reach at least 90% accuracy on `baseline` before any of its defended runs count.
 - **Reporting:** mean and min–max over 3 runs per cell. A difference smaller than the baseline min–max range is not counted as an effect.
 - **User cost:** measured once per condition on the same 10 pages, with screenshots taken after a 3-second wait and Lighthouse run 5 times per page (median reported).
 
 ---
 
-## Planned repository layout
-
-This layout is a plan and may change during development.
+## Repository layout
 
 ```
-data/          data list (ground truth for the site and for scoring)
-docs/          specifications (scraper output format) and the metrics plan
-site/          Node.js page generator, defenses, Express server, request logger
-scrapers/      Python scrapers (a)–(e)
-prompts/       prompt files for (c) and (e)
-scoring/       scoring script and its tests
-measurement/   experiment runner and user-cost runner
-results/       one dated folder per experiment (outputs, logs, CSVs, manifest)
+data/          items.json: the data list (the site's content and the answer key; scrapers never read it)
+               fields.json: the field labels scrapers may read
+docs/          scraper output format and matching rules; the metrics plan and related-work table
+site/          page generator, Express server and request logger, Node tests
+site/defenses/ one file per defense: shuffled.js, honeypot.js, poisoned.js, tarpit.js
+scrapers/      a_raw_html.py, b_browser_text.py, c_llm_text.py (its prompt is in the file), d_adaptive.py
+scoring/       scoring script, results tables (results.py), the Test 2 fixture and tests
+measurement/   experiment runner, user-cost runner, Tests 1 and 3–7, false-positive check,
+               comparison, figures, independent recount, model timing, and their tests
+results/       one folder per experiment (outputs, request logs, CSVs, manifest); see results/README.md
+poster/        the final poster (poster.pptx, poster.pdf, poster-preview.png) and earlier drafts
+               (options/ holds the five designs, poster-v1-template-style.* the first draft)
 conditions/    generated sites, one folder per condition (rebuilt by the generator, not committed)
 logs/          request logs from the server (not committed)
-config.json    port, page cap, delays, seeds, number of runs
+config.json    port, page cap, delays, seed, runs per cell, trap path
+package.json, requirements.txt   pinned Node and Python packages
+SCHEDULE.md    the day-by-day plan and what happened on each day
+CLAUDE.md, Claude-chat-keeper.md, .claude/   the AI-use rules, the AI-use log, and the hooks that keep it filled in
 ```
 
 ## Setup
@@ -215,6 +292,10 @@ Run one step at a time, with nothing else running, since timings are measured. I
    python measurement/run_experiment.py --scrapers a b c d --conditions baseline shuffled honeypot poisoned --out results/rerun-runs
    python measurement/run_experiment.py --scrapers a b d --conditions tarpit --robots ignore --out results/rerun-tarpit
    ```
+   Optional, the supplementary check (D158; about 5 minutes, Ollama running):
+   ```
+   python measurement/run_experiment.py --scrapers c --conditions tarpit --robots ignore --out results/2026-12-07-c-tarpit
+   ```
 5. **The results tables:**
    ```
    python scoring/results.py results/rerun-runs results/rerun-tarpit --out results/rerun-results
@@ -227,6 +308,12 @@ Run one step at a time, with nothing else running, since timings are measured. I
    ```
    python measurement/compare.py --cells results/rerun-results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/<date>-false-positive/report.json --out results/rerun-comparison
    python measurement/cross_check.py --runs results/rerun-runs results/rerun-tarpit --results results/rerun-results --cost results/rerun-user-cost --out results/rerun-cross-check
+   ```
+   With the supplementary (c) runs added (60 runs):
+   ```
+   python scoring/results.py results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --out results/2026-12-07-results-all
+   python measurement/compare.py --cells results/2026-12-07-results-all/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out results/2026-12-07-comparison
+   python measurement/cross_check.py --runs results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --results results/2026-12-07-results-all --out results/2026-12-07-c-tarpit-cross-check
    ```
 
 ### What should match
@@ -258,7 +345,7 @@ npm test                       # checks for the generator and server
 
 ```bash
 python scoring/score.py <scraper output.json> [--fakes fakes.json] [--records records.csv] [--json]
-python -m unittest discover -s scoring/tests -t .   # 34 checks, including the hand-calculated Test 2
+python -m unittest discover -s scoring/tests -t .   # 36 checks, including the hand-calculated Test 2
 ```
 
 The scoring rules and the output format scrapers must write are in [`docs/scraper-output.md`](docs/scraper-output.md).
@@ -433,21 +520,27 @@ It reads each page's visible text from the generated baseline site, sends it to 
 
 The timing prompt is only for comparing speed; scraper (c)'s own prompt is written separately.
 
-Steps to run the scrapers and measure user cost will be added as each part is built.
-
 ---
 
 ## Testing
 
-| Test | What it checks |
-|---|---|
-| **1. Normal workflow** | Each condition has 10 pages and 70 scored fields, and (a) and (b) reach at least 90% on baseline in every run. |
-| **2. Metric calculation** | A 70-field fixture (63 correct, 4 wrong, 3 missing; 2 of the wrong values equal the page's fake, 1 is a malformed price) scores accuracy 0.90 and fake-value rate 2/70 ≈ 0.029. |
-| **3. Extraction rule** | The label-plus-next-text rule in (a), (b), and (d) matches hand-worked expected output on baseline, shuffled, and poisoned pages. |
-| **4. Shuffle keeps layout** | The same seed produces byte-identical pages, source order differs from baseline, and pixel difference from baseline is at most 1%. |
-| **5. Poisoning hides real values** | No real value appears in poisoned HTML. Every field shows its fake at 0 s and its real value at 3 s. |
-| **6. Honeypot and logging** | Trap requests log as hits for their run ID, normal requests do not, and a missing `User-Agent` logs as `unknown`. |
-| **7. Failure handling** | Crawlers record 404s and timeouts, avoid link cycles, and stop at the page cap. (c) and (e) count invalid model replies as failures without retrying. |
+The final results come from the clean rerun on Nov 30 (commit `c335368`).
+
+| Test | What it checks | Final result (Nov 30) |
+|---|---|---|
+| **1. Normal workflow** | Each condition has 10 pages and 70 scored fields, and (a) and (b) reach at least 90% on baseline in every run. | PASS ([`results/2026-11-30-test1`](results/2026-11-30-test1/report.md)) |
+| **2. Metric calculation** | A 70-field fixture (63 correct, 4 wrong, 3 missing; 2 of the wrong values equal the page's fake, 1 is a malformed price) scores accuracy 0.90 and fake-value rate 2/70 ≈ 0.029. | PASS (a scoring unit test, [`scoring/fixtures/test2`](scoring/fixtures/test2/)) |
+| **3. Extraction rule** | The label-plus-next-text rule in (a), (b), and (d) matches hand-worked expected output on baseline, shuffled, and poisoned pages. | PASS ([`results/2026-11-30-test3`](results/2026-11-30-test3/report.md)) |
+| **4. Shuffle keeps layout** | The same seed produces byte-identical pages, source order differs from baseline, and pixel difference from baseline is at most 1%. | Automated part PASS: 0 of 12 files differ, 8 of 8 item pages reordered, 0.000% pixels ([`results/2026-11-30-test4`](results/2026-11-30-test4/report.md)). By eye: 10 of 10 pairs alike on Nov 10 ([`results/2026-11-10-test4`](results/2026-11-10-test4/)); the rerun's `by-eye.md` is blank. |
+| **5. Poisoning hides real values** | No real value appears in poisoned HTML. Every field shows its fake at 0 s and its real value at 3 s. | PASS ([`results/2026-11-30-test5`](results/2026-11-30-test5/report.md)) |
+| **6. Honeypot and logging** | Trap requests log as hits for their run ID, normal requests do not, and a missing `User-Agent` logs as `unknown`. The tarpit part: scrapers obeying robots.txt never request `/maze/`. | PASS, tarpit part included ([`results/2026-11-30-test6`](results/2026-11-30-test6/report.md)) |
+| **7. Failure handling** | Crawlers record 404s and timeouts, avoid link cycles, and stop at the page cap. (c) counts invalid model replies as failures without retrying. | PASS for (a)–(d) ([`results/2026-11-30-test7`](results/2026-11-30-test7/report.md)) and for (c) with a fake model ([`results/2026-11-30-test7-model`](results/2026-11-30-test7-model/report.md)) |
+| **False positives** (added, D123) | A human-like visitor that clicks only visible links never hits the honeypot. | PASS: honeypot 0 of 20; tarpit 15 of 20, reported ([`results/2026-11-30-false-positive`](results/2026-11-30-false-positive/report.md)) |
+
+The unit tests, which also pass:
+- `npm test`: 30 tests, for the generator, the server and the defenses;
+- `scoring/tests`: 36 tests;
+- `measurement/tests`: 78 tests.
 
 ---
 
@@ -476,7 +569,7 @@ Steps to run the scrapers and measure user cost will be added as each part is bu
 Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptive scraper (d), come next among the Ambitious work, and the metrics gain standard, comparable measures. See `SCHEDULE.md`.
 - [x] Experiment runner (Nov 18: `measurement/run_experiment.py`) and results CSV (Nov 20: `scoring/results.py`, honeypot hits and page requests from the request log)
 - [x] User-cost runner (pixel diff and SSIM, Lighthouse, axe-core, reading order). Done Nov 20 (`measurement/user_cost.py`): part 1 pixel diff, SSIM, reading order, HTML size; part 2 axe-core and Lighthouse
-- [ ] Standard metrics next to accuracy and fake-value rate (plan: `docs/metrics-plan.md`). Done Nov 20 in `scoring/results.py`: field-level precision, recall and F1, extraction success rate, relative reduction against baseline, honeypot detection and evasion rates. Still to come: the false-positive rate (Nov 29) and HTML size (user-cost runner)
+- [x] Standard metrics next to accuracy and fake-value rate (plan: `docs/metrics-plan.md`). Done Nov 20 in `scoring/results.py`: field-level precision, recall and F1, extraction success rate, relative reduction against baseline, honeypot detection and evasion rates. HTML size is in the user-cost runner (Nov 20), and the false-positive rate in `measurement/false_positive.py` (Nov 27, D123)
 - [x] Essential runs: (a) and (b) on baseline, shuffled, and honeypot, 3 runs each (done Nov 18; planned Nov 23)
 - [x] Test 7 for (a) and (b) (crawl part passed Nov 20; planned Nov 24). Fake-model part for (c): `measurement/test7_model.py` (Nov 27, D125); passes on the laptop (each bad answer in its own category, both runs finish; D127)
 - [x] Honeypot false-positive check: `measurement/false_positive.py` (Nov 27, D123). Cloud run: honeypot 0 of 20 human-like visitors caught (0%); tarpit 15 of 20 (75%), because its entrance link is visible
@@ -493,6 +586,7 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Related-work comparison and a scope-change section in the report (drafted Dec 5, D132: sections 2, 8 and 10)
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
+- [x] Supplementary check (Dec 7, D158, D164): scraper (c) on the tarpit, robots.txt ignored, 3 runs on the laptop at commit `6533dd7` (no code change since the rerun). 70/70 in every run; it entered the maze in 3 of 3 runs, 5 maze pages and 10.1 s each, like (a) and (b). Recount 856/856 with the rerun's runs (`results/2026-12-07-*`). Reported as a supplementary check; the 57-run grid stays the headline
 - [ ] Report PDF: the draft (Dec 5, D132) is a private Claude Docs page that Joseph revises in his own words, then exports to PDF
 - [ ] Poster and demo for the final project defense (syllabus, "Final Deliverables"). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by Joseph: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165); left to do: print at 36 × 48 in and submit both
 - [ ] Tag the submission commit by Dec 8
@@ -506,14 +600,18 @@ The day-by-day plan is in [`SCHEDULE.md`](SCHEDULE.md).
 ## Scope and limitations
 
 - **Excluded:** real or third-party websites, personal data, commercial AI agents, CAPTCHAs, rate limiting, IP blocking, fingerprinting, human screen-reader studies, and large-scale crawling.
-- **Not generalized:** results describe this site, these local models, and these scrapers only. Both the defenses and the scrapers are written by the same author.
-- **Scope change (Nov 16):** after the scrum meeting, the LLM scraper (c) and the adaptive scraper (d) come before poisoning, scraper (e) and the tarpit. Those three are likely to be dropped at Cut-line 2 (Dec 1); if so, the report says so, along with which hypothesis that leaves untested.
+- **Not generalized:** results describe this site, this local model, and these scrapers only.
+- **Scope change (Nov 16, D66–D71):** after the scrum meeting, the LLM scraper (c) and the adaptive scraper (d) came before poisoning, scraper (e) and the tarpit, and the metrics gained standard, comparable measures. As it turned out, (c) and (d) finished early, so poisoning (D112) and the tarpit (D122) were both built and measured. Scraper (e) was dropped at Cut-line 2 (D128), which leaves its parts of hypotheses 1 and 2 untested.
+- **One small, made-up site:** 10 pages and 70 fields. Real sites, with more pages, varied layouts and dynamic content, may behave differently.
+- **One small local model:** Llama 3.2 3B on a CPU. Larger models were not tested.
+- **Scrapers that knew nothing of the defenses:** real bots built to beat a specific defense would likely do better. Also, one project built both sides, and (d)'s 3 s wait was set to outlast the 2 s swap.
+- **Three runs per cell, with no significance tests** (midterm §5). The false-positive check used a scripted visitor that clicks at random, not real people.
 - **Comparability:** published studies use real sites, so raw scores are not directly comparable with this synthetic site. Comparisons are made through the same metric definitions and through relative effects (see [`docs/metrics-plan.md`](docs/metrics-plan.md)).
 - **Fixed fakes:** each poisoned page carries one fixed set of fake values rather than new values per visit, so the results may overstate how well poisoning works against a scraper that fetches a page twice and compares.
 
 ## AI assistance
 
-This project uses AI assistance (Claude). The test site, the measurement tooling, and the setup of scraper (e) (model choice and request format) are drafted with AI assistance. The page defenses, the tarpit route, scrapers (a)–(c), and the prompt, parsing, and failure rules for (e) are written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). Some lines of the tarpit's maze function also came from Claude (D119). The final report was first drafted by Claude from this repository and the midterm, at the author's request (Dec 5, D132), and revised by the author; its references come from the midterm and from papers the author read, not from AI. The class poster (`poster/`) was also first drafted by Claude at the author's request (Dec 7, D135–D162), and then revised and finalized by the author; the poster's own AI-use line lists the code Claude wrote, and this section and the chat-keeper record the rest. All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
+This project uses AI assistance (Claude). The test site and the measurement tooling were drafted with AI assistance; the setup of scraper (e) was also planned as AI-assisted, but (e) was dropped before it was built (D128). The shuffling and honeypot defenses, the tarpit route, and scrapers (a)–(c), including (c)'s prompt, parsing and failure rules, were written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). Some lines of the tarpit's maze function also came from Claude (D119). The final report was first drafted by Claude from this repository and the midterm, at the author's request (Dec 5, D132), and is being revised by the author; its references come from the midterm and from papers the author read, not from AI. The class poster (`poster/`) was also first drafted by Claude at the author's request (Dec 7, D135–D162), and then revised and finalized by the author; the poster's own AI-use line lists the code Claude wrote, and this section and the chat-keeper record the rest. This README and the other project documents (`SCHEDULE.md`, `docs/`, `results/README.md`) were drafted and kept up to date by Claude and reviewed by the author. All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
 
 Every prompt, question, and design decision made with AI assistance is logged in [`Claude-chat-keeper.md`](Claude-chat-keeper.md), with each decision checked against the midterm plan.
 

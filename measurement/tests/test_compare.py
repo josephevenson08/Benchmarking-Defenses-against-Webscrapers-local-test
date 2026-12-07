@@ -45,6 +45,15 @@ class CompareTest(unittest.TestCase):
         self.assertIn("| tarpit | 15 of 20 | 75% |", text)
         self.assertNotIn("False positives", cp.tables(CELLS, COST))
 
+    def test_look_and_accessibility_lines_use_the_measured_values(self):
+        from measurement import compare as cp
+        cost = {site: dict(row, ssim_mean=ssim, axe_violations=0.0)
+                for (site, row), ssim in zip(COST.items(), (1.0, 0.999134))}
+        text = cp.tables(CELLS, cost)
+        self.assertIn("SSIM against the baseline, 1.000 = identical: shuffling 1.000, poisoning 0.999)", text)
+        self.assertIn("accessibility violations (axe-core: 0 in total).", text)
+        self.assertNotIn("Also checked", cp.tables(CELLS, COST))
+
     def test_both_charts_are_written(self):
         from measurement import compare as cp
         with tempfile.TemporaryDirectory() as tmp:

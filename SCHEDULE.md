@@ -19,12 +19,11 @@ Day-by-day plan from **Mon Oct 26** to the **Dec 10** deadline. It is built from
 | (A) | Ambitious work. Only happens if the Nov 17 cut-line passes. |
 | ✅ | Done. |
 
-*Last updated: Wed Nov 18 (Turn 293 of the chat-keeper): scraper (c) ran on all three conditions, ten days early (D88). Turn 289: (c) passed its baseline check four days early (D84). Earlier: Mon Nov 16 (Turn 250), Milestones 3 and 4 checked against the scrum feedback and decisions D66–D71, with time limits and fallbacks added.*
+*Last updated: Mon Dec 7 (Turn 545 of the chat-keeper): the rows from Nov 24 on are marked with what happened (the clean rerun D130, the report draft D132, the poster D135–D165, the supplementary (c) tarpit run D158). Earlier: Wed Nov 18 (Turn 293): scraper (c) ran on all three conditions, ten days early (D88). Turn 289: (c) passed its baseline check four days early (D84). Earlier: Mon Nov 16 (Turn 250), Milestones 3 and 4 checked against the scrum feedback and decisions D66–D71, with time limits and fallbacks added.*
 
-> **▶ Resume here (Mon Nov 16 evening):** the plan follows the scrum feedback: (c) first, then (d) (D66, D67); metrics comparable with published work (D68, D70, D71; `docs/metrics-plan.md`). The related-work table is already drafted from the papers.
-> - **Tue Nov 17, first:** Joseph installs Ollama, sends his RAM, pulls 2–3 small models. Claude drafts the model-timing script.
-> - **Time limits:** (c) gets until Sun Nov 22 to pass its baseline check, otherwise it is reported as "not usable" and work moves to (d). (d) gets until Sat Nov 28. The Essential work (runner, CSV, user cost, Essential runs, Test 7) is never delayed for (c) or (d).
-> - Poisoning, (e) and the tarpit start only if (c) and (d) finish early. Otherwise Cut-line 2 (Dec 1) drops them and the report says so.
+> **▶ Where things stand (Mon Dec 7):** all experiments are done and reproduced (clean rerun Nov 30, D130). All four defenses ran against (a)–(d); (e) was dropped at Cut-line 2 (D128). The report draft is done (D132), and the poster is final (D165).
+> - **Left for Joseph:** revise the report in his own words and export the PDF; print the poster at 36 × 48 in and submit the PDF and PPTX; prepare the demo; tag the submission commit (Tue Dec 8).
+> - **Earlier note (Mon Nov 16 evening):** the plan followed the scrum feedback: (c) first, then (d) (D66, D67); metrics comparable with published work (D68, D70, D71). Poisoning, (e) and the tarpit were to start only if (c) and (d) finished early. They did, so poisoning and the tarpit were built (D112, D122).
 
 ---
 
@@ -124,34 +123,34 @@ Re-planned on Mon Nov 16 after the scrum meeting (D66–D71). The instructor ask
 | | (A) ✅ (done early, Fri Nov 20) Start scraper (d): wait until the page has had no changes for 3 s, with a 10 s timeout. `scrapers/d_adaptive.py`, commit `2dc321c` (D98): baseline 70/70, every page quiet after about 3.0 s, 3.04 s per page. The wait's code was supplied by Claude and is disclosed (D98, Deviates). | J |
 | **Mon Nov 23** | ✅ (done early, Wed Nov 18) **Essential runs:** (a) and (b) × baseline, shuffled and honeypot × 3 runs, with the runner. Check the outputs. ⭐ 18/18 runs on the laptop (commit `defff7a`): (a) and (b) 70/70 on baseline, 4/70 on shuffled, 70/70 on honeypot with 11 pages (the trap). Results folder `results/2026-11-18-experiment/` to commit. | J |
 | **Tue Nov 24** | ✅ (done early, Fri Nov 20) Test 7 for (a) and (b): a 404 link, a link cycle, a slow response, page cap 3. Harness built early (Fri Nov 20): `measurement/test7.py` (D93), 9 tests; cloud run passes for (a), (b) and (c) (24 s). ⭐ Laptop run passes for (a) and (b) (commit `86db946`). | J + C |
-| | User-cost runs for each condition. | C |
+| | ✅ (done early, Fri Nov 20) User-cost runs for each condition (`results/2026-11-20-user-cost-full/`), repeated with poisoning (Nov 23, D116) and the tarpit (Nov 25, D122). | C |
 | | (A) ✅ (done early, Fri Nov 20) Scraper (d): skip elements that computed style hides (hidden links too); sort fields by computed CSS order, then the label-plus-next rule. **Written by Claude at Joseph's request** (D99, a change from the midterm's §2 split). Cloud check, 1 run each: 70/70 on baseline, shuffled and honeypot (10 pages, 0 trap hits); Test 7 crawl part passes. | C (D99) |
-| **Wed Nov 25** | (A) The (d) part of Test 3; ✅ (done early, Fri Nov 20) (d) baseline check (3 runs at ≥ 90%): `d-baseline-1/2/3` all 70/70 (D101). Still to do: the (d) part of Test 3. | J |
-| | Related-work table (`docs/metrics-plan.md`): the published side is already drafted from the papers; fill in our column with the Essential results ((a) and (b)). | C drafts, J reviews |
+| **Wed Nov 25** | (A) ✅ The (d) part of Test 3 (Fri Nov 27, with a poisoned case: passes 9/9 on the laptop, D124, D127); ✅ (done early, Fri Nov 20) (d) baseline check (3 runs at ≥ 90%): `d-baseline-1/2/3` all 70/70 (D101). | J |
+| | ✅ Related-work table (`docs/metrics-plan.md`): the published side is already drafted from the papers; fill in our column with the Essential results ((a) and (b)). Our column was completed for (a)–(d) from the clean rerun on Dec 7. | C drafts, J reviews |
 | **Thu Nov 26** | **Thanksgiving: off.** | — |
 | **Fri Nov 27** | Light day or off. | — |
 | **Sat Nov 28** | (A) Runs: (c) (if usable) and (d) × baseline, shuffled and honeypot × 3 runs. **Time limit for (d).** ✅ (c) part done early (Wed Nov 18, D88): 9/9 runs, commit `8e361f3`: baseline 70/70 × 3; shuffled 48, 49, 49/70 (0.686–0.700: reduces, does not stop); honeypot 70/70 × 3 with 11 pages (the trap). Results folder `results/2026-11-18-c-all/` to commit. The first attempt (`results/2026-11-18-c-defended/`) crashed on the trap page and led to the fix in `8e361f3` (D86, D87). ✅ (d) part done early (Fri Nov 20, D101): 9/9 runs, commit `2065190`: 70/70 on baseline, shuffled and honeypot in every run; honeypot 10 pages and no trap hit; 3.03–3.04 s per page. Results folder `results/2026-11-20-d-all/`. | J |
-| **Sun Nov 29** | (A) The stub-model parts of Test 7 for (c). | J + C |
-| | Honeypot false-positive check: a human-like visitor that clicks only visible links should never hit the trap (D68). | C |
-| **Mon Nov 30** | Check that every cell is in the results CSV with the standard metrics, and every condition has user-cost rows. (Helped by `measurement/cross_check.py`, D102: on Nov 20 it recounted all 36 runs and the user-cost measures from the raw files, and all 541 checks agreed.) | J |
-| **Tue Dec 1** | ⚠️ **Cut-line 2.** Any Ambitious item that isn't running is dropped and reported as not done. Poisoning, (e) and the tarpit start only if (c) and (d) finished early. | J |
+| **Sun Nov 29** | (A) ✅ (done early, Fri Nov 27) The stub-model parts of Test 7 for (c): `measurement/test7_model.py` passes on the laptop (D125, D127). | J + C |
+| | ✅ (done early, Fri Nov 27) Honeypot false-positive check: a human-like visitor that clicks only visible links should never hit the trap (D68). `measurement/false_positive.py` (D123): honeypot 0 of 20; tarpit 15 of 20 (its entrance link is visible). | C |
+| **Mon Nov 30** | ✅ Check that every cell is in the results CSV with the standard metrics, and every condition has user-cost rows. (Helped by `measurement/cross_check.py`, D102: on Nov 20 it recounted all 36 runs and the user-cost measures from the raw files, and all 541 checks agreed.) Done with the clean rerun (D130): 57 runs, 19 cells, user cost for all four defenses; recount 936/936. | J |
+| **Tue Dec 1** | ⚠️ **Cut-line 2.** Any Ambitious item that isn't running is dropped and reported as not done. Poisoning, (e) and the tarpit start only if (c) and (d) finished early. ✅ Poisoning (Nov 23, D112) and the tarpit (Nov 25, D122) were running; scraper (e) was dropped and is reported as not done (D128). | J |
 
 ---
 
 ## Milestone 4 · Dec 2 – Dec 10 · Final runs, analysis and packaging
 
-⭐ **Done when** (§7): a clean rerun from the README reproduces the results table, the report PDF is final, and the submission commit is tagged by **Dec 8**.
+⭐ **Done when** (§7): a clean rerun from the README reproduces the results table (✅ Nov 30, D130), the report PDF is final (in progress), and the submission commit is tagged by **Dec 8** (to do).
 
 | Day | Tasks | Who |
 |---|---|---|
-| **Wed Dec 2** | (A) Remaining Ambitious runs (Dec 2–5): any remaining (c) and (d) runs; poisoning and (e) only if they were running by Dec 1. **Tarpit:** only if all three other defenses and all five scrapers ran by Dec 1; if so, build it Dec 2–4. | J |
-| **Thu Dec 3** | (First version built Fri Nov 20 for the Mon Nov 23 scrum meeting: `measurement/figures.py`, D100. Dec 3–4 finish it with (d) Test 3 and any late runs.) Script for the final tables, with the standard metrics (`docs/metrics-plan.md`): accuracy (= recall), precision, F1, ESR, fake-value rate and relative reduction by defense and scraper; honeypot detection, evasion and false-positive rates and time per page; user cost against baseline (pixel diff, SSIM, Lighthouse changes, axe-core, reading order, HTML size). Fill our column of the related-work table with (c) and (d). | C |
-| | Check the tables against the raw outputs. Start the report. | J |
-| **Fri Dec 4** | Figure: protection (relative reduction) against user cost, one point per defense and scraper. Compare the results with the predicted pattern cell by cell and list every mismatch (§4); compare with the related-work table and note where we agree or differ with published findings. | J + C |
-| **Sat Dec 5** | Final README and reproducibility manifest: OS, hardware, versions, model digests, config and seeds (§5). | C |
-| | Report writing: results with the standard metrics, the related-work comparison, and a scope-change section (instructor feedback; D66–D69; what was not done and which hypothesis that leaves untested). | J |
+| **Wed Dec 2** | (A) ✅ Remaining Ambitious runs (Dec 2–5): any remaining (c) and (d) runs; poisoning and (e) only if they were running by Dec 1. **Tarpit:** only if all three other defenses and all five scrapers ran by Dec 1; if so, build it Dec 2–4. None were left: every run was done by Nov 25, and the tarpit was started early at Joseph's choice (D106). | J |
+| **Thu Dec 3** | (First version built Fri Nov 20 for the Mon Nov 23 scrum meeting: `measurement/figures.py`, D100. Dec 3–4 finish it with (d) Test 3 and any late runs.) Script for the final tables, with the standard metrics (`docs/metrics-plan.md`): accuracy (= recall), precision, F1, ESR, fake-value rate and relative reduction by defense and scraper; honeypot detection, evasion and false-positive rates and time per page; user cost against baseline (pixel diff, SSIM, Lighthouse changes, axe-core, reading order, HTML size). Fill our column of the related-work table with (c) and (d). ✅ The tables are made by `measurement/compare.py` (D118) and `scoring/results.py`; the related-work column was filled Dec 7. | C |
+| | ✅ Check the tables against the raw outputs (the recount, 936/936). Start the report: drafted Dec 5 (D132). | J |
+| **Fri Dec 4** | Figure: protection (relative reduction) against user cost, one point per defense and scraper. Compare the results with the predicted pattern cell by cell and list every mismatch (§4); compare with the related-work table and note where we agree or differ with published findings. ✅ In the report draft (Dec 5, D132). | J + C |
+| **Sat Dec 5** | ✅ (done early, Fri Nov 27, D129) Final README and reproducibility manifest: OS, hardware, versions, model digests, config and seeds (§5). Brought up to date Dec 7. | C |
+| | ✅ Report writing: results with the standard metrics, the related-work comparison, and a scope-change section (instructor feedback; D66–D69; what was not done and which hypothesis that leaves untested). The whole draft was written by Claude at Joseph's request (D132–D134); Joseph revises it in his own words. | J |
 | **Sun Dec 6** | Report writing. | J |
-| **Mon Dec 7** | Clean rerun from the README on a fresh clone; confirm it reproduces the results table. Final report draft. | J + C |
+| **Mon Dec 7** | ✅ (done early, Mon Nov 30, D130) Clean rerun from the README on a fresh clone; confirm it reproduces the results table. Final report draft (Joseph revising). Also done today: the poster finalized (D135–D165) and the supplementary (c) tarpit run (D158, D164). | J + C |
 | **Tue Dec 8** | Final report PDF. **Tag the submission commit.** | J |
 | **Wed Dec 9** | Buffer. | — |
 | **Thu Dec 10** | **Final submission deadline.** | J |
