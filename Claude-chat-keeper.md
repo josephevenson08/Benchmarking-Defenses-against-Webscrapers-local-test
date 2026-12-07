@@ -999,6 +999,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J479 | 479 | what exactly does everything under the Key decision: scramble the HTML, keep the page add? | Explained what each piece adds (it meets the design-decision and class-concept rule); offered shorter merged text |
 | J478 | 478 | give me the definitions for the scrapers | Gave the four definitions and the caption, ready to paste |
 | J477 | 477 | i just need help with text | Gave the paste-ready Fig. 2 text; asked which section is next |
 | J476 | 476 | (automated background-task notice, captured by the hook; not typed by Joseph) | None needed |
@@ -21201,3 +21202,18 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 479 — 2026-12-07 18:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what exactly does everything under the Key decision: scramble the HTML, keep the page
+>  add?
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** the key-decision block is the poster's answer to the professor's approach rule ("highlight one important design decision and explain how a concept from class helped", with a worked example or screenshots). A table explained what each piece adds: the title, the screenshot, the source box, the Fig. 3 caption, the orange outcome line, and the explanation with the class concept. Offered a merged, shorter paragraph and a shorter Fig. 3 caption, while advising Joseph to keep the screenshot and source box.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help only; Joseph is editing the PPTX).
