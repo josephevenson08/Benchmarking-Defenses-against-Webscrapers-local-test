@@ -676,6 +676,21 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 - **`.gitignore`:** a `check/` folder for the grader's outputs, and LaTeX build files.
 - **Deadlines:** the poster session is Dec 10, and the report, the commit to grade and the links are due Dec 12 (the handout replaces the earlier Dec 10). The commit to grade is to be tagged `final-submission`. The handout lists only three of its "four" links, so the README names those.
 - **Milestone 4 items:** updated. | Leave the README's existing Reproduce section as the only guide | Claude | Final-project handout §1 ("give the commands that a grader needs… what a grader is expected to see… the inputs and commands that reproduce your main figure or table"; identify the commit); midterm §5 reproducibility; D129, D166. | Follows |
+| D170 | 555 | **The report text (Turn 553) checked line by line against the handout, and its 8 gaps fixed in a revised copy-paste version** (Joseph: "make sure its upto date with the guidelines i gave"). The gaps:
+1. **Headings:** "Problem and goal" and "Takeaway" were extra top-level headings. They now sit inside sections 1 and 4, so the report uses only the four required headings, plus the title, references and appendix.
+2. **Subtitle:** it is now "Web Technologies Fall 2026", with the description in the title.
+3. **Research question:** it was not stated word for word. It is now stated in section 1 and answered explicitly in section 3.
+4. **Trace functions:** the trace named no functions for `generate.js` and `server.js`. Added `writeCondition` → `buildPages` → `fieldsBlock` → `fieldRows`, and `createApp` → `requestLogger`. Checked in the code.
+5. **Captions:** the table captions did not say what readers should notice; they do now.
+6. **LLM disclosure:** it was two paragraphs and is now one short paragraph, as asked.
+7. **Credits:** there was no credit for tools, data or images. A "Tools and data" line is added after the references.
+8. **Length:** at about 1,700 words with three tables, it was about 4 pages in a single-column Word document. It is trimmed toward 2 pages, and the cost rows now match the poster (Turn 554).
+
+Outside the text, Claude noted:
+- the handout asks for the LaTeX source, so a Word-only report does not meet it;
+- `report/main.tex` (PR #84) holds the earlier wording and is not updated in this turn;
+- the README's "For the grader" section is only on PR #84;
+- the handout says "four links" but lists three, so "Commit to grade" is suggested as the fourth. | Leave the Turn 553 text | Claude, at Joseph's request | Final-project handout (§2 report: four headings, its items, the Blue Track evaluation, "How did you use LLMs?" as one short paragraph; §3 outline: title and subtitle, captions, credits; "What to submit"); D168. | Follows |
 ---
 
 ## Questions register
@@ -1116,6 +1131,7 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J555 | 555 | ok so look athe report you gave me and make sure its upto date with the guidelines i gave | Checked line by line; 8 gaps fixed in a revised text (D170); flagged the LaTeX source, PR #84 and the fourth link |
 | J554 | 554 | are the values in this correct as the ones on my presentation | Yes: every value matches the poster; three presentation differences (LCP decimals, trap columns, "none" vs "0 s") with matching rows offered |
 | J553 | 553 | just give me the copy and paste here for each of the sections: ill make my own doc | Copy-paste text for every handout section in chat (D168's content); no file |
 | J552 | 552 | just make it a basic word doc, no special reprt yet just give methe copy paste for each of hte sections (+ pasted the handout) | Started a .docx; interrupted by Turn 553 |
@@ -22947,3 +22963,20 @@ Claude gave replacement rows that match the poster, if Joseph wants them identic
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 555 — 2026-12-07 23:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so look athe report you gave me and make sure its upto date with the guidelines i gave
+
+**What Claude did:** no project files changed apart from this log.
+- Checked the Turn 553 report text against every requirement in the handout Joseph pasted: §1 code, §2 the four headings and their items, the Blue Track evaluation, "How did you use LLMs?", §3 the outline, and "What to submit".
+- Confirmed the trace's call chain in the code: `writeCondition` → `buildPages` → `fieldsBlock` → `shuffled.js fieldRows`; `createApp` → `requestLogger`; `cell_rows` → `verdict`.
+- Wrote the revised copy-paste text (D170).
+
+**Claude's answer (summary):** a checklist of what already met the handout and the 8 gaps fixed, then the complete revised text. It also covered the issues outside the text: the LaTeX source requirement, PR #84 (the README's grader section) still to merge, and the fourth link.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D170 (Follows).
