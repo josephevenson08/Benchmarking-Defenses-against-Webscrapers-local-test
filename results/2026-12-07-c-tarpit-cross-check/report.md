@@ -1,6 +1,6 @@
 # Cross-check of the results
 
-Run 2026-12-07T20:34:37 · runs: `results/rerun-runs`, `results/rerun-tarpit`, `results/2026-12-07-c-tarpit` · results: `/tmp/claude-0/-home-user-Benchmarking-Defenses-against-Webscrapers-local-test/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/scratchpad/combined-results`
+Run 2026-12-07T20:45:05 · runs: `results/rerun-runs`, `results/rerun-tarpit`, `results/2026-12-07-c-tarpit` · results: `results/2026-12-07-results-all`
 
 **856 of 856 checks agree.**
 

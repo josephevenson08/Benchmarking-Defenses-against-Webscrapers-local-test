@@ -208,8 +208,18 @@ def tables(cells, cost, false_positives=None):
         fakes = c.get("fakes_visible_max_s")
         lines.append(f"| {DEFENSE_NAMES[site]} | {'—' if lcp is None else f'{round(lcp) + 0:+d} ms'} | "
                      f"{c['fields_out_of_order']:.0f} of {c['fields']:.0f} | {'none' if fakes is None else f'{fakes:.2f} s'} |")
-    lines += ["", "Load-time changes this small are within the baseline's own run-to-run noise. Also checked, with no change "
-              "for any defense: how the page looks after loading (SSIM 1.000) and accessibility violations (axe-core: 0).", ""]
+    lines += ["", "Load-time changes this small are within the baseline's own run-to-run noise."]
+    # Measured values, not a fixed sentence: the tarpit's visible link makes its SSIM 0.999, not 1.000 (D163)
+    defended = [s for s in sites if s != "baseline" and cost.get(s)]
+    ssim = [f"{DEFENSE_NAMES[s].lower()} {cost[s]['ssim_mean']:.3f}" for s in defended
+            if cost[s].get("ssim_mean") is not None]
+    axe = [cost[s]["axe_violations"] for s in defended if cost[s].get("axe_violations") is not None]
+    checked = ([f"how the page looks once loaded, on screenshots taken after 3 s (SSIM against the baseline, "
+                f"1.000 = identical: {', '.join(ssim)})"] if ssim else []) + \
+              ([f"accessibility violations (axe-core: {sum(axe):.0f} in total)"] if axe else [])
+    if checked:
+        lines.append("Also checked: " + "; ".join(checked) + ".")
+    lines.append("")
     return "\n".join(lines)
 
 
