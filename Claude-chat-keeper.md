@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J494 | 494 | and what are teh corrent values of each? | Exact baseline times per page and ratios to (a): 0.0145, 0.0199, 3.0379 (210×), 5.0266 s (347×) |
 | J493 | 493 | and is the fig 6 caption good? | Accurate, but a stronger version proposed: a scraper that beats shuffling and poisoning runs about 200× slower (ratios checked) |
 | J492 | 492 | lets add titels to teh axisis of fig 6 | Bottom: "Seconds per page (undefended site)"; left: "Scraper"; PowerPoint steps |
 | J491 | 491 | do i need a title for the graph or can i just explain the meaning in the comment? it looks funky with it | No: drop the chart titles (the question above acts as one), keep the axis titles, lead each caption with the finding; Fig. 5 and Fig. 6 captions given |
@@ -21517,3 +21518,23 @@ It stays consistent with the main finding, because scrapers that obey robots.txt
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help; a factual correction to D156's Fig. 6 wording).
+
+### Turn 494 — 2026-12-07 18:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and what are teh corrent values of each?
+
+**What Claude did:** no project files changed apart from this log. Checked the report for "360": the only hit is the course number, CSCI 5360, so the report needs no change. Read the exact baseline times per page from `results/rerun-results/cells.csv`.
+
+**Claude's answer (summary):** baseline seconds per page:
+- (a) 0.0145 (shown as 0.014), 1×;
+- (b) 0.0199 (0.02), about 1.4×;
+- (d) 3.0379 (3.04), about 210×;
+- (c) 5.0266 (5.03), about 347×.
+
+So the caption values (0.014 s, 3.04 s, 5.03 s, about 350×, about 200×) are correct.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
