@@ -999,6 +999,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J481 | 481 | was tarpit recorded against the LLM scraper? | No: no (c) tarpit runs in either results folder or in Test 6; shown as not run |
 | J480 | 480 | why was the LLM not run against tarpit? | The midterm's plan (tarpit runs for (a), (b), (d)); likely reason: (c) would behave like (b) in the maze; disclosed as not run |
 | J479 | 479 | what exactly does everything under the Key decision: scramble the HTML, keep the page add? | Explained what each piece adds (it meets the design-decision and class-concept rule); offered shorter merged text |
 | J478 | 478 | give me the definitions for the scrapers | Gave the four definitions and the caption, ready to paste |
@@ -21236,3 +21237,17 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (midterm §5 grid; §1 item 5).
+
+### Turn 481 — 2026-12-07 18:13 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> was tarpit recorded against the LLM scraper?
+
+**What Claude did:** no project files changed apart from this log. Listed the tarpit result folders: `results/2026-11-25-tarpit` and `results/rerun-tarpit` hold only a-, b- and d-tarpit runs (3 each), and no `c-tarpit` file exists anywhere under `results/`. The Test 6 report's tarpit part covers obeying and ignoring scrapers, without (c).
+
+**Claude's answer (summary):** no, (c) was never run on the tarpit, in the experiment runs or in Test 6. The poster and report show it as "not run".
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
