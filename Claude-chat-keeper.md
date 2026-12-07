@@ -1045,6 +1045,7 @@ Option 1 only; `validate.py` passes; the takeaway and caption were checked in re
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J537 | 537 | the full Fig. 3 callout text, and what box 5 (Unexpected, Downside, Limitations, Checked) should look like | The full callout and paragraph; box 5 cleaned (duplicate lesson removed, "still got 68% right", labelled Checked line) |
 | J536 | 536 | (re-sent the professor's poster guidelines mid-turn) | The review was checked against them |
 | J535 | 535 | (uploaded his revised poster PDF) | Review: all guidelines met; 7 fixes (350×, Table 2 "once loaded", the Fig. 1 caption overlap, the Fig. 3 callout wording, a period, "based on", the repeated lesson); 1 optional |
 | J534 | 534 | should i add a section on how the results were checked? | No: already covered; optional two-line "Checked three ways" caption; talking points for the defense |
@@ -22388,3 +22389,41 @@ Also listed what the project built on top of them: the generator, the defenses, 
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 537 — 2026-12-07 20:24 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what should be the entirety of the In the source, 'Name' is followed by '$89.99', the price, so scraper (a) reads $89.99 as the name. Result: 4 of 70 fields right." secition
+>
+>
+> and what should this look like
+>
+> Unexpected: scrambling cost the LLM only a third of the fields (68%), but fake values stopped it (0%) [6].
+> Lesson: against LLM readers, change the values, not the order.
+>
+> Downside: the tarpit’s visible link trapped 15 of 20 test visitors. a trap people can see catches people too [6].
+> Lesson: a trap people can see catches people too.
+>
+> Limitations:
+> One small, made-up site (10 pages, 70 fields) [6]; real sites may differ.
+> The scrapers knew nothing of the defenses [5]; real bots built to beat one would likely do better [1].
+> One small AI model (Llama 3.2 3B) [6]; larger models were not tested.
+> Designer bias: one project built both sides, and (d)'s 3 s wait was set to beat the 2 s swap [5].
+> Only 3 runs each, with no significance tests [5]; the visitor test used a script, not real people [6].
+>
+> Checked: 936/936 recount · 18/19 identical rerun · 7/7 tests [6]
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):**
+1. The full Fig. 3 callout ("In the source, 'Name' is followed by '$89.99', the price, so scraper (a) reads $89.99 as the name. Result: 4 of 70 fields right."), plus the unchanged explanation paragraph (floats and document flow; flexbox `order` learned for the project).
+2. Box 5 cleaned up:
+   - Unexpected now reads "it still got 68% right", so 68% isn't read as the loss;
+   - Downside states the fact once, and its lesson once (the duplicate removed);
+   - the limitations are unchanged, as bullets;
+   - the Checked line has labels for its three numbers.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help).
