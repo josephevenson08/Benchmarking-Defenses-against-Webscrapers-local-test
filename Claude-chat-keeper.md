@@ -612,6 +612,12 @@ Option 1 only; `validate.py` passes; the takeaway and caption were checked in re
 - **Saved:** `results/2026-12-07-c-tarpit-cross-check/report.md`.
 
 The poster and report additions (D159) stand. | — | Claude (verification) | Midterm §5 (3 runs; independent check); D130, D158. | Follows |
+| D165 | 542 | **The poster's drafting is disclosed in the GitHub repository rather than on the poster** (Joseph: "just mentioned it on the github not the powerpoint").
+- **The poster:** its AI-use line stays as Joseph wrote it ("Claude (Anthropic) helped build the test site and measurement tools, wrote scraper (d) and the poisoning defense").
+- **The README:** its AI-assistance section now states that the class poster was first drafted by Claude at Joseph's request (Dec 7, D135–D162) and then revised and finalized by him, and that the chat-keeper records everything. The poster's QR code leads to the repository.
+- **The poster files:** Joseph's final PPTX and PDF (`validate.py` passes; 48 × 36 in) replace Claude's version as `poster/poster.pptx` and `.pdf`; the preview PNG was regenerated from his PDF. Claude's drafts stay in `poster/options/`.
+- **README:** the Milestone 4 poster line was updated.
+- **Claude's view, given in Turn 541:** restoring the line on the poster itself would be clearest; Joseph decided on the repository. | Restore the line on the poster | Joseph | Syllabus GAI policy (disclosure, no misrepresentation); D132, D135; CLAUDE.md (disclose Claude's parts). | Interprets (disclosure kept, in the repository rather than on the poster) |
 ---
 
 ## Questions register
@@ -1052,6 +1058,9 @@ The poster and report additions (D159) stand. | — | Claude (verification) | Mi
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J543 | 543 | ok now continue | #79 had merged before the final poster commit; merged main and opened PR #80 (final poster files, README disclosure, log) |
+| J542 | 542 | just mentioned it on the github not the powerpoint | Disclosure added to the README's AI section; his final poster files are now `poster/poster.*` (D165) |
+| J541 | 541 | (uploaded his final poster PDF and PPTX) | Both valid; the AI-use line still omits the poster drafting, so restore it before printing; not committed; asked who fixes it |
 | J540 | 540 | ok i merged | Merged main (PR #78); (c) tarpit verified: code unchanged, same model, 856/856 recount (D164); poster files not yet pushed |
 | J539 | 539 | how do i push the folders | PowerShell steps to add, commit and push the two (c) tarpit folders; optional steps for the final poster files |
 | J538 | 538 | (uploaded his revised poster PDF, second version) | All 7 fixes and the optional one done; restore the full AI-use line; put the final files in the repository; print and submit |
@@ -1213,7 +1222,7 @@ The poster and report additions (D159) stand. | — | Claude (verification) | Mi
 
 ## Open items
 
-**▶ Resume here (Turn 538, Mon Dec 7):** Joseph's own poster (reviewed, all fixes in) is final apart from restoring the full AI-use line. Next for him: the classmate test, replace `poster/poster.*` in the repository with his files, print and submit; the report revision and PDF; the tag. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 543, Mon Dec 7):** Joseph's final poster files and the README disclosure (D165) are on PR #80 into `main` (PR #79 merged before them). Next for him: merge it; the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -22487,3 +22496,53 @@ Also listed what the project built on top of them: the generator, the defenses, 
 **Questions Claude asked:** none.
 
 **Direction and fit:** D164 (Follows).
+
+### Turn 541 — 2026-12-07 20:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/8f51e902-WebscrapervsDefensePoster_Evenson_Joseph.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/af5bdcfb-WebscrapervsDefensePoster_Evenson_Joseph.pptx"
+
+**What Claude did:** no project files changed apart from this log. Copied Joseph's final PDF and PPTX to the scratchpad (untrusted input).
+- **The PPTX:** one 48 × 36 in slide; `validate.py` passes; read its text with `slide_text.py`.
+- **The PDF:** compared with the previous version; only text-layout differences.
+
+**Claude's answer (summary):** both files are valid and match the reviewed version, except that the References AI-use line still omits "and helped draft this poster; the report lists every part". The syllabus treats misrepresenting AI-generated work as an integrity issue, and the report already discloses the poster drafting, so Claude recommended restoring the line before printing. The files were not committed. Two options: Joseph fixes it and sends or pushes, or Claude edits only that line in his PPTX and commits (with Joseph's own PowerPoint export recommended for printing).
+
+**Questions Claude asked:** who fixes the AI-use line (in chat).
+
+**Direction and fit:** no new decision. Syllabus GAI policy; D135 disclosure.
+
+### Turn 542 — 2026-12-07 20:37 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> just mentioned it on the github not the powerpoint
+
+**What Claude did:** acting on Joseph's choice (D165):
+- added the poster-drafting disclosure to the README's AI-assistance section, and updated its Milestone 4 poster line;
+- copied Joseph's final PPTX and PDF to `poster/poster.pptx` and `.pdf`, and regenerated the preview from his PDF;
+- committed and pushed (PR #79 updates).
+
+**Claude's answer (summary):** disclosure in the repository is acceptable (the QR code leads there); the README now states it; his files are now the official poster in the repository; what remains is printing and submitting.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D165 (Interprets).
+
+### Turn 543 — 2026-12-07 20:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now continue
+
+**What Claude did:**
+- Found that PR #79 merged at 20:35 UTC, before the final poster commit `c78b23d` was pushed, so that commit was not on `main`.
+- Merged `origin/main` into the branch (merge only).
+- Opened [PR #80](https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/pull/80) into `main` with Joseph's final poster files, the README disclosure (D165) and the log for Turns 541–543.
+
+**Claude's answer (summary):** his final poster files and the README disclosure are on the branch, but not on `main` yet; ⚠️ merge needed for the new PR. Then the remaining steps: the one-minute classmate test, printing at 36 × 48 in, submitting the PDF and PPTX, revising the report and exporting its PDF, and tagging the submission commit by Dec 8.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (CLAUDE.md "Keep GitHub in sync", D40/D41).
