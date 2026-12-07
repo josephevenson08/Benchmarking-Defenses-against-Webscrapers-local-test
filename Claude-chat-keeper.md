@@ -598,6 +598,13 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 - "For site owners" as four bullets: start with a honeypot (it caught every link-following scraper and no visitors); against AI scrapers use fake values, not scrambling; test reading order yourself; layer defenses.
 
 The finding, the defense → skill list, the (d) line and Next are kept. Text is now 22 pt to fit. Option 1 only; `validate.py` passes; the box was checked in a render. | Keep D161's short version | Joseph | The professor's poster instructions (Takeaway); D161. | Follows |
+| D163 | 524 | **The "changed its look" overstatement corrected** (Joseph: "but didnt some defenses do that?"). He was right: poisoning shows fake values for the first 2 s (2.03 s), and the tarpit adds a visible "Archive" link (0.015% of pixels; SSIM 0.999). The "looks the same" check (SSIM, pixel difference) used screenshots taken after 3 s.
+- **Poster Takeaway:** "Hidden costs: no defense measurably slowed the page, but poisoning shows fake values for the first 2 s, and shuffling scrambles the reading order for screen readers, which no standard check noticed [6]."
+- **Poster Table 2 caption:** "No defense measurably slowed loading (LCP), and once loaded the pages looked the same (SSIM ≥ 0.999; the tarpit adds one small link) with 0 axe-core violations", and the highlighted costs now include poisoning's 2 s.
+- **Report conclusion** (doc rev 38): "None of the defenses measurably slowed the page, and once loaded the pages looked the same apart from the tarpit's small link."
+- **Unchanged:** report §7.3 ("every page looked the same after 3 s; the tarpit's SSIM of 0.999 is its visible footer link") was already accurate.
+
+Option 1 only; `validate.py` passes; the takeaway and caption were checked in renders. | Leave the wording | Joseph | Results: `results/rerun-user-cost` (LCP, SSIM after 3 s, fakes 2.03 s, tarpit 0.015%); D162. | Follows (corrects D162's wording) |
 ---
 
 ## Questions register
@@ -1038,6 +1045,7 @@ The finding, the defense → skill list, the (d) line and Next are kept. Text is
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J524 | 524 | (hidden costs line) but didnt some defenses do that? | Yes: poisoning's 2 s of fakes and the tarpit's link; poster takeaway, Table 2 caption and report conclusion corrected (D163) |
 | J523 | 523 | can you expand the takeaway section a little bit more based on what you sent earlier about main takeaways | Takeaway expanded: hidden costs, a higher price for scrapers, four site-owner tips (D162) |
 | J522 | 522 | ok show me the powerpoint with this | Built the simplified Takeaway and "Surprises and limits" boxes in the repository PPTX (D161) |
 | J521 | 521 | what do you suggest, a more read takeaway section or simplify it down more | Simplify: both boxes cut to about 70 words; what's cut and why it's fine; offered to build |
@@ -22109,3 +22117,24 @@ The professor's Takeaway rule is still covered. Cut to the report or to talking 
 **Questions Claude asked:** none.
 
 **Direction and fit:** D162 (Follows).
+
+### Turn 524 — 2026-12-07 19:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Hidden costs: no defense slowed the page or changed its look, but shuffling scrambled the reading order for screen readers, and no standard check noticed [6].
+>
+>
+> but didnt some defenses do that?
+
+**What Claude did:**
+- Confirmed Joseph's catch from the cost results.
+- Corrected the poster's hidden-costs line and Table 2 caption, and the report's conclusion sentence (D163).
+- Rebuilt option 1; it passes `validate.py`, and both spots were checked in renders.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** yes. Poisoning shows fakes for 2 s and the tarpit adds a link; the "same look" was measured after 3 s. Corrected text was given, and fixed in the poster and report.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D163 (Follows; corrects D162).
