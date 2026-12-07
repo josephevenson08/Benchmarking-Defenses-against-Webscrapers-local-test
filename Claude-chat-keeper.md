@@ -572,6 +572,17 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 5. **Source line:** "All numbers: the Nov 30 clean rerun [6]" → "…, plus the Dec 7 runs of (c) on the tarpit [6]" (found while checking).
 
 The headline "57 runs" is kept. Joseph has been revising his own copy, so the exact list was given to him to apply there; the repository copy is Claude's. The cross-check of the new folder is still pending his push. `validate.py` passes; the results area was checked in a render. | Leave "not run" | Joseph | The professor's poster instructions; D158. | **Adds** (supplementary result, disclosed as a later run) |
+| D160 | 516 | **The last poster box rewritten** (Joseph: "add it to the powerpoint and then also a caption explaining the results"). In `poster/poster.pptx` (option 1):
+- **"The results hold" chips:** 936/936 recount checks agree; 18/19 results identical when rerun from scratch; 7/7 planned tests pass.
+- **New caption under the chips:**
+  - "Recount: a separate script rechecked every number from the raw files";
+  - "Rerun: the whole experiment repeated from the README on a fresh copy; the only change was the LLM on the shuffled site (69.5% → 68.1%, same verdict)";
+  - "Tests:" the seven midterm tests in plain words, "All pass [6]".
+- **References [1]–[6]**, then the Tools, Data & images ("from my own results") and AI-use lines, and the repository URL.
+- **Sizes:** chips and reference text slightly smaller (refs 16 pt, credits 15 pt) to fit; the render was checked, with room to spare.
+- **Joseph is revising his own copy,** so he can paste this box's text or copy its shapes across.
+
+`validate.py` passes. | Leave the box as it was | Joseph | The professor's poster instructions (results: "how you tested it"; references: credit sources, data and images); the grading point on testing and evaluation; D148, D159. | Follows |
 ---
 
 ## Questions register
@@ -1012,6 +1023,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J516 | 516 | ok add it to the pointpoint and then also a caption explaining the results ig? | Last box rewritten in the repository PPTX with a caption explaining recount, rerun and tests (D160) |
 | J515 | 515 | give me the text for the last section now | Full text for the results-hold and references box, with the tests line; two wording updates |
 | J514 | 514 | ok where is itat | The 7/7 chip is bottom right under "The results hold"; where to add the tests line; where the test reports live |
 | J513 | 513 | we also didnt mention any of the tests we did is that bad? | Not bad (7/7 is on the poster); recommended one line naming the 7 tests, mapped to the midterm's Tests 1–7 |
@@ -21922,3 +21934,20 @@ Two wording updates: "from my Nov 30 results" → "from my own results" (Figs. 4
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help).
+
+### Turn 516 — 2026-12-07 19:18 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok add it to the pointpoint and then also a caption explaining the results ig?
+
+**What Claude did:**
+- Rewrote the last box in the generator (D160): chips, an explanatory caption (recount, rerun, the 7 tests), references and credits.
+- Rebuilt option 1; it passes `validate.py`, and the box was checked in a render.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** what was added, and how Joseph can carry it into his own copy.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D160 (Follows).
