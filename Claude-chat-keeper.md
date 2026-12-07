@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J498 | 498 | why are 3 boxes highlighed? | They mark the only real costs (shuffling's reading order, poisoning's 2 s of fakes, the tarpit's 15 of 20 visitors); the honeypot costs nothing |
 | J497 | 497 | the titles of each column seem whacky for the values below them (Table 2) | New headers matching the values, one format per column, updated caption |
 | J496 | 496 | what does this add? (about Table 2) | Table 2 answers the cost half of the research question; what each column shows; pairs with Fig. 5 |
 | J495 | 495 | ok now table 2 | Table 2 reviewed: header and caption text given (all three highlighted costs, LCP defined, "—" explained, [6]) |
@@ -21595,3 +21596,22 @@ Next to Fig. 5 it pairs protection with cost, as the midterm planned (§5 "one p
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help; Joseph is editing his copy).
+
+### Turn 498 — 2026-12-07 18:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> why are 3 boxes highlighed?
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** the three highlighted cells in Table 2 mark the only non-zero costs to visitors:
+- shuffling, 70 of 70 fields out of reading order (screen readers);
+- poisoning, 2.03 s of fakes on screen;
+- tarpit, 15 of 20 test visitors trapped.
+
+The honeypot has no highlight because it costs nothing measurable (the best trade-off), and the load-time column is all about 0. The caption names each highlighted cost.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
