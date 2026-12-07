@@ -523,6 +523,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Layout:** the visuals were made slightly shorter to fit (grid rows 1.27 → 1.15 in; charts 0.5–0.6 in shorter; cost rows 0.95 → 0.85 in), still inside the results frame.
 - **Where the idea came from:** the friend's poster (results grouped under numbered questions), offered in Turn 455. No content was copied.
 - **Scope and checks:** option 1 only; `validate.py` passes; the results area was checked in a render. | Leave the results as they were | Claude (Joseph said yes to revising section by section) | The professor's poster instructions (results: most space; graphs and tables that make the work easier to describe; the one-minute reader); D148, D151. | Follows |
+| D153 | 465 | **Takeaway checked against the professor's rule: it already met it.** Two citations were added for consistency with D148: "Downside: … 15 of 20 simulated visitors [6]" (the false-positive check) and "Next: … overstate poisoning [5]" (the midterm's planned test). Option 1 only; `validate.py` passes; the takeaway was checked in a render. | No change | Claude (section-by-section revision) | The professor's poster instructions (takeaway: finding, limitations, next change, an unexpected result or failed test with its lesson); D148. | Follows |
 ---
 
 ## Questions register
@@ -963,6 +964,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J465 | 465 | yes (go through Takeaway) | Takeaway met the rule; [6] and [5] citations added (D153) |
 | J464 | 464 | yesa (go through Results and evidence) | Question headings above the four results visuals, and the data source cited (D152) |
 | J463 | 463 | yes give short definitions to each of the scrapers | Scraper definitions in Fig. 2 and a defenses table (Table 1) added (D151) |
 | J462 | 462 | should i get a short definition as to what the problem is or the beginning, like what a scraper is and what a page defense is, lets go back through all sections and revise | Yes: Key terms added to Problem and goal (D150); title checked; the section-by-section pass continues |
@@ -20912,3 +20914,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D152 (Follows).
+
+### Turn 465 — 2026-12-07 17:37 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> yes
+
+**What Claude did:**
+- Checked the takeaway against the rule: the finding, the limitations, the next step and the unexpected result with its lesson were all present.
+- Added the [6] and [5] citations (D153).
+- Rebuilt option 1; it passes `validate.py`, and the takeaway was checked in a render.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** the rule table and the two citations; References comes next.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D153 (Follows).
