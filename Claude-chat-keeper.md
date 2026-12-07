@@ -416,6 +416,14 @@ The heading ("A test site with 70 known answers") states the solution, as the ru
 - **Next:** per-visit fakes against a load-twice scraper, to see whether fixed fakes overstate poisoning (midterm §6).
 
 The render was checked. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (most important finding, limitations, one specific next change; an unexpected result or failed test, with what it taught); midterm §4 limitations and the §6 future test; D135. | Follows |
+| D141 | 448 | **Poster references checked against the professor's rule.**
+- **Credits added:**
+  - data: all site data invented for this project, no real sites scraped;
+  - images: every figure made from the Nov 30 results; the SLU logo and layout from the course template;
+  - reused tools named in full: requests, Beautiful Soup, Meta's Llama 3.2 3B.
+- **Text size:** 20 pt to 23 pt, to fill the panel.
+- **QR re-tested:** decoded from the rendered final PDF (zxing-cpp); it gives the repository URL, and the repository is public.
+- **The one-minute classmate test** is Joseph's to run (the professor's instruction). | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (credit sources, datasets and images; test the QR; the one-minute test); syllabus GAI policy (the references are the report's, not AI-generated); D135. | Follows |
 ---
 
 ## Questions register
@@ -856,6 +864,7 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J448 | 448 | References (with the professor's rule) | Data and image credits added, tools named, QR re-tested from the final PDF (D141); classmate test explained |
 | J447 | 447 | Takeaway (with the professor's rule) | Checked against the rule; lessons, the tarpit downside and the reason for the next test added (D140) |
 | J446 | 446 | Results and evidence (with the professor's rule) | Checked against the rule; Tested/How line added and comparisons made explicit (D139) |
 | J445 | 445 | ok so Your approach/Solution (with the professor's rule) | Checked against the rule; built-vs-reused in the diagram, Fig. A caption, class concept named (D138) |
@@ -922,7 +931,7 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 
 ## Open items
 
-**▶ Resume here (Turn 441, Mon Dec 7):** poster drafted (D135, `poster/`); Joseph reviews it and exports the final PDF from PowerPoint. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 448, Mon Dec 7):** the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -20450,3 +20459,25 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D140 (Follows the professor's instructions).
+
+### Turn 448 — 2026-12-07 16:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> References
+>
+> Credit outside sources, datasets, and images. If you include a QR code for a demo or repository, test it. Ask a classmate to read the poster for one minute without your help. If they can’t explain the problem, your contribution, and the result, revise the part they missed.
+
+**What Claude did:**
+- Checked the poster's references against the professor's rule. Sources and the tools line were there; data and image credits were missing.
+- Added the credits, named the reused tools in full, and raised the text to 23 pt (D141).
+- Rebuilt the poster; it passes `validate.py`, and the full poster was checked in a render.
+- Decoded the QR from the rendered PDF: it gives the repository URL.
+- A safety check blocked a wildcard delete of old preview images in the scratchpad. The command was rerun without it (fresh file names); nothing needs deleting.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** the rule against the poster in a table, the added credits, the QR result, and three questions for the one-minute classmate test.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D141 (Follows the professor's instructions).
