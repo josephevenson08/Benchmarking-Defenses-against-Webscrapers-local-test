@@ -494,7 +494,7 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
 - [ ] Report PDF: the draft (Dec 5, D132) is a private Claude Docs page that Joseph revises in his own words, then exports to PDF
-- [ ] Poster and demo for the final project defense (syllabus, "Final Deliverables")
+- [ ] Poster and demo for the final project defense (syllabus, "Final Deliverables"). Poster drafted Dec 7 on the professor's 48 × 36 in template (`poster/poster.pptx`, preview `poster/poster.pdf`; Claude, D135); Joseph reviews it, exports the final PDF from PowerPoint and submits both
 - [ ] Tag the submission commit by Dec 8
 
 **Cut-lines:** if (a), (b), shuffling, and the honeypot aren't working on Nov 17, no Ambitious work starts. Any Ambitious item that isn't running on Dec 1 is dropped and reported as not done.

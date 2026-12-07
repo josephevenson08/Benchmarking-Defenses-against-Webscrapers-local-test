@@ -367,6 +367,21 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Already present:** the ethics section and the artifact statement (§13); the LLM-use disclosure (§11).
 - **Draft note:** check the CCS concepts with ACM; fill in the model license. As a WWW short paper (4 pages including references) the report would need cutting; as a course report it doesn't.
 - **No citations added:** the agent's sources are about format, not report content. | Leave the format as it was | Claude (Joseph asked for a professional look) | Syllabus Blue Track ("foundation for a short research paper", WWW examples); midterm §5 Analysis; D132, D133. | Adds |
+| D135 | 441 | **Claude drafts the class poster** from the professor's template and instructions (Joseph shared both: the 48 × 36 in template PPTX and the required sections).
+- **Format:**
+  - the template's style only: SLU-blue background, SLU logo, light-blue header bars, white rounded panels, Arial;
+  - the professor's sections, not the template's: title with "Web Technologies, Fall 2026", problem and goal, the approach stated as a solution ("A test site with 70 known answers", not "Solution"), results with the most space, takeaway, references;
+  - the main finding in a callout near the top.
+- **Content, all from the committed results:**
+  - **Problem and goal:** who faces the problem, why it matters, what success looks like.
+  - **The testbed:** a labelled diagram, built from native shapes; reused tools against what was built; the scraper ladder and the defenses.
+  - **Key decision:** shuffling with CSS flexbox `order` (a class concept), with a worked example. On the shuffled p1, scraper (a) read Name = "$89.99" (real: Larkfield Studio Headphones) and Price = "2024-09-12" (real: $89.99). Checked against `results/rerun-runs/runs/a-shuffled-1.json` and `data/items.json`.
+  - **Results:** Fig. 1, the accuracy grid (a native table); Fig. 2, protection by defense (a native column chart); Table 1, cost to visitors; the stat callouts 936/936, 18/19 and 7/7.
+  - **Takeaway:** the finding, the unexpected result with its explanation, the limits, the next test.
+  - **References:** 4 from the report's list, the tools, an AI-use line and the repository URL.
+- **QR code:** links to the GitHub repository (public, checked through the API). It was generated with segno and decoded back to the same URL with zxing-cpp.
+- **Files:** `poster/poster.pptx` and `poster/poster.pdf` (a LibreOffice preview). Both pass `validate.py --original`, and the render was checked by eye: no overflow, no template leftovers.
+- **Disclosed** on the poster itself (the AI-use line) and in the README. | Leave the poster to Joseph | Joseph (shared the template and instructions) | Syllabus "Final Deliverables" (poster and demo); the professor's poster instructions; syllabus GAI policy (documentation allowed, no AI citations: the references are the report's). | **Adds** (not in the midterm's AI split; disclosed) |
 ---
 
 ## Questions register
@@ -807,6 +822,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J441 | 441 | the professor's poster template and instructions (36x48; title, problem and goal, approach, results, takeaway, references; submit PDF + PPTX) | Poster drafted from the template (D135): `poster/poster.pptx`, `poster/poster.pdf` |
 | J440 | 440 | does this look like a good outline | Yes: covers the syllabus and midterm requirements; optional trims listed |
 | J439 | 439 | how does my outline look now can you show me | The report's current outline, with figures, tables and the parts still to fill |
 | J438 | 438 | ok cool thanks | Sign-off; next steps unchanged |
@@ -865,7 +881,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 
 ## Open items
 
-**▶ Resume here (Turn 436, Sat Dec 5):** the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 441, Mon Dec 7):** poster drafted (D135, `poster/`); Joseph reviews it and exports the final PDF from PowerPoint. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -20226,3 +20242,59 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 441 — 2026-12-07 16:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/b2afa87b-poster_template.pptx" so this is what i got from the professor on the poster template
+>
+> Dear Graduate Students,
+> This message is to clarify what to include on your class project poster.
+> A classmate or a faculty member attending our poster session should be able to look at your poster for one minute and explain what problem you tackled, what you built or investigated, and what you learned.
+>  
+> Title 
+> Choose a title that tells readers what your project does. If you gave a name of your system, add a short description. For example, StudySpot: Finding Open Study Rooms on Campus. Include the course Web Technologies Fall 2026 as subtitle.
+> Problem and goal
+> In a required section, explain who faces the problem, why it matters, and what you wanted to accomplish. Be specific about what success would look like.
+> Your approach/Solution
+> Explain how your solution works. Use a labeled diagram, a sequence of screenshots, or a worked example. Highlight one important design decision and explain how a concept from class helped you make it. Make clear which parts your team created and which tools or components you reused. Don't have a section titled "Solution" but state what is the solution.
+> Results and evidence
+> Give this section the most space. Describe what you implemented or tested, how you tested it, and what happened. Use graphs, tables, or annotated screenshot so it's easier to descibe your work. If you claim an improvement, say what you compared it with. 
+> Takeaway 
+> Close with your most important finding, limitations, and one specific change you would make next (optional). An unexpected result or a failed test is worth including if you can explain what it taught you.
+> References
+> Credit outside sources, datasets, and images. If you include a QR code for a demo or repository, test it. Ask a classmate to read the poster for one minute without your help. If they can’t explain the problem, your contribution, and the result, revise the part they missed.
+>  
+> Before you present
+>
+> * Put your main finding near the top, where readers can spot it quickly. a.k.a. do not hide the main points in long paragrpahs
+> * Figures are more important than text
+> * Use short paragraphs and give each visual a caption that says what readers should notice.
+>
+>  
+> ====
+>  
+> Template
+> Here is a template for your poster. The template is only for the format but do not use the same sections you see in the template. Use thos above instead.
+> Please print your final poster at the SLU library or at a Fedex location, and buy material to hang it on the classroom walls, e.g. pins or removable tape.
+> The format should be 36x48. You will need to submit the PDF of the Poster + the source in PPTX 
+>
+> and here is the source attached for teh poster template.pptx
+
+**What Claude did:**
+- **Loaded the pptx skill and read the template:** 48 × 36 in, one slide; colors `1E479B`, `5E9CD3` and white; Arial.
+- **Built the poster** with a python-pptx script in the scratchpad that keeps only the SLU logo from the template. The first render showed template equations left in `mc:AlternateContent` and arrows invisible on the blue background. Both were fixed, the empty space tightened, and the layout re-rendered.
+- **Checks:** `validate.py --original` passes; no leftover template text; the QR decodes to the repository URL; the repository is public.
+- **Saved** `poster/poster.pptx` and `poster/poster.pdf`; updated the README's Milestone 4 poster line.
+
+**Claude's answer (summary):** the poster draft, its sections mapped to the professor's list, and what Joseph does next:
+- read it for one minute as the professor suggests;
+- check the AI-use line;
+- edit it in PowerPoint and export the final PDF from PowerPoint;
+- print it at 36 × 48 in;
+- submit the PDF and the PPTX.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D135 (Adds; disclosed).
