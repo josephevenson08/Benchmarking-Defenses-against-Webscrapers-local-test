@@ -864,6 +864,7 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J449 | 449 | recheck all points with a strict guideline and then i will review, if something is missing tell me, do not miss anything | Strict audit: numbers all verified; 5 fixable gaps and 1 confirmation listed; Joseph's remaining tasks listed |
 | J448 | 448 | References (with the professor's rule) | Data and image credits added, tools named, QR re-tested from the final PDF (D141); classmate test explained |
 | J447 | 447 | Takeaway (with the professor's rule) | Checked against the rule; lessons, the tarpit downside and the reason for the next test added (D140) |
 | J446 | 446 | Results and evidence (with the professor's rule) | Checked against the rule; Tested/How line added and comparisons made explicit (D139) |
@@ -20481,3 +20482,28 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D141 (Follows the professor's instructions).
+
+### Turn 449 — 2026-12-07 16:49 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> recheck all points with a strict guideline and then i will review, if something is missing tell me, do not miss anything
+
+**What Claude did:** no project files changed apart from this log. A strict audit of the poster against every point in the professor's poster message:
+- **Numbers:** every number re-checked against `results/rerun-results/cells.csv`, `results/rerun-user-cost/cost.csv` and the false-positive report. All match: LCP changes +0.09, +0.29, +1.36 and +0.01 ms; fakes 2.025 s; SSIM minimum 0.9991; axe 0; 0/20 and 15/20.
+- **(c)'s fields on the rerun** (records from `scoring/score.py`): price, rating, SKU, brand and category 18/18; review count 0/18; summary and tags 0/6. This confirms the Fig. 1 claim.
+- **File checks:** alt text and text under 20 pt.
+
+**Claude's answer (summary):** every point is met except these gaps, offered as fixes for Joseph to approve:
+1. Two approach tables have no caption, and the figure numbering is mixed (Fig. A, 1, 2; Table 1).
+2. The legend says "Grey: reused tools", but the Data list's grey line ("70 invented values, JSON") is not a tool.
+3. The main finding says (d) "kept 100% accuracy against … the honeypot". Every scraper keeps 100% there; the honeypot's point is that it never caught (d).
+4. The SLU logo has no alt text, and the QR's alt text is "qr.png".
+5. Chart data labels are 16 pt and axis labels 18 pt, under the posters' 18–24 pt guidance.
+6. Joseph must confirm that CSS flexbox was covered in class.
+
+Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPoint, printing at 36 × 48 in with pins, submitting the PDF and PPTX, and merging PR #77.
+
+**Questions Claude asked:** whether to apply fixes 1–5 (in chat).
+
+**Direction and fit:** no new decision.
