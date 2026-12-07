@@ -408,6 +408,14 @@ The heading ("A test site with 70 known answers") states the solution, as the ru
   - Fig. 2: protection = the drop from the scraper's undefended accuracy, or the share of runs caught;
   - Table 1: header "Cost vs. undefended site"; the caption begins "Compared with the undefended site".
 - **Layout:** the figures and tables were tightened slightly to make room. The section stays the largest on the poster, about 32 × 19 in. The render was checked. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (most space; what was tested, how, what happened; graphs and tables; say what each improvement is compared with); midterm §5 (3 runs per cell, the comparison with the baseline); D135. | Follows |
+| D140 | 447 | **Poster takeaway checked against the professor's rule; lessons added.** Five labelled lines at 26 pt:
+- **The finding:** each defense failed against exactly the scraper with the skill it targets.
+- **Unexpected:** poisoning, not shuffling, stopped the LLM. *Lesson:* change values, not order, against LLM readers.
+- **Downside:** the tarpit's visible link trapped 15 of 20 simulated visitors (the false-positive check). *Lesson:* a trap people can see catches people too.
+- **Limits.**
+- **Next:** per-visit fakes against a load-twice scraper, to see whether fixed fakes overstate poisoning (midterm §6).
+
+The render was checked. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (most important finding, limitations, one specific next change; an unexpected result or failed test, with what it taught); midterm §4 limitations and the §6 future test; D135. | Follows |
 ---
 
 ## Questions register
@@ -848,6 +856,7 @@ The heading ("A test site with 70 known answers") states the solution, as the ru
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J447 | 447 | Takeaway (with the professor's rule) | Checked against the rule; lessons, the tarpit downside and the reason for the next test added (D140) |
 | J446 | 446 | Results and evidence (with the professor's rule) | Checked against the rule; Tested/How line added and comparisons made explicit (D139) |
 | J445 | 445 | ok so Your approach/Solution (with the professor's rule) | Checked against the rule; built-vs-reused in the diagram, Fig. A caption, class concept named (D138) |
 | J444 | 444 | maybe make it more wordy like the poster template idk what do you think | Recommended keeping it short (the professor's instructions); offered 27 pt text to fill the panel instead |
@@ -20422,3 +20431,22 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D139 (Follows the professor's instructions).
+
+### Turn 447 — 2026-12-07 16:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Takeaway 
+>
+> Close with your most important finding, limitations, and one specific change you would make next (optional). An unexpected result or a failed test is worth including if you can explain what it taught you.
+
+**What Claude did:**
+- Checked the poster's takeaway against the professor's rule. The finding, the limits and the next step were there; the unexpected result had no stated lesson, and there was no failed test or downside.
+- Applied D140; the poster passes `validate.py`, and the takeaway was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** the rule against the poster in a table, and the new takeaway text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D140 (Follows the professor's instructions).
