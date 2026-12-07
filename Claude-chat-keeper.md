@@ -1045,6 +1045,8 @@ Option 1 only; `validate.py` passes; the takeaway and caption were checked in re
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J536 | 536 | (re-sent the professor's poster guidelines mid-turn) | The review was checked against them |
+| J535 | 535 | (uploaded his revised poster PDF) | Review: all guidelines met; 7 fixes (350×, Table 2 "once loaded", the Fig. 1 caption overlap, the Fig. 3 callout wording, a period, "based on", the repeated lesson); 1 optional |
 | J534 | 534 | should i add a section on how the results were checked? | No: already covered; optional two-line "Checked three ways" caption; talking points for the defense |
 | J533 | 533 | where should i put this (the reused tools) | Section 2, as the Fig. 1 caption (reused against built); keep the References credit line |
 | J532 | 532 | what tools did i reuse? | A table of the reused tools with versions and uses; what was built on top |
@@ -22320,6 +22322,68 @@ Also listed what the project built on top of them: the generator, the defenses, 
 **What Claude did:** no project files changed apart from this log.
 
 **Claude's answer (summary):** no new section. Checking is already covered by the Results "Tested / How" line and box 5's "Checked" line; the poster is over the suggested word count; and checking isn't one of the professor's sections. Optional: expand the Checked line into a two-line caption ("Checked three ways: a separate script recounted every number (936/936); the rerun from the README matched in 18 of 19 results; all 7 planned tests pass [6]"). For the defense: the independent recount, the fresh-clone rerun (the one difference: 69.5% against 68.1%, same verdict), and Test 2 hand-calculated before any scoring code. The report covers it all.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 535 — 2026-12-07 20:09 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/77c5459f-WebscrapervsDefensePoster_Evenson_Joseph.pdf"
+
+**What Claude did:** no project files changed apart from this log. Rendered and text-extracted Joseph's revised poster PDF (`WebscrapervsDefensePoster_Evenson_Joseph.pdf`, 48 × 36 in), copied to the scratchpad as untrusted input. Zoomed on the Fig. 1 caption, decoded the QR (it gives the public repository URL), and searched the text for known problem phrases.
+
+**Claude's answer (summary):** a review against the professor's guidelines (re-sent mid-turn): every point is met.
+- **Fix:**
+  1. Fig. 6 caption "about 360×" → "about 350×" (347×);
+  2. Table 2 caption "No defense changed how the page looks" → "once loaded, the pages looked the same (SSIM ≥ 0.999; the tarpit adds one small link)" (D163);
+  3. the Fig. 1 caption's third line overlaps the (a) and (b) boxes;
+  4. the Fig. 3 callout's "(order 0, right) … (order 7, right)" is confusing (replacement given);
+  5. a missing period in the "Tested" line;
+  6. "based off" → "based on the results";
+  7. the Downside lesson is repeated in box 5.
+- **Optional:** match the formatting of Fig. 4's (c) / tarpit cell.
+- **Accurate:** all other numbers and wording. The classmate test is still Joseph's.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (review of Joseph's own file).
+
+### Turn 536 — 2026-12-07 20:09 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> heres the guidlines again:
+> Dear Graduate Students,
+> This message is to clarify what to include on your class project poster.
+>
+> A classmate or a faculty member attending our poster session should be able to look at your poster for one minute and explain what problem you tackled, what you built or investigated, and what you learned.
+>
+>  
+> Title 
+>
+> Choose a title that tells readers what your project does. If you gave a name of your system, add a short description. For example, StudySpot: Finding Open Study Rooms on Campus. Include the course Web Technologies Fall 2026 as subtitle.
+> Problem and goal
+>
+> In a required section, explain who faces the problem, why it matters, and what you wanted to accomplish. Be specific about what success would look like.
+> Your approach/Solution
+>
+> Explain how your solution works. Use a labeled diagram, a sequence of screenshots, or a worked example. Highlight one important design decision and explain how a concept from class helped you make it. Make clear which parts your team created and which tools or components you reused. Don't have a section titled "Solution" but state what is the solution.
+> Results and evidence
+>
+> Give this section the most space. Describe what you implemented or tested, how you tested it, and what happened. Use graphs, tables, or annotated screenshot so it's easier to descibe your work. If you claim an improvement, say what you compared it with. 
+> Takeaway 
+>
+> Close with your most important finding, limitations, and one specific change you would make next (optional). An unexpected result or a failed test is worth including if you can explain what it taught you.
+> References
+>
+> Credit outside sources, datasets, and images. If you include a QR code for a demo or repository, test it. Ask a classmate to read the poster for one minute without your help. If they can’t explain the problem, your contribution, and the result, revise the part they missed.
+
+**What Claude did:** no project files changed apart from this log. Joseph re-sent the professor's poster guidelines mid-turn; the review in this turn's entry was checked against them, section by section.
+
+**Claude's answer (summary):** see the review: all guidelines met; seven fixes and one optional one.
 
 **Questions Claude asked:** none.
 
