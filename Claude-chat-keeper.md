@@ -1116,6 +1116,8 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J553 | 553 | just give me the copy and paste here for each of the sections: ill make my own doc | Copy-paste text for every handout section in chat (D168's content); no file |
+| J552 | 552 | just make it a basic word doc, no special reprt yet just give methe copy paste for each of hte sections (+ pasted the handout) | Started a .docx; interrupted by Turn 553 |
 | J551 | 551 | (uploaded the final-project handout) | Checked it against the project; README "For the grader" and the Dec 12 dates (D169); asked C46; the report rebuilt as 2-page LaTeX in `report/` (D168); PR #84 |
 | J550 | 550 | (uploaded the fixed poster PDF and PPTX) | Typo fixed, nothing else changed; files committed; optional nits: label capitals, the Fig. 3 period; PR #83 |
 | J549 | 549 | whats the typo | "sas" before [6] in the first Limitations bullet (section 5); delete it, re-export, send both files |
@@ -22800,3 +22802,119 @@ The answer is in Turn 548's entry.
 **Questions Claude asked:** C46 (answered: "Claude rebuilds it (Recommended)").
 
 **Direction and fit:** D168 (Adds), D169 (Follows).
+
+### Turn 552 — 2026-12-07 23:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> just make it a basic word doc, no special reprt yet just give methe copy paste for each of hte sections
+>
+> 1. Submit your code
+> Provide your Git repository with its commit history and identify the exact commit to grade. If you prefer
+> to keep your repo private, please add my github id as a maintaner: (flavioesposito). In your README, give
+> the commands that a grader needs to install dependencies. Describe what a grader is expect to see, so we
+> can verify correctness. For Blue Track projects, also identify the inputs and commands that reproduce
+> your main figure or table.
+> 2. Write a short technical report
+> Aim for two pages, plus an optional appendix if you need more space to include figures and tables, plus
+> references. Submit the PDF, its LATEX source, and any figures needed to compile it. Organize the report
+> under these four headings.
+> 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why.
+> 2. How my code works. Update one midterm diagram to show the system you implemented.
+> Choose one central operation and trace a concrete input through the actual files and functions to its
+> output. Include a short excerpt of code that makes an important decision. Explain the rule in your
+> own words, why you chose it, what a library or service handles for you, and how your code handles one
+> boundary or failure case.
+> 3. How I know it works. Report at least four correctness tests covering normal behavior, a boundary
+> or invalid input, and failure handling. For each test, give the input, expected outcome, and observed
+> outcome. Include failed tests where relevant. Then present the evaluation for your track, described below.
+> 4. What I learned. Identify one limitation, explain how it affects your conclusion, and name the
+> next change or experiment you would prioritize. Disclose any AI assistance and describe one output you
+> checked, corrected, or rejected and how you verified it. If you did not use AI, say so.
+> 1
+> CSCI 5360 – Web Technologies Fall 2026
+> Evaluation for your track
+> Red Track (application development). Report the two metrics you selected for your application.
+> For each, state the workload, target or comparison, and measured result. Explain what the numbers mean
+> for someone using the application.
+> Blue Track (research). Answer your research question with one figure or table comparing the relevant
+> conditions or baselines. State what varied, what stayed fixed, and how many observations or runs you
+> used. Explain what conclusion the evidence supports. Include unexpected results when they affect your
+> answer.
+> How did you use LLMs?
+> In one short paragraph, name the large language model (LLM) tools you used and describe what you
+> asked them to help with. Choose one concrete example from your project. What did the model suggest?
+> What did you keep, change, or reject, and why? Explain how you checked the suggestion and what you
+> found. If the example involves code, point to the relevant file and function. This paragraph fulfills the
+> report’s AI disclosure requirement. If you did not use an LLM, say so in one sentence.
+> 3. Report Outline
+> A classmate or faculty member should be able to explain the problem, what you built or investigated, and
+> what you learned. Put your main finding near the top. Use short paragraphs, give visuals more space
+> than text, and caption each visual with what readers should notice.
+> Title and subtitle. Choose a descriptive title. If your system has a name, pair it with a short
+> description, such as StudySpot: Finding Open Study Rooms on Campus. Use Web Technologies Fall 2026
+> as the subtitle.
+> Problem and goal (required). Identify who faces the problem, why it matters, and what success
+> would look like.
+> Your approach. Give this section a heading that names your approach, such as Matching students to
+> available rooms. Avoid the generic heading Solution. Use a labeled diagram, a screenshot sequence, or a
+> worked example. Explain one design decision, the course concept that informed it, and which parts you
+> built or reused.
+> Results and evidence. Give this section the most space. Show what you implemented or investigated,
+> how you tested it, and what happened. Use a graph, table, or annotated screenshot. If you claim an
+> improvement, identify the comparison.
+> Takeaway and references. Close with your main finding and its limitations. You may suggest one
+> specific next change. Include an unexpected result or failed test if it helped you learn something. Credit
+> outside sources, datasets, and images in a references section.
+> 2
+> CSCI 5360 – Web Technologies Fall 2026
+> What to submit
+> Along with your technical report, submit four clearly labeled links. Before submitting, verify that the
+> instructor can open each one.
+> • Poster PDF. Link to the final poster as a PDF.
+> • Editable poster. Link to the PowerPoint file (.pptx or .ppt) used to create the poster. A Dropbox
+> or Google Cloud link is ok, as well as a webpage that contains the link to the file.
+> • Code repository. Link to your GitHub repository and identify the commit to grade. A public
+> repository is fine. If you prefer to keep it private, invite flavioesposito as a collaborator.
+
+**What Claude did:** loaded the docx skill, checked that docx-js works, and made a 300 dpi copy of Fig. 1 in the scratchpad. Joseph interrupted before any document was written (Turn 553). No project files changed.
+
+**Claude's answer (summary):** none; it was interrupted.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 553.
+
+### Turn 553 — 2026-12-07 23:08 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> just give me the copy and paste here for each of the sections:
+>
+> ill make my own doc
+
+**What Claude did:** no project files changed apart from this log. Wrote, in chat, copy-paste text for every section the handout lists, from the checked report content (D168):
+- title, subtitle and main finding;
+- Problem and goal;
+- 1 What I built, with the five-task table and the most important change;
+- 2 How my code works:
+  - the approach;
+  - Fig. 1's caption (the file is `report/figures/architecture.png`);
+  - the trace;
+  - the code excerpt and its rule, library, boundary and failure case;
+  - the design decision and course concept;
+  - what was built and what was reused;
+- 3 How I know it works: the tests table and the Blue Track evaluation table and text;
+- 4 What I learned, including "How did you use LLMs?";
+- Takeaway;
+- References;
+- the optional appendix;
+- the "Submit your code" and "What to submit" texts.
+
+**Claude's answer (summary):** the section texts, with the same numbers as the results. PR #84 is still open: it adds `report/` (the figure) and the README's "For the grader" section, which the handout's code submission needs. The LaTeX version can stay as a starting point, since the handout asks for the LaTeX source, or it can be dropped if Joseph prefers.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. The text is D168's content, given as plain text at Joseph's request; it is Claude-drafted and disclosed (D132, D168).
