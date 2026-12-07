@@ -13,3 +13,11 @@ __pycache__/
 
 # Practice scraper outputs while developing (real experiment results go in dated folders)
 results/dev/
+
+# A grader's check outputs (README, "For the grader")
+/check/
+
+# LaTeX build files (report/)
+report/*.aux
+report/*.log
+report/*.out

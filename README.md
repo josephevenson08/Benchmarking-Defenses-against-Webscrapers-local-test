@@ -7,8 +7,8 @@
 - **Course:** CSCI 5360 Web Technologies, Saint Louis University, Fall 2026
 - **Status (Dec 7):**
   - **Done:** experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) were measured: 57 scraper runs, plus 3 supplementary runs of (c) on the tarpit (Dec 7, D158). User cost, Tests 1–7 and the false-positive check pass. Scraper (e) was dropped at Cut-line 2 (D128). The report was drafted Dec 5 (D132); the poster was finalized Dec 7 (D165).
-  - **Left for the Dec 10 deadline:** the final report PDF, printing and submitting the poster, the demo, and the submission tag.
-- **Results:** see [Results at a glance](#results-at-a-glance). To reproduce everything, see [Reproduce the results](#reproduce-the-results).
+  - **Left:** the in-class poster session (Dec 10); then, by **Dec 12**, the technical report (PDF and LaTeX source), the commit to grade and the submission links.
+- **Results:** see [Results at a glance](#results-at-a-glance). **Grading:** see [For the grader](#for-the-grader). To reproduce everything, see [Reproduce the results](#reproduce-the-results).
 
 This project builds a small local test site and four scrapers, from a plain HTML parser to an LLM and an adaptive browser scraper, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
 
@@ -99,15 +99,88 @@ The adaptive scraper (d) has the first three skills, so it beat shuffling, poiso
 
 [`results/README.md`](results/README.md) says which folder holds what.
 
-## Final deliverables (Dec 10)
+## Final deliverables
+
+From the course's final-project handout: the poster session is in class (Dec 10), and everything else is due **Dec 12**.
 
 | Deliverable | Where |
 |---|---|
-| Code and instructions | This repository: [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
-| Technical report | Drafted Dec 5 (D132); the author is revising it and will submit it as a PDF |
-| Poster (36 × 48 in) | [`poster/poster.pdf`](poster/poster.pdf) and [`poster/poster.pptx`](poster/poster.pptx), the author's final files (D165). Its QR code links here. |
-| Demo and project defense | In class, with the poster |
+| Code and instructions | This repository: [For the grader](#for-the-grader), [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
+| Commit to grade | The tag `final-submission`, created at submission |
+| Technical report | [`report/`](report/): the LaTeX source, its figures and the compiled PDF, about 2 pages under the handout's four headings, plus references and an appendix. Drafted by Claude (D132, D168); the author revises it and adds the poster-session feedback |
+| Poster PDF | [`poster/poster.pdf`](poster/poster.pdf), the author's final file (D165). Its QR code links here |
+| Editable poster | [`poster/poster.pptx`](poster/poster.pptx) |
 | AI-use record | [`Claude-chat-keeper.md`](Claude-chat-keeper.md) and [AI assistance](#ai-assistance) |
+
+## For the grader
+
+**Install** (Node.js 22.19 or newer, Python 3.11; on Windows, activate the venv with `.venv\Scripts\Activate.ps1`):
+
+```
+git clone https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test.git
+cd Benchmarking-Defenses-against-Webscrapers-local-test
+git checkout final-submission
+npm ci
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+Ollama with `llama3.2:3b` is needed only to re-run scraper (c) from scratch.
+
+**What you should see.** Outputs go to a `check/` folder, which git ignores. Create it first with `mkdir check`.
+
+1. **The unit tests pass.**
+
+   ```
+   npm test
+   python -m unittest discover -s scoring/tests -t .
+   python -m unittest discover -s measurement/tests -t .
+   ```
+
+   Expect 30 passing Node tests, 36 scoring tests and 78 measurement tests, all OK.
+
+2. **The main table rebuilds from the raw outputs in about 5 seconds.** This is the accuracy grid: the report's main table and the poster's Fig. 4.
+   - **Inputs:**
+     - every run's raw scraper output and the server's request logs: `results/rerun-runs`, `results/rerun-tarpit` and `results/2026-12-07-c-tarpit`;
+     - the cost-to-visitors file, `results/rerun-user-cost/cost.csv`;
+     - the false-positive report.
+
+   ```
+   python scoring/results.py results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --out check/results
+   python measurement/compare.py --cells check/results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out check/comparison
+   git diff --no-index --ignore-cr-at-eol check/comparison/comparison.md results/2026-12-07-comparison/comparison.md
+   git diff --no-index --ignore-cr-at-eol check/results/cells.csv results/2026-12-07-results-all/cells.csv
+   ```
+
+   Both `git diff` lines should print nothing: the rebuilt tables are identical to the committed ones. `check/comparison/1-accuracy.png` is the accuracy grid as a figure. The table is in [Results at a glance](#results-at-a-glance).
+
+3. **The independent recount agrees.** It recounts every field from the raw files without the scoring code:
+
+   ```
+   python measurement/cross_check.py --runs results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --results results/2026-12-07-results-all --out check/cross-check
+   ```
+
+   It should report "856 of 856 checks agree".
+
+4. **One defense, live, in under a minute.** Use two terminals.
+
+   ```
+   npm run generate -- shuffled
+   npm run serve -- shuffled
+   ```
+
+   In the first terminal, generate the shuffled site and serve it. Open http://127.0.0.1:3000/products/p1: it looks like a normal product page, but its page source is scrambled.
+
+   ```
+   python scrapers/a_raw_html.py --run-id demo --out check/demo-a.json
+   python scoring/score.py check/demo-a.json
+   ```
+
+   In the second terminal, run scraper (a) and score it. Expect `accuracy 4/70 = 0.057`: shuffling stops it.
+
+5. **Optional: the whole experiment from scratch.** It takes about 1.5 hours and needs Ollama. Follow [Reproduce the results](#reproduce-the-results). That section also says which numbers must match exactly (accuracy, detections, reading order) and which vary with the machine (times, Lighthouse).
 
 ---
 
@@ -218,6 +291,7 @@ logs/          request logs from the server (not committed)
 config.json    port, page cap, delays, seed, runs per cell, trap path
 package.json, requirements.txt   pinned Node and Python packages
 SCHEDULE.md    the day-by-day plan and what happened on each day
+report/       the technical report: LaTeX source, figures, compiled PDF
 CLAUDE.md, Claude-chat-keeper.md, .claude/   the AI-use rules, the AI-use log, and the hooks that keep it filled in
 ```
 
@@ -580,16 +654,16 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Tarpit (If time permits), started Nov 23 at Joseph's choice, before the midterm's gate (D106). `site/defenses/tarpit.js` (Joseph, with some lines from Claude, D119); measurement side (D121). Done Nov 25 on the laptop (D122): Test 6 passes with its tarpit part (obeying (a), (b), (d): 0 maze requests; ignoring (a): 5); 9 runs ignoring robots.txt (`results/2026-11-25-tarpit`): (a), (b), (d) 70/70 in every run, 5 maze pages each, trapped 10.1, 10.2 and 22.2 s; user cost with all four defenses (`results/2026-11-25-user-cost-full`): tarpit 0.015% pixels (its visible link), HTML +1.6%, 0 axe. Results over 57 runs: `results/2026-11-25-results-all`; cross-check 942/942; comparison `results/2026-11-25-comparison`
 - [x] Scraper (e): dropped at Cut-line 2 and reported as not done (D128): a vision model on the CPU-only laptop was too slow to fit before Dec 1; its parts of hypotheses 1 and 2 stay untested
 
-### Milestone 4: Dec 2 – Dec 10
+### Milestone 4: Dec 2 – Dec 12
 - [x] Remaining Ambitious runs: none left; all four defenses and (a)–(d) ran by Nov 25; (e) dropped (D128)
 - [x] Final tables and figures for the report: the three measures (`measurement/compare.py`, D118); the report draft adds the accuracy grid, the protection-against-cost figure and the cell-by-cell check against the predictions (Dec 5, D132)
 - [x] Related-work comparison and a scope-change section in the report (drafted Dec 5, D132: sections 2, 8 and 10)
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
 - [x] Supplementary check (Dec 7, D158, D164): scraper (c) on the tarpit, robots.txt ignored, 3 runs on the laptop at commit `6533dd7` (no code change since the rerun). 70/70 in every run; it entered the maze in 3 of 3 runs, 5 maze pages and 10.1 s each, like (a) and (b). Recount 856/856 with the rerun's runs (`results/2026-12-07-*`). Reported as a supplementary check; the 57-run grid stays the headline
-- [ ] Report PDF: the draft (Dec 5, D132) is a private Claude Docs page that Joseph revises in his own words, then exports to PDF
-- [ ] Poster and demo for the final project defense (syllabus, "Final Deliverables"). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by Joseph: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165); left to do: print at 36 × 48 in and submit both
-- [ ] Tag the submission commit by Dec 8
+- [ ] Technical report, due Dec 12 (the handout: about 2 pages under four headings, plus an appendix and references; PDF, LaTeX source and figures). Rebuilt Dec 7 in that format as LaTeX in `report/` (D168), from the Dec 5 draft (D132); the author revises it and adds the poster-session feedback
+- [ ] Poster session in class on Dec 10 (the poster replaces the slide presentation). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by Joseph: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165); left to do: print at 36 × 48 in and submit both
+- [ ] Tag the commit to grade as `final-submission` and submit the handout's links (poster PDF, editable poster, repository with the commit to grade) with the report by Dec 12
 
 **Cut-lines:** if (a), (b), shuffling, and the honeypot aren't working on Nov 17, no Ambitious work starts. Any Ambitious item that isn't running on Dec 1 is dropped and reported as not done.
 

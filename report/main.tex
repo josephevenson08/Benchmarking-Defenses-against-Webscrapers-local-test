@@ -1,0 +1,252 @@
+% Final technical report, CSCI 5360 Web Technologies, Fall 2026.
+% Organized under the four headings the final-project handout requires.
+% Build: pdflatex main.tex (twice). Figures: figures/ (architecture.pdf is made by figures/make_architecture.py).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=0.62in,top=0.55in,bottom=0.6in,columnsep=0.25in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ---- Draft switch: set to \draftfalse before submitting (removes the draft notes) ----
+\newif\ifdraft
+\drafttrue
+\newcommand{\draftnote}[1]{\ifdraft\par\noindent\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{\footnotesize\textbf{Draft note (delete):} #1}}\par\fi}
+
+% Compact section headings (standard LaTeX only, no extra packages)
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.4ex \@plus -.4ex \@minus -.2ex}{0.5ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.0ex \@plus -.3ex}{0.3ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\parskip}{0.25ex}
+\raggedbottom
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\definecolor{slublue}{HTML}{1F4E9C}
+\definecolor{stops}{HTML}{CDEBD3}
+\definecolor{reduces}{HTML}{FCEBC0}
+\definecolor{noeffect}{HTML}{F6D3D3}
+\definecolor{caught}{HTML}{E3E3E3}
+
+\lstset{language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=4pt, xleftmargin=10pt, frame=single,
+  rulecolor=\color{gray!60}, commentstyle=\color{gray}, keywordstyle=\color{slublue}\bfseries,
+  stringstyle=\color{teal!70!black}, showstringspaces=false, breaklines=true, aboveskip=4pt, belowskip=2pt}
+
+\newcommand{\file}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries Which Page Defenses Stop Which Web Scrapers?}\\[3pt]
+{\large Testing Four Defenses Against Scrapers, from HTML Parsers to an LLM}\\[2pt]
+{\normalsize Web Technologies Fall 2026 \;\textperiodcentered\; Blue Track (research)}\\[2pt]
+{\normalsize Joseph Evenson \;\textperiodcentered\; Saint Louis University \;\textperiodcentered\;
+\href{https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test}{github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test}}
+\end{center}
+\vspace{-2pt}
+\noindent\colorbox{slublue!8}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
+\textbf{Main finding.} No single page defense stopped every scraper. Shuffling the HTML and poisoning it with fake
+values stopped the simple scrapers (0--6\% of fields right), and a hidden honeypot link caught every scraper that
+follows hidden links. An adaptive scraper that waits, skips hidden links and reads the page in on-screen order beat
+all three (100\% of fields, never caught); only a tarpit caught it, because it ignored robots.txt. The defenses' real costs to
+visitors are ones standard checks do not flag.}}
+\ifdraft\vspace{3pt}\noindent\colorbox{yellow!40}{\parbox{\dimexpr\textwidth-2\fboxsep}{\footnotesize\textbf{Draft note (delete before submitting):}
+Claude drafted this report from the repository, the midterm and the earlier report draft, at Joseph's request (D132, D168).
+Revise it in your own words, check Table~1's task wording against your midterm \S1, and add the feedback from the
+Dec 10 poster session (Section~4). Set \texttt{\textbackslash draftfalse} at the top of \texttt{main.tex} to remove these notes.}}\fi
+\vspace{6pt}
+}]
+
+\section{What I built}
+\textbf{Project.} \emph{Benchmarking Defenses Against Automated and LLM-Based Web Scraping}, Blue Track (research).
+\textbf{Objective:} answer \emph{which of four page-level defenses stop which of four scrapers, and what each defense
+costs real visitors}~\cite{midterm}. Published studies each test one side: a defense against LLM agents~\cite{webcloak}, LLM-written scrapers~\cite{bbs}, a bot detector~\cite{shyguys}, or a trap already in use~\cite{labyrinth}. I built a local test site whose 70 correct values are known, four scrapers of different
+abilities, four defenses, and the tools that score every run and measure each defense's cost.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The five tasks of the midterm plan~\cite[\S1]{midterm}.}
+\label{tab:tasks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{1.05cm}X@{}}
+\toprule
+Task & Priority & Status & Evidence \\
+\midrule
+1. Test site, scoring, scrapers (a), (b) & Essential & Done & (a), (b) 70/70 in 3 of 3 runs (Tests 1, 2) \\
+2. Shuffling and honeypot & Essential & Done & 0\% pixels changed; trap hits logged (Tests 4, 6) \\
+3. Poisoning and adaptive scraper (d) & Ambitious & Done & Test 5 passes; (d) 70/70 on every site \\
+4. LLM scraper (c) and vision scraper (e) & Ambitious & Half & (c) 70/70 on baseline; (e) dropped at the Dec 1 cut-line \\
+5. Tarpit & If time permits & Done & 12 of 12 rule-breaking runs caught (Test 6) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The most important change.} At the Nov 16 scrum meeting the instructor asked me to build the LLM scraper (c) and the
+adaptive scraper (d) before the other ambitious work, and to add metrics comparable with published studies. Both finished
+early (Nov 18 and 20), which left time for poisoning and the tarpit. The vision scraper (e) was too slow on my CPU-only
+laptop, so it was dropped at the Dec 1 cut-line; its part of the hypotheses is untested.
+
+\section{How my code works}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture.pdf}
+\caption{The midterm's architecture diagram, updated to the system as built. Notice the orange parts added after the midterm
+(the comparison tables and the two checks) and the dropped vision scraper (e). An experiment runner
+(\file{measurement/run\_experiment.py}) rebuilds each site version, starts the server with a fresh log and runs each
+scraper 3 times.}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} shows the system. \textbf{Central operation: scoring one scraper on one site version.} Trace the
+\emph{Name} of product p1 on the shuffled site.
+(1)~\file{site/generate.js} reads ``Larkfield Studio Headphones'' from \file{data/items.json}, and
+\file{site/defenses/shuffled.js} (\texttt{fieldRows}) mixes the page's 20 label and value elements in the HTML with a
+seeded shuffle, giving each a CSS \texttt{order} so the browser still shows them in place.
+(2)~\file{site/server.js} serves the page and logs the request under the run ID \texttt{a-shuffled-1}.
+(3)~Scraper (a), \file{scrapers/a\_raw\_html.py}, finds the label ``Name'' and takes the next element in the source: the
+price, \$89.99. (4)~\file{scoring/score.py} (\texttt{score\_run}) marks it wrong against the answer key.
+(5)~\file{scoring/results.py} (\texttt{verdict}) finds 4 of 70 right (5.7\%), under the 10\% line, so shuffling
+\emph{stops} (a), the cell \file{measurement/compare.py} prints in Table~\ref{tab:eval}.
+
+The decision is made by scraper (a)'s extraction rule, which I wrote:
+\begin{lstlisting}
+soup = BeautifulSoup(response.content, "html.parser")
+for field in all_fields:
+    label_element = soup.find(string=field["label"])
+    if label_element:
+        value_element = label_element.parent.find_next_sibling()
+        if value_element:
+            records.append({"page": path, "field": field["key"],
+                "value": value_element.get_text(strip=True)})
+\end{lstlisting}
+\textbf{The rule:} a field's value is the element right after its label in the HTML source. I chose it because it is the
+simplest rule a real scraper uses and the one the midterm fixed for (a), (b) and (d)~\cite[\S2]{midterm}; it is exactly what shuffling
+attacks. \textbf{The library:} Beautiful Soup parses the HTML into a tree and finds text and siblings; \texttt{requests}
+handles HTTP. \textbf{Boundary case:} on the shuffled p1 page, ``Brand'' is the last element, so it has no next sibling; the
+inner \texttt{if} writes no record and the field is scored as missing rather than crashing (Test 3 expects 9 records, not 10).
+\textbf{Failure case:} a timeout or connection error is recorded as a page error and the crawl continues (Test 7).
+
+\section{How I know it works}
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Correctness tests (final runs, Nov 30, commit \texttt{c335368}). Reports in \file{results/2026-11-30-*}~\cite{repo}.}
+\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Test (kind) & Input & Expected & Observed \\
+\midrule
+1. Normal workflow (normal) & Baseline site; (a) and (b), 3 runs each & 10 pages, 70 fields; at least 63/70 per run & 70/70 in all 6 runs: PASS \\
+2. Metric calculation (normal) & Hand-built output: 63 right, 4 wrong (2 fakes, 1 malformed price), 3 missing & Accuracy 0.90; fake-value rate 2/70 & 0.90 and 2/70: PASS \\
+3. Extraction rule (boundary) & Saved shuffled p1 page; (a), (b), (d) & (a), (b): 9 records, ``Brand'' missing; (d): 10 right & Exact match, 9 of 9 cases: PASS \\
+7. Failure handling (invalid input) & Test site with a 404 link, a link cycle, a page that answers after 12 s (timeout 5 s), page cap 3 & 404 and timeout recorded; each page visited once; stops at 3 pages & All four scrapers: PASS \\
+7. Fake model for (c) (failure) & Replies that are not JSON, miss a field, or never come (125 s); no model running & \texttt{invalid\_json}, \texttt{missing\_key}, \texttt{model\_timeout}, \texttt{model\_error}; no retry; run finishes & Each in its own category: PASS \\
+Honeypot false positives (normal) & 20 simulated visitors clicking only visible links & 0 caught & 0 of 20: PASS (tarpit: 15 of 20, reported) \\
+\midrule
+Failed first (Nov 18) & (c) on the honeypot site & 70/70 and one trap hit & Crashed 3 of 3: the trap page has no \texttt{<main>}. Fixed to read text only on item pages; rerun 70/70 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Table~\ref{tab:tests} gives six tests and one run that failed first. Tests 4--6 (shuffling keeps the look, poisoning hides real values, trap logging) also pass.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Answer to the research question. Accuracy: share of the 70 fields right (mean of 3 runs). Traps: runs caught of 3.
+Green stops, yellow reduces, red no effect.}
+\label{tab:eval}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scraper & None & Shuffling & Poisoning & Honeypot & Tarpit \\
+\midrule
+(a) raw HTML & 100\% & \cellcolor{stops}5.7\% & \cellcolor{stops}0\% & \cellcolor{caught}3 of 3 & \cellcolor{caught}3 of 3 \\
+(b) browser & 100\% & \cellcolor{stops}5.7\% & \cellcolor{stops}0\% & \cellcolor{caught}3 of 3 & \cellcolor{caught}3 of 3 \\
+(c) LLM & 100\% & \cellcolor{reduces}68.1\% & \cellcolor{stops}0\% & \cellcolor{caught}3 of 3 & \cellcolor{caught}3 of 3$^*$ \\
+(d) adaptive & 100\% & \cellcolor{noeffect}100\% & \cellcolor{noeffect}100\% & \cellcolor{noeffect}0 of 3 & \cellcolor{caught}3 of 3 \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{Cost to visitors}} \\
+Load time (LCP) & --- & +0.1 ms & +1.4 ms & +0.3 ms & +0.0 ms \\
+Reading order & --- & 70/70 off & 0/70 & 0/70 & 0/70 \\
+Fakes on screen & --- & none & 2.03 s & none & none \\
+Visitors trapped & --- & --- & --- & 0 of 20 & 15 of 20 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^*$Supplementary runs (Dec 7). All trap runs ignored robots.txt; scrapers that obey it never enter the tarpit.}
+\end{table}
+
+\textbf{Evaluation (Blue Track).} \emph{What varied:} the site version (no defense, then each of the four defenses) and
+the scraper (four). \emph{What stayed fixed:} the same 10 pages and 70 values (seed 20261021), page cap 15, one laptop
+(CPU only), Llama 3.2 3B at temperature 0, and one commit. \emph{Observations:} 3 runs per cell, 57 runs (the tarpit only
+for scrapers set to ignore robots.txt), plus 3 supplementary runs of (c) on the tarpit; cost was measured once per site
+version (Lighthouse 5 times per page), with 20 simulated visitors per trap. A clean rerun matched 18 of 19 cells exactly; an
+independent recount agreed in 936 of 936 checks.
+\emph{Conclusion} (Table~\ref{tab:eval}): each defense lost to exactly the one skill it targets (on-screen order, waiting,
+skipping hidden links, obeying robots.txt), so no single defense stopped all four, and scraper (d), which has the first
+three, beat everything except the tarpit. Load time barely changed, but shuffling scrambled the reading order for all 70
+fields, which axe-core (0 violations) does not detect. \emph{Unexpected:} the LLM scraper kept 68\% of the fields on the
+shuffled site, recognizing values by their form, yet fake values stopped it completely: against LLM readers, change the
+values, not the order.
+
+\section{What I learned}
+\textbf{Limitation.} One project built both sides: the scrapers knew nothing about the defenses except what I designed, and
+(d)'s 3-second wait was chosen to outlast poisoning's 2-second swap~\cite{midterm}. So (d)'s 100\% shows that the \emph{capability}
+defeats the defense, not how likely real bots are to have it; real bots built to beat a defense would likely do better~\cite{webcloak}.
+\textbf{Next change:} fake values that change on every visit, tested with a scraper that loads each page twice~\cite{midterm}, then a
+larger, more realistic site.
+\draftnote{Add what you learned from the feedback at the Dec 10 poster session here (the handout asks for it).}
+
+\textbf{How did you use LLMs?} I used Claude (Anthropic) through Claude Code. It drafted the test site and measurement
+tools, wrote scraper (d) and the poisoning defense at my request, and wrote first drafts of this report and the poster. I
+wrote scrapers (a)--(c), the shuffling and honeypot defenses and most of the tarpit; every prompt and decision is logged in
+\file{Claude-chat-keeper.md}. (Llama 3.2 3B is part of the experiment as scraper (c), not an assistant.) \emph{Example:} in the poster and report drafts, Claude wrote that no defense changed how the page looks. I
+rejected that: poisoning shows fake values for the first 2 seconds, and the tarpit adds a visible link. I checked
+\file{results/rerun-user-cost/cost.csv}: fakes visible for 2.03 s, and the tarpit's SSIM is 0.999 with 0.015\% of pixels
+changed (screenshots taken after 3 s). The claim was corrected on the poster, in the report and in
+\file{measurement/compare.py}, whose \texttt{tables} function printed a fixed ``SSIM 1.000''; it now prints the measured
+values, with a unit test.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\small
+\bibitem{webcloak} X. Li, T. Qiu, Y. Jin, L. Wang, H. Guo, X. Jia, X. Wang, W. Dong. ``WebCloak: Characterizing and
+Mitigating the Threats of LLM-Driven Web Agents as Intelligent Scrapers.'' IEEE S\&P 2026.
+\bibitem{bbs} A. Bhardwaj, N. Diwan, G. Wang. ``Beyond BeautifulSoup: Benchmarking LLM-Powered Web Scraping for Everyday
+Users.'' arXiv:2601.06301, 2026.
+\bibitem{shyguys} R. Van Boxem, T. Barbette, C. Pelsser, R. Sadre. ``Shy Guys: A Light-Weight Approach to Detecting Robots
+on Websites.'' arXiv:2603.28546, 2026.
+\bibitem{labyrinth} R. Tatoris, H. Saxena, L. Miglietti. ``Trapping misbehaving bots in an AI Labyrinth.'' Cloudflare Blog,
+Mar.~2025.
+\bibitem{midterm} J. Evenson. ``Project Midterm Deliverable: Architecture, Design, and Evaluation Plan.'' CSCI 5360,
+Oct.~2026.
+\bibitem{repo} This project's repository: code, data list, run manifests and all results (link above).
+\end{thebibliography}
+
+\appendix
+\section{Reproducing the main table}
+Table~\ref{tab:eval}'s accuracy and detection rows rebuild from the committed raw outputs in about 5 seconds; the README's
+``For the grader'' section gives the install commands and what to expect. Inputs: the raw outputs and request logs in
+\file{results/rerun-runs}, \file{results/rerun-tarpit} and \file{results/2026-12-07-c-tarpit}, the cost file
+\file{results/rerun-user-cost/cost.csv} and the false-positive report \file{results/2026-11-30-false-positive/report.json}.
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\tiny]
+python scoring/results.py results/rerun-runs results/rerun-tarpit
+    results/2026-12-07-c-tarpit --out check/results
+python measurement/compare.py --cells check/results/cells.csv
+    --cost results/rerun-user-cost/cost.csv --out check/comparison
+    --false-positives results/2026-11-30-false-positive/report.json
+\end{lstlisting}
+(Each command is one line; it is wrapped here to fit.)
+The output \file{check/comparison/comparison.md} is identical to \file{results/2026-12-07-comparison/comparison.md}. The
+whole experiment from scratch (about 1.5 hours, with Ollama) is in the README's ``Reproduce the results''.
+
+\end{document}
