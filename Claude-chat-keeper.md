@@ -540,6 +540,16 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Headline chips:** each number in its own color; the "results hold" numbers in green.
 - **Fix:** Fig. 4's caption said "Shuffling and poisoning stop (a)–(c)", but shuffling only reduces (c). It now reads "Shuffling stops (a) and (b) and reduces (c); poisoning stops (a)–(c)".
 - **Scope and checks:** option 1 only; `validate.py` passes; the full poster and the grid were checked in renders. | Keep the blue-only palette | Joseph | The professor's poster instructions ("figures are more important than text"; captions that say what to notice); D152–D154. | Follows |
+| D156 | 471 | **One-minute-reader fixes applied** (Joseph: "ok do the fixes youd make", after the Turn 470 check).
+1. **Main finding, now concrete:** "No single defense stopped every scraper. Shuffling and poisoning stopped the simple scrapers (0–6% of fields right), but the adaptive scraper, which waits and reads the page as it appears on screen, still got 100%. The hidden-link honeypot caught every scraper except it." Checked against `cells.csv`: (a), (b) 5.7% shuffled and 0% poisoned; (d) 100%; honeypot detection 1, 1, 1, 0.
+2. **Chart titles state the answer:**
+   - Fig. 5: "Protection (%): every defense misses a scraper; only the tarpit caught (d)";
+   - Fig. 6: "Seconds per page: the LLM scraper is about 360× slower than raw HTML" (5.03 / 0.014 ≈ 359).
+   Their captions were trimmed so they don't repeat the titles.
+3. **Color key** beside Fig. 4's question: stops, reduces, no effect, baseline.
+4. **Takeaway's first line, now plain:** "No single defense stops every scraper", with the metaphor second.
+
+Option 1 only; `validate.py` passes; the full poster was checked in a render. | Leave the abstract wording | Joseph | The professor's one-minute rule (explain the problem, what was built, what was learned); "put your main finding near the top"; captions say what to notice. | Follows |
 ---
 
 ## Questions register
@@ -980,6 +990,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J471 | 471 | ok do the fixes youd make | The four one-minute fixes applied (D156) |
 | J470 | 470 | (mid-turn) the one-minute rule: a visitor should be able to explain the problem, what was built or investigated, and what was learned; check this before the next revision | One-minute check: problem and build pass; "what you learned" at risk; four concrete fixes proposed |
 | J469 | 469 | also can you add color to teh graphs and visuals, to make them stand out more | Per-scraper colors, a verdict-colored accuracy grid, colored chips; a caption error fixed (D155) |
 | J468 | 468 | im still not understanding the 2nd part, does the adaptive scraper also have the browser and raw html features and the llm does too? why not just have with 4 sections that explain each? | Explained what each scraper actually does; Fig. 2 replaced by four boxes; report wording fixed (D154) |
@@ -21048,3 +21059,20 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** whether to apply the four fixes (in chat).
 
 **Direction and fit:** no new decision.
+
+### Turn 471 — 2026-12-07 17:49 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok do the fixes youd make
+
+**What Claude did:**
+- Applied the four fixes from the Turn 470 check (D156): the concrete main finding, chart titles that state the answer, a color key for Fig. 4, and a plain first takeaway line.
+- Rebuilt option 1; it passes `validate.py`, and the full poster was checked in a render.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** the four changes, and how the one-minute test now reads: the problem from the title, the build from the numbers and section 2, the lesson from the main finding and the chart titles.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D156 (Follows).
