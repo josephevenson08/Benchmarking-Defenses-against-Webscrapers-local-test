@@ -1116,6 +1116,7 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J554 | 554 | are the values in this correct as the ones on my presentation | Yes: every value matches the poster; three presentation differences (LCP decimals, trap columns, "none" vs "0 s") with matching rows offered |
 | J553 | 553 | just give me the copy and paste here for each of the sections: ill make my own doc | Copy-paste text for every handout section in chat (D168's content); no file |
 | J552 | 552 | just make it a basic word doc, no special reprt yet just give methe copy paste for each of hte sections (+ pasted the handout) | Started a .docx; interrupted by Turn 553 |
 | J551 | 551 | (uploaded the final-project handout) | Checked it against the project; README "For the grader" and the Dec 12 dates (D169); asked C46; the report rebuilt as 2-page LaTeX in `report/` (D168); PR #84 |
@@ -22918,3 +22919,31 @@ The answer is in Turn 548's entry.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision. The text is D168's content, given as plain text at Joseph's request; it is Claude-drafted and disclosed (D132, D168).
+
+### Turn 554 — 2026-12-07 23:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> are the values in this correct as the ones on my presentation
+
+**What Claude did:** no project files changed apart from this log. Compared every value in the Turn 553 copy-paste text with the final poster's text (Turn 550's PPTX). All the key values appear on the poster:
+- 0–6%, 5.7%, 68.1% and 68%, 100%, 0%;
+- 2.03 s; 15 of 20 and 0 of 20; 70 of 70 and 0 of 70;
+- 936/936, 18/19, 7/7;
+- SSIM 0.999;
+- 0.014, 3.04 and 5.03 s; about 350× and 200×;
+- 57 runs; 4 of 70; $89.99;
+- Nov 30 and Dec 7.
+
+The extra details in the text that aren't on the poster (seed, page cap, LCP to 0.1 ms, 0.015% of pixels, test details, 856/856) were checked against `results/`.
+
+**Claude's answer (summary):** yes, the values are the same. There are three differences of presentation, not of value:
+- **Load time:** the report table shows +0.1 / +1.4 / +0.3 / +0.0 ms, while the poster rounds to 0 / 1 / 0 / 0 ms. Both come from the same 0.09, 1.36, 0.29 and 0.01 ms.
+- **Trap columns:** in Table 3 they show runs caught (3 of 3), while the poster's Fig. 4 shows accuracy (100%, no effect) and Fig. 5 shows the catches.
+- **Wording:** "none" and "—" in the report where the poster says "0 s" and "not a trap".
+
+Claude gave replacement rows that match the poster, if Joseph wants them identical.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
