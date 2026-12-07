@@ -999,6 +999,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J480 | 480 | why was the LLM not run against tarpit? | The midterm's plan (tarpit runs for (a), (b), (d)); likely reason: (c) would behave like (b) in the maze; disclosed as not run |
 | J479 | 479 | what exactly does everything under the Key decision: scramble the HTML, keep the page add? | Explained what each piece adds (it meets the design-decision and class-concept rule); offered shorter merged text |
 | J478 | 478 | give me the definitions for the scrapers | Gave the four definitions and the caption, ready to paste |
 | J477 | 477 | i just need help with text | Gave the paste-ready Fig. 2 text; asked which section is next |
@@ -21217,3 +21218,21 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help only; Joseph is editing the PPTX).
+
+### Turn 480 — 2026-12-07 18:12 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> why was the LLM not run against tarpit?
+
+**What Claude did:** no project files changed apart from this log. Checked the midterm text kept in this session: the §5 grid says "tarpit runs for (a), (b), (d) if built", and §1 item 5's tarpit "Done when" names (a), (b) and (d). Checked D88: (c)'s honeypot runs made no model call on the trap page.
+
+**Claude's answer (summary):**
+- **Why:** it was the midterm's plan. The midterm gives no reason in the text available. The likely reason, labelled as an inference: (c) crawls with the same browser and links as (b) and asks the model only about item pages, so in the maze it would behave like (b), while each run is far slower.
+- **A one-line answer for the poster session.**
+- **The gap is disclosed** as "not run" on the poster and in the report.
+- **Running it now** would take a few minutes, but would change the report, poster and tables late. Recommended leaving it.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (midterm §5 grid; §1 item 5).
