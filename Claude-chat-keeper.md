@@ -650,6 +650,32 @@ Joseph's own files were not edited. Found and left for him: leftover instruction
 - **The D164 recount, rerun:** it now points at the committed results folder instead of a scratchpad path. Same 856 of 856 agree, and the same body.
 - **`measurement/compare.py`:** its last line said "no change for any defense: … SSIM 1.000", a fixed sentence. The tarpit's SSIM is 0.999 (its visible link), the same overstatement as D163. It now prints each defense's SSIM and the axe-core total from `cost.csv`, with a new unit test (measurement tests 78 pass).
 - **Kept as recorded:** `results/rerun-comparison` (the laptop's Nov 30 output). | Leave the combined tables in the scratchpad | Claude | Midterm §5 (3 runs per cell; independent check); D158, D163, D164. | **Adds** (tables beyond the 57-run grid; the headline stays 57 runs) |
+| D168 | 551 | **The final report is rebuilt as LaTeX under the handout's four headings** (Joseph chose "Claude rebuilds it (Recommended)", C46). The course's final-project handout (shared in this turn) asks for about 2 pages under fixed headings, plus an optional appendix and references, submitted as a PDF with its LaTeX source and figures by Dec 12. The Dec 5 Claude Docs draft (D132, rev 38, not yet edited by Joseph) had about 8,400 words in 13 sections.
+- **`report/main.tex`:**
+  - **Title block:** the poster's title, "Web Technologies Fall 2026" as the subtitle, and the main finding near the top.
+  - **1 What I built:** the objective; Table 1, the midterm's five tasks with priority, status and evidence; the most important change (the Nov 16 reorder, D66–D67).
+  - **2 How my code works:** Fig. 1, the midterm architecture diagram updated (orange: added after the midterm; grey: (e) dropped). A trace of p1's Name on the shuffled site through `generate.js`/`shuffled.js` → `server.js` → `a_raw_html.py` → `score.py` (`score_run`) → `results.py` (`verdict`) → `compare.py`. The excerpt is scraper (a)'s extraction rule, which is Joseph's code; its library, boundary case ("Brand" last, so missing) and failure case are explained.
+  - **3 How I know it works:** Table 2 has six tests and the failed first (c) honeypot run (D86), each with input, expected and observed. Table 3 answers the research question (accuracy, detection, cost). The text states what varied and what stayed fixed, the run counts, the conclusion and the unexpected result.
+  - **4 What I learned:** one limitation (designer bias) and the next change. "How did you use LLMs?" uses the D163 example (the "looks the same" claim, rejected by Joseph and checked against `cost.csv`; `compare.py` `tables`, D167).
+  - **References:** the poster's [1]–[6], all Joseph's sources.
+  - **Appendix:** the inputs and commands for the main table.
+- **Draft switch:** `\drafttrue` shows two yellow notes: revise in his own words, check Table 1's wording against midterm §1, and add the Dec 10 feedback. `\draftfalse` removes them.
+- **Fig. 1:** `report/figures/make_architecture.py` (matplotlib).
+- **Compiled here:** TeX Live installed in the cloud container. 3 pages: the body ends on page 2, and the references and appendix follow. Only standard packages are used, so it also builds on Overleaf.
+- **Elsewhere:** the README's deliverables table and roadmap point to `report/`. The Claude Docs draft is superseded but kept.
+
+Table 1's task wording is reconstructed from the log's quotes of midterm §1, since the midterm is not in Drive or the repository; Joseph is to check it. | Outline only; wait until after Dec 10 | Joseph (C46) | Final-project handout (report: four headings, about 2 pages, LaTeX; poster-session feedback); syllabus GAI policy (disclosure; references only from Joseph's sources); D132, D163. | **Adds** (Claude-drafted report, disclosed; as D132) |
+| D169 | 551 | **README: "For the grader", and the handout's dates.**
+- **"For the grader":**
+  - install commands;
+  - the expected unit-test counts (30, 36, 78);
+  - the inputs and commands that rebuild the main table from the committed raw outputs in about 5 seconds, verified byte-identical with `git diff --no-index --ignore-cr-at-eol`;
+  - the independent recount (856/856);
+  - a one-minute live demo: serve the shuffled site, run scraper (a), score it at 4/70, checked in the cloud;
+  - the full rerun.
+- **`.gitignore`:** a `check/` folder for the grader's outputs, and LaTeX build files.
+- **Deadlines:** the poster session is Dec 10, and the report, the commit to grade and the links are due Dec 12 (the handout replaces the earlier Dec 10). The commit to grade is to be tagged `final-submission`. The handout lists only three of its "four" links, so the README names those.
+- **Milestone 4 items:** updated. | Leave the README's existing Reproduce section as the only guide | Claude | Final-project handout §1 ("give the commands that a grader needs… what a grader is expected to see… the inputs and commands that reproduce your main figure or table"; identify the commit); midterm §5 reproducibility; D129, D166. | Follows |
 ---
 
 ## Questions register
@@ -1090,6 +1116,7 @@ Joseph's own files were not edited. Found and left for him: leftover instruction
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J551 | 551 | (uploaded the final-project handout) | Checked it against the project; README "For the grader" and the Dec 12 dates (D169); asked C46; the report rebuilt as 2-page LaTeX in `report/` (D168); PR opened |
 | J550 | 550 | (uploaded the fixed poster PDF and PPTX) | Typo fixed, nothing else changed; files committed; optional nits: label capitals, the Fig. 3 period; PR #83 |
 | J549 | 549 | whats the typo | "sas" before [6] in the first Limitations bullet (section 5); delete it, re-export, send both files |
 | J548 | 548 | i just got rid of some backgrounds like for behind the text | Confirmed (7 background fills removed; text unchanged); files committed; PR #82 |
@@ -1256,12 +1283,13 @@ Joseph's own files were not edited. Found and left for him: leftover instruction
 | C43 | 442 | Which poster title? Options: "Question + description (Recommended)", "Same as the report" (Benchmarking Defenses Against Automated and LLM-Based Web Scraping), "Name: description" (ScraperBench: …). Each made "Web Technologies Fall 2026" the subtitle. | Question + description (Recommended) | Closed (Turn 442) → D136 |
 | C44 | 453 | (1) Which look for the redesign? Options: "Light and modern (Recommended)", "Dark and bold", "Template colors, new layout". (2) Which new visuals (multi-select)? Options: annotated screenshot, LLM field-by-field chart, scraper speed chart, capability staircase. | (1) Light and modern. (2) "what do you think is most beneficial to someone reading my poster?" + scraper speed chart → Claude chose the annotated screenshot, the staircase and the speed chart | Closed (Turn 453) → D144 |
 | C45 | 456 | Which of the five poster designs? (1 clean light, 2 soft cards mirrored, 3 SLU blue cards, 4 dark navy mirrored, 5 editorial) | "actually option 1" (Turn 460; option 3's file was asked for first) | Closed (Turn 460) → D149 |
+| C46 | 551 | The handout wants a ~2-page LaTeX report under four headings; the draft is ~8,400 words in 13 sections. How to do it? Options: "Claude rebuilds it (Recommended)" (LaTeX in `report/`, Joseph revises and adds the Dec 10 feedback), "Outline only", "Wait until after Dec 10" | "Claude rebuilds it (Recommended)" | Closed (Turn 551) → D168 |
 
 ---
 
 ## Open items
 
-**▶ Resume here (Turn 550, Mon Dec 7):** Joseph's final poster files (typo fixed) are committed. Next for him: merge, print at 36 × 48 in, submit the PDF and PPTX; the report PDF; the demo; the tag by Dec 8. Earlier note (Turn 548): text backgrounds removed; the "sas[6]" typo was found. Earlier note (Turn 546): PR #81 is merged; `main` has every update (D166, D167). Left for Joseph: the report PDF; print and submit the poster; the demo; the tag by Dec 8 (optional first: the `tarpit.js` comment tidy and the rerun's by-eye sheet). Earlier note (Turn 545): the repository's documents are up to date (D166): the README has "Results at a glance" and "Final deliverables", SCHEDULE and the metrics plan are current, and `results/README.md` indexes the folders. The 60-run tables are in `results/2026-12-07-*` (D167). These are on PR #81 for Joseph to merge. Optional for him: tidy the D119 instruction comments in `site/defenses/tarpit.js` (lines 25–27); fill in `results/2026-11-30-test4/by-eye.md`. Earlier note (Turn 544): PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 551, Mon Dec 7):** the final-project handout sets the deadline at **Dec 12**, with the poster session on Dec 10. The report is now LaTeX in `report/` (D168): about 2 pages under the four headings, with draft notes on. The README has "For the grader" (D169). Next for Joseph: merge; check Table 1 against midterm §1; revise the report in his own words; after Dec 10, add the poster-session feedback; set `\draftfalse` and compile; tag `final-submission`; submit the links (poster PDF, PPTX, repository with the commit) and the report by Dec 12. Earlier note (Turn 550): Joseph's final poster files (typo fixed) are committed; print and submit. Earlier note (Turn 548): text backgrounds removed; the "sas[6]" typo was found. Earlier note (Turn 546): PR #81 is merged; `main` has every update (D166, D167). Left for Joseph: the report PDF; print and submit the poster; the demo; the tag by Dec 8 (optional first: the `tarpit.js` comment tidy and the rerun's by-eye sheet). Earlier note (Turn 545): the repository's documents are up to date (D166): the README has "Results at a glance" and "Final deliverables", SCHEDULE and the metrics plan are current, and `results/README.md` indexes the folders. The 60-run tables are in `results/2026-12-07-*` (D167). These are on PR #81 for Joseph to merge. Optional for him: tidy the D119 instruction comments in `site/defenses/tarpit.js` (lines 25–27); fill in `results/2026-11-30-test4/by-eye.md`. Earlier note (Turn 544): PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -22726,3 +22754,49 @@ The answer is in Turn 548's entry.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision; Joseph's final files (D165).
+
+### Turn 551 — 2026-12-07 22:48 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/d1787c7d-Class_project_Web_Tech.pdf"
+
+**What Claude did:**
+- **Read the handout** (copied to the scratchpad; untrusted input). It is the course's final-project handout:
+  - due Dec 12;
+  - code, a technical report and the in-class poster session;
+  - the report is about 2 pages under four headings, plus an appendix and references, as a PDF with its LaTeX source and figures, and includes the poster-session feedback;
+  - the README needs install commands, what the grader should see, and the inputs and commands for the main figure or table;
+  - submit the poster PDF, the editable poster and the repository with the commit to grade.
+- **Checked against what exists:**
+  - the poster already follows the outline;
+  - the README had the pieces, but not in one place for a grader;
+  - the report draft (Claude Docs, rev 38, unedited by Joseph) was about 8,400 words in 13 sections.
+- **README (D169):**
+  - added "For the grader";
+  - tested every step in the cloud: the tables rebuilt in about 5 s and were identical, the recount 856/856, the demo gave (a) 4/70;
+  - updated the deadlines and Milestone 4;
+  - `.gitignore` now ignores `check/`.
+- **Asked C46 (how to restructure the report).** Joseph chose "Claude rebuilds it".
+- **The report (D168):**
+  - installed TeX Live in the container;
+  - drew Fig. 1 (`report/figures/make_architecture.py`) and checked it by eye, fixing overflowing text;
+  - wrote `report/main.tex` and compiled it in both modes;
+  - trimmed it so the body fits 2 pages with the draft notes off, leaving room for the feedback.
+  - Every number in it was checked against `results/`.
+  - The code trace was run in the cloud: the shuffled p1 source has "Name" followed by "$89.99", and "Brand" is the last element.
+- **Committed and pushed; opened a PR.**
+
+**Claude's answer (summary):** what the handout changes (Dec 12; the LaTeX report; the grader section), what was built, and what Joseph does next:
+- check Table 1 against his midterm §1;
+- revise the report in his own words;
+- after Dec 10, add the poster-session feedback;
+- set `\draftfalse` and compile, in Overleaf or locally;
+- tag `final-submission`;
+- submit the links.
+
+⚠️ Merge needed.
+
+**Questions Claude asked:** C46 (answered: "Claude rebuilds it (Recommended)").
+
+**Direction and fit:** D168 (Adds), D169 (Follows).

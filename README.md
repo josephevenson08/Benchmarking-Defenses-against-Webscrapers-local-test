@@ -107,7 +107,7 @@ From the course's final-project handout: the poster session is in class (Dec 10)
 |---|---|
 | Code and instructions | This repository: [For the grader](#for-the-grader), [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
 | Commit to grade | The tag `final-submission`, created at submission |
-| Technical report | About 2 pages plus an appendix and references, as a PDF with its LaTeX source and figures. Drafted Dec 5 (D132); being revised to the handout's four headings |
+| Technical report | [`report/`](report/): the LaTeX source, its figures and the compiled PDF, about 2 pages under the handout's four headings, plus references and an appendix. Drafted by Claude (D132, D168); the author revises it and adds the poster-session feedback |
 | Poster PDF | [`poster/poster.pdf`](poster/poster.pdf), the author's final file (D165). Its QR code links here |
 | Editable poster | [`poster/poster.pptx`](poster/poster.pptx) |
 | AI-use record | [`Claude-chat-keeper.md`](Claude-chat-keeper.md) and [AI assistance](#ai-assistance) |
@@ -291,6 +291,7 @@ logs/          request logs from the server (not committed)
 config.json    port, page cap, delays, seed, runs per cell, trap path
 package.json, requirements.txt   pinned Node and Python packages
 SCHEDULE.md    the day-by-day plan and what happened on each day
+report/       the technical report: LaTeX source, figures, compiled PDF
 CLAUDE.md, Claude-chat-keeper.md, .claude/   the AI-use rules, the AI-use log, and the hooks that keep it filled in
 ```
 
@@ -660,7 +661,7 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
 - [x] Supplementary check (Dec 7, D158, D164): scraper (c) on the tarpit, robots.txt ignored, 3 runs on the laptop at commit `6533dd7` (no code change since the rerun). 70/70 in every run; it entered the maze in 3 of 3 runs, 5 maze pages and 10.1 s each, like (a) and (b). Recount 856/856 with the rerun's runs (`results/2026-12-07-*`). Reported as a supplementary check; the 57-run grid stays the headline
-- [ ] Technical report, due Dec 12 (the handout: about 2 pages under four headings, plus an appendix and references; PDF, LaTeX source and figures). The draft (Dec 5, D132) is a private Claude Docs page, to be revised to that format; the handout asks for poster-session feedback to be included
+- [ ] Technical report, due Dec 12 (the handout: about 2 pages under four headings, plus an appendix and references; PDF, LaTeX source and figures). Rebuilt Dec 7 in that format as LaTeX in `report/` (D168), from the Dec 5 draft (D132); the author revises it and adds the poster-session feedback
 - [ ] Poster session in class on Dec 10 (the poster replaces the slide presentation). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by Joseph: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165); left to do: print at 36 × 48 in and submit both
 - [ ] Tag the commit to grade as `final-submission` and submit the handout's links (poster PDF, editable poster, repository with the commit to grade) with the report by Dec 12
 

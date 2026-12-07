@@ -16,3 +16,8 @@ results/dev/
 
 # A grader's check outputs (README, "For the grader")
 /check/
+
+# LaTeX build files (report/)
+report/*.aux
+report/*.log
+report/*.out
