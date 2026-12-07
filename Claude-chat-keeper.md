@@ -500,6 +500,19 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Title:** checked and unchanged.
 - **Scope:** built for option 1 only (the final design, D149): `poster/poster.*` and `poster/options/option-1.*`. Options 2–5 stay archived without this change.
 - **Checks:** `validate.py --original` passes; column A was checked in a render. | No definitions | Joseph (asked); Claude (wording) | The professor's poster instructions (the one-minute reader must be able to explain the problem); D149. | Follows |
+| D151 | 463 | **Short definitions of the scrapers and the defenses on the poster** (Joseph: "give short definitions to each of the scrapers"; Claude had proposed the defenses, so both were done).
+- **Scrapers (Fig. 2 boxes):**
+  - (a) downloads the HTML and reads it in source order;
+  - (b) loads the page in headless Chromium, so scripts run;
+  - (c) (b), then a local AI model reads the page text;
+  - (d) (b) + waits for changes, skips hidden links, uses on-screen order.
+- **Defenses:** a new Table 1 (defense, what it does, the skill it targets):
+  - shuffling scrambles the HTML order, CSS keeps the look → on-screen order;
+  - honeypot: a link people can't see, a request to it flags a scraper → skipping hidden links;
+  - poisoning: fake values first, real ones swapped in after 2 s → waiting;
+  - tarpit: a slow maze behind a robots.txt rule → obeying robots.txt.
+- **Layout and numbering:** the Fig. 2 caption was shortened to the branch statement; the tree boxes were made 0.35 in shorter; the key-decision block moved down 0.6 in. The cost table is now Table 2.
+- **Scope and checks:** option 1 only (final); `validate.py` passes; column A was checked in a render. | Defenses only; scrapers only | Joseph (asked); Claude (wording, from the midterm §2 and the README) | The professor's poster instructions (approach: how it works; the one-minute reader); D150. | Follows |
 ---
 
 ## Questions register
@@ -940,6 +953,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J463 | 463 | yes give short definitions to each of the scrapers | Scraper definitions in Fig. 2 and a defenses table (Table 1) added (D151) |
 | J462 | 462 | should i get a short definition as to what the problem is or the beginning, like what a scraper is and what a page defense is, lets go back through all sections and revise | Yes: Key terms added to Problem and goal (D150); title checked; the section-by-section pass continues |
 | J461 | 461 | can i get the powerpoint for option 1 | Sent option-1.pptx; option 1 made the official poster (D149) |
 | J460 | 460 | actually option 1 | Option 1 chosen (C45 → D149); interrupted, then completed in Turn 461 |
@@ -20851,3 +20865,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** whether to go on to the approach section with the defense definitions (in chat).
 
 **Direction and fit:** D150 (Follows).
+
+### Turn 463 — 2026-12-07 17:34 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> yes give short definitions to each of the scrapers
+
+**What Claude did:**
+- Rewrote the four scraper boxes as plain definitions and added the defenses table (D151).
+- Compacted the tree, shortened the Fig. 2 caption, shifted the key-decision block, and renumbered the cost table to Table 2.
+- Rebuilt option 1; it passes `validate.py`, and column A was checked in a render.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** both sets of definitions; next is the results section.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D151 (Follows).
