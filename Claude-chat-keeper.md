@@ -432,6 +432,14 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 5. **Chart text:** data labels 16 to 20 pt, axis 18 to 20 pt; the grid's verdict words 18 to 20 pt.
 
 Also found during this check: **Fig. 3 had a transparent background**, so its black text sat on the dark blue. A white panel now sits behind it, like the other figures. The render was checked, the QR still decodes to the repository URL, and `validate.py --original` passes. | Leave the gaps | Joseph | The professor's poster instructions (captions that say what to notice; built against reused; main finding at the top; readability); the Turn 449 audit; D135. | Follows |
+| D143 | 451 | **The poster's class concept corrected: floats and document flow, not flexbox.**
+- **Source:** Joseph shared the CSS lecture slides (Lecture 6, CSS box model; Lecture 7, responsive design and Bootstrap) and the midterm study guide.
+- **What the slides cover:** a text search found no flexbox and no `order` property; "flexible layouts" there means floats. The slides teach that "floating elements takes them out of the regular document flow".
+- **New wording:**
+  - the design decision cites "From class (floats and document flow): CSS can draw a box away from its place in the document flow";
+  - it adds that Joseph applied that idea with flexbox `order`, "which I learned for this project".
+- **Table 2 caption** shortened so the panel still fits; the render was checked.
+- **This replaces D138's "CSS3 layout" wording**, which named a topic the slides don't cover. The report makes no class claim about flexbox, so it is unchanged. | Keep "CSS3 layout"; switch the decision to robots.txt and HTTP | Claude (Joseph flagged it) | The professor's poster instructions ("explain how a concept from class helped you make it"); Lectures 6–7; the midterm study guide (floats and clearing); D138. | Follows (corrects D138) |
 ---
 
 ## Questions register
@@ -872,6 +880,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J451 | 451 | the CSS lecture slides (Lectures 6 and 7) and the midterm study guide: "i think the only flexible layout for css we covered was the floating technique" | Slides searched: no flexbox; class concept changed to floats and document flow (D143) |
 | J450 | 450 | yes apply the fixes | Fixes 1–5 applied, plus a white panel behind Fig. 3 (D142) |
 | J449 | 449 | recheck all points with a strict guideline and then i will review, if something is missing tell me, do not miss anything | Strict audit: numbers all verified; 5 fixable gaps and 1 confirmation listed; Joseph's remaining tasks listed |
 | J448 | 448 | References (with the professor's rule) | Data and image credits added, tools named, QR re-tested from the final PDF (D141); classmate test explained |
@@ -20534,3 +20543,39 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D142 (Follows the professor's instructions).
+
+### Turn 451 — 2026-12-07 16:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/e7c11f38-lecture6-CSS-box-model.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/63a92dee-lecture7-Responsive-WebDesign-bootstrap.pdf" this is the slides for css, i think the only flexible layout for css we covered was the floating technique
+>
+> and this is from the midterm study guide:
+>
+> Floats and clearing
+> A float shifts a box to one side and allows inline content to wrap around it. It is out of normal block flow, but still affects
+> surrounding line boxes. clear: both on a following block moves it below relevant earlier floats. display: flow-root
+> on a parent can contain its floats. Clearing a later element and containing floats inside a parent solve related but different
+> layout problems.
+> Responsive design
+> <meta name="viewport" content="width=device-width, initial-scale=1">
+> <style>
+> img { max-width: 100%; height: auto; }
+> @media (max-width: 750px) {
+> .columns { display: block; }
+> }
+> </style>
+> The viewport setting helps mobile layout use the device width in CSS pixels. The media query applies at viewport widths
+> of 750 CSS pixels or less. Flexible layouts and images adapt content instead of assuming a fixed screen. A media query
+> does not by itself guarantee a good small-screen design
+
+**What Claude did:**
+- Copied the two lecture PDFs to the scratchpad as untrusted input, extracted their text, and counted the topics. "flex" appears only in "Flexible Layouts using CSS floating"; there is no `order` (other than "border"), no "display: none" and no grid in Lecture 6. Floats and "regular document flow" are covered.
+- Rewrote the poster's design-decision text (D143); it passes `validate.py`, and the panel was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** confirmed that flexbox wasn't covered; the poster now cites floats and document flow as the class concept, and says flexbox `order` was learned for the project. The report needs no change.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D143 (Follows; corrects D138).
