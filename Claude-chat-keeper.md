@@ -394,6 +394,12 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Success:** a verdict for every pair (stops: under 10% of 70 fields; reduces: below its undefended score), plus each defense's cost (load time, reading order, accessibility, visitors wrongly caught).
 
 The panel grew 0.4 in and the diagram moved down 0.1–0.3 in; the render was checked. | Keep the original two paragraphs | Claude (Joseph asked to go section by section) | The professor's poster instructions (who, why it matters, what you wanted, specific success); midterm §4 (the "stops" and "reduces" rules); D135. | Follows |
+| D138 | 445 | **Poster approach section checked against the professor's rule; three gaps filled.**
+- **Built against reused:** every diagram box now has a bold line for what was built and a grey line for the reused tool it runs on (e.g. "Express server" / "on Express; logs requests"; "Scrapers (a)–(d)" / "requests, Playwright, Ollama").
+- **Caption "Fig. A":** explains how one run works (build the site with one defense, one scraper crawls it, score the 70 fields, measure the cost in a browser), then what bold and grey mean, including that some built parts had AI help.
+- **Design decision:** now names the class topic (CSS3 layout) and why the decision matters: the page looks the same, with 0% of pixels changed (Test 4, the rerun's user cost).
+
+The heading ("A test site with 70 known answers") states the solution, as the rule asks. The render was checked: everything fits. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (how it works, a labelled diagram or worked example, one decision with a class concept, built against reused, no "Solution" title, captions); syllabus topic 2 (HTML5, CSS3); D135. | Follows |
 ---
 
 ## Questions register
@@ -834,6 +840,7 @@ The panel grew 0.4 in and the diagram moved down 0.1–0.3 in; the render was ch
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J445 | 445 | ok so Your approach/Solution (with the professor's rule) | Checked against the rule; built-vs-reused in the diagram, Fig. A caption, class concept named (D138) |
 | J444 | 444 | maybe make it more wordy like the poster template idk what do you think | Recommended keeping it short (the professor's instructions); offered 27 pt text to fill the panel instead |
 | J443 | 443 | Problem and goal (with the professor's rule: who, why it matters, what you wanted, specific success) | Checked against the rule; rewritten as four labelled lines (D137) |
 | J442 | 442 | ok lets walk through this step by step for each section first the title (with the professor's title rule) | Title checked against the rule; C43 asked; the title changed (D136) |
@@ -20368,3 +20375,22 @@ No change made; Joseph decides.
 **Questions Claude asked:** offered the font change (a yes/no in chat); no answer yet.
 
 **Direction and fit:** no new decision.
+
+### Turn 445 — 2026-12-07 16:41 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so Your approach/Solution
+>
+> Explain how your solution works. Use a labeled diagram, a sequence of screenshots, or a worked example. Highlight one important design decision and explain how a concept from class helped you make it. Make clear which parts your team created and which tools or components you reused. Don't have a section titled "Solution" but state what is the solution.
+
+**What Claude did:**
+- Checked the poster's approach section against the professor's rule. Gaps: no "how one run works", no diagram caption, the class concept not named, built-vs-reused easy to miss.
+- Applied D138; the poster passes `validate.py`, and the left column was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** the rule against the poster in a table, and the three changes. Joseph should confirm that CSS flexbox `order` was covered in class; another concept (e.g. robots.txt and HTTP for the tarpit) could replace it.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D138 (Follows the professor's instructions).
