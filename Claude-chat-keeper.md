@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J497 | 497 | the titles of each column seem whacky for the values below them (Table 2) | New headers matching the values, one format per column, updated caption |
 | J496 | 496 | what does this add? (about Table 2) | Table 2 answers the cost half of the research question; what each column shows; pairs with Fig. 5 |
 | J495 | 495 | ok now table 2 | Table 2 reviewed: header and caption text given (all three highlighted costs, LCP defined, "—" explained, [6]) |
 | J494 | 494 | and what are teh corrent values of each? | Exact baseline times per page and ratios to (a): 0.0145, 0.0199, 3.0379 (210×), 5.0266 s (347×) |
@@ -21576,3 +21577,21 @@ Next to Fig. 5 it pairs protection with cost, as the midterm planned (§5 "one p
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 497 — 2026-12-07 18:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> nope that was it,  but the titles of each section like each column seems whacky for each of the values mentioned below it
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** clearer Table 2 headers that match their values, given as text to paste:
+- **Headers:** "Defense", "Extra load time", "Fields in the wrong reading order", "Time fake values are shown", "Test visitors trapped".
+- **Cells:** one format per column (ms; "x of 70"; s; "x of 20" or "not a trap"), replacing "none" and "—".
+- **Caption:** updated to define extra load time as Lighthouse LCP and keep SSIM, axe-core, [6] and the three highlighted costs.
+- **Values:** unchanged; the LCP changes 0.09, 0.29, 1.36 and 0.01 ms round to 0, 0, 1, 0.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help; Joseph is editing his copy).
