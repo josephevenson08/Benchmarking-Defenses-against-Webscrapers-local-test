@@ -583,6 +583,15 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 - **Joseph is revising his own copy,** so he can paste this box's text or copy its shapes across.
 
 `validate.py` passes. | Leave the box as it was | Joseph | The professor's poster instructions (results: "how you tested it"; references: credit sources, data and images); the grading point on testing and evaluation; D148, D159. | Follows |
+| D161 | 522 | **The bottom row reorganized and simplified** (Joseph: "show me the powerpoint with this", after Turns 520–521).
+- **Box 4, "Takeaway"** (28 pt):
+  - "No single defense stops every scraper. Each is fully beaten by one skill:", then the four defense → skill bullets;
+  - "Scraper (d) has the first three, so it beat all three";
+  - "For site owners:" honeypot first; use fake values, not scrambling, against AI scrapers; test reading order yourself;
+  - "Next:" per-visit fake values [5].
+- **New box 5, "Surprises and limits"** (21 pt), replacing "The results hold": Unexpected (68% against 0%) [6]; Downside (15 of 20, with its lesson) [6]; Limits (small site and model [6], scrapers that didn't adapt [5], 3 runs [5]); one green line "Checked: 936/936 recount · 18/19 identical rerun · 7/7 tests [6]". Then References [1]–[6] (15 pt) and one credits paragraph (14 pt).
+- **Moved out to the report or talking points:** the 7-tests list, the random-click caveat, the designer-bias and visitor-script limitations.
+- **Checks:** option 1 only; `validate.py` passes; the bottom row was checked in a render. Joseph may paste the text into his own copy. | Keep the results-hold chips and the long Takeaway | Joseph | The professor's poster instructions (the one-minute rule; short paragraphs; the Takeaway's finding, limitations, next change, and unexpected or failed result with its lesson); D160. | Follows |
 ---
 
 ## Questions register
@@ -1023,6 +1032,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J522 | 522 | ok show me the powerpoint with this | Built the simplified Takeaway and "Surprises and limits" boxes in the repository PPTX (D161) |
 | J521 | 521 | what do you suggest, a more read takeaway section or simplify it down more | Simplify: both boxes cut to about 70 words; what's cut and why it's fine; offered to build |
 | J520 | 520 | throw the unexpected, downsides and limitations into that section and have an entire section for takeaways? | Agreed: box 4 Takeaways (finding, list, advice, next) and box 5 Surprises and limits (unexpected, downside, limits, trust line, references); cautions; offered to build |
 | J519 | 519 | do you think that having the results hold section is better than having a more detailed section on tkeaways | Takeaways win (advice box), keep a one-line trust check; don't lengthen the Takeaway box |
@@ -22057,3 +22067,21 @@ The professor's Takeaway rule is still covered. Cut to the report or to talking 
 **Questions Claude asked:** whether to build the simplified version in the repository copy.
 
 **Direction and fit:** no new decision until Joseph confirms.
+
+### Turn 522 — 2026-12-07 19:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok show me the powerpoint with this
+
+**What Claude did:**
+- Rebuilt the bottom row in the generator (D161): a simplified Takeaway box, and a new "Surprises and limits" box with a one-line check and the references.
+- Enlarged the text to fill both boxes.
+- Rebuilt option 1; it passes `validate.py`, and the render was checked.
+- Updated `poster/poster.*`, `option-1.*` and the preview, and sent them.
+
+**Claude's answer (summary):** the new layout and what each box holds.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D161 (Follows).
