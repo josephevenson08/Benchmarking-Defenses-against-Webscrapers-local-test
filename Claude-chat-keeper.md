@@ -880,6 +880,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J452 | 452 | ok let me see the poster | Poster preview image rendered and sent |
 | J451 | 451 | the CSS lecture slides (Lectures 6 and 7) and the midterm study guide: "i think the only flexible layout for css we covered was the floating technique" | Slides searched: no flexbox; class concept changed to floats and document flow (D143) |
 | J450 | 450 | yes apply the fixes | Fixes 1–5 applied, plus a white panel behind Fig. 3 (D142) |
 | J449 | 449 | recheck all points with a strict guideline and then i will review, if something is missing tell me, do not miss anything | Strict audit: numbers all verified; 5 fixable gaps and 1 confirmation listed; Joseph's remaining tasks listed |
@@ -20579,3 +20580,19 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D143 (Follows; corrects D138).
+
+### Turn 452 — 2026-12-07 17:00 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok let me see the poster
+
+**What Claude did:**
+- Rendered the current poster (`poster/poster.pdf`) as a 60 dpi PNG preview, `poster/poster-preview.png` (2880 × 2160).
+- Sent it to Joseph to view.
+
+**Claude's answer (summary):** the poster image, where each section sits, and that the PDF and PPTX are unchanged since Turn 451.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
