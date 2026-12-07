@@ -564,6 +564,14 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 - **Reading:** (c) crawls like (b) and makes no model calls on maze pages, since its time trapped equals (b)'s. This confirms the predicted reason it was left out of the plan. The tarpit catches all four scrapers when they ignore robots.txt.
 - **Recording:** presented as a supplementary check, beyond the midterm's tarpit runs for (a), (b), (d). The 57-run headline stays.
 - **Pending:** Joseph's push; then Claude's cross-check, and a code diff `c335368..6533dd7` for the scrapers and site. Whether the poster and report get the one-line note is Joseph's choice (Claude gave him the exact text edits). | Leave (c) unrun | Joseph | Midterm §5 grid and §1 item 5 (tarpit runs for (a), (b), (d)); §5 3 runs per cell; D122, D130. | **Adds** (beyond the planned grid; disclosed) |
+| D159 | 486 | **(c)'s tarpit result added to the poster** (Joseph: "make these changes to the poster"; supplementary run D158). In `poster/poster.pptx` (option 1):
+1. **Fig. 4:** the (c) / tarpit cell goes from "— not run" to "100% / no effect" (grey, as for the other trap cells).
+2. **Fig. 5:** (c)'s tarpit bar is added at 100%.
+3. **Fig. 5 caption:** "(c) not run on the tarpit" → "(c) was run on the tarpit later (Dec 7, 3 runs) and also entered the maze every time."
+4. **"Tested" line:** "57 runs; (c) not run on the tarpit" → "57 runs, plus 3 later runs of (c) on the tarpit".
+5. **Source line:** "All numbers: the Nov 30 clean rerun [6]" → "…, plus the Dec 7 runs of (c) on the tarpit [6]" (found while checking).
+
+The headline "57 runs" is kept. Joseph has been revising his own copy, so the exact list was given to him to apply there; the repository copy is Claude's. The cross-check of the new folder is still pending his push. `validate.py` passes; the results area was checked in a render. | Leave "not run" | Joseph | The professor's poster instructions; D158. | **Adds** (supplementary result, disclosed as a later run) |
 ---
 
 ## Questions register
@@ -1004,6 +1012,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J486 | 486 | make these chages to the poster and tell me what changes were made | (c)'s tarpit result added to the poster (5 changes, D159); list given for Joseph's copy |
 | J485 | 485 | (pasted the runner and results.py output for (c) on the tarpit) | (c) 70/70 ×3, entered the maze 3/3, 10.1 s trapped like (b); push next, then the cross-check; optional poster edits (D158) |
 | J484 | 484 | ok what do i need to do and make sure its logged to get the result | Step-by-step laptop commands for 3 (c) tarpit runs, scoring and pushing; Claude will cross-check and log the result after the push |
 | J483 | 483 | can we test that to get answer? or i wonder why i had that down | Yes: laptop commands for 3 (c) tarpit runs; prediction; likely reason it was left out; treat as a supplementary check |
@@ -21373,3 +21382,20 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** none (including it is Joseph's choice).
 
 **Direction and fit:** D158 (Adds; disclosed as supplementary).
+
+### Turn 486 — 2026-12-07 18:22 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> make these chages to the poster and tell me what changes were made
+
+**What Claude did:**
+- Found every "not run" mention in the poster generator, and applied D159's five changes (the fifth, the source line, was found while checking).
+- Rebuilt option 1; it passes `validate.py`, and the results area and the "Tested" line were checked in renders.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** the list of changes, ready for Joseph to apply to his own revised copy, and a reminder to push the results folders so Claude can cross-check them.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D159 (Adds; disclosed as a later run).
