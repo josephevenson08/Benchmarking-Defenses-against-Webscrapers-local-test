@@ -479,6 +479,21 @@ The chosen design will replace `poster/poster.*` (C45, pending). | Fix the diagr
 5. 3 runs per cell, a simulated visitor rather than real people, and no significance tests.
 
 The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were rebuilt and pass `validate.py`; the takeaway was checked in a render (light and dark). | Leave the one-line "Limits:" | Joseph (suggested); Claude (wording from the report) | The professor's poster instructions (Takeaway: "most important finding, limitations, and one specific change"); midterm §4 limitations; report §9; D146. | Follows |
+| D148 | 458 | **Citations for every claim on the poster** (Joseph: "make sure that you have a reference to what is claimed"). In all five designs, the References are now numbered [1]–[6], adding two project sources:
+- **[5]** Joseph's midterm ("Project Midterm Deliverable: Architecture, Design, and Evaluation Plan");
+- **[6]** the project repository (data list, config, run manifests and results; the QR code).
+
+**What each citation supports:**
+- **Limitations:**
+  - synthetic site [6];
+  - fixed rules and no knowledge of the defenses [5] (midterm §4 Assumptions), plus WebCloak's finding that agents reading the rendered page get past structural defenses [1];
+  - Llama 3.2 3B at temperature 0 [6] ("larger models were not tested" replaces "a larger model might recover more", which was speculative);
+  - designer bias and the 3 s wait [5] (midterm Limitations 1–2);
+  - 3 runs and no significance tests [5]; the visitor is a script [6].
+- **Problem:** LLM-driven scrapers [1, 2]. "Why it matters" was reworded to cited facts: bot traps already in use [4]; each study tests one side [1–3] (as in report §2). This replaces the uncited "site owners rarely know".
+- **Takeaway:** the LLM spotting values by their form is backed by [6] (the field-by-field results).
+
+**Sizes:** References 17 pt, the tools/data/AI-use lines 16 pt. All five designs pass `validate.py`; the problem, takeaway and references were checked in renders. No new outside sources: [1]–[4] are the papers Joseph supplied (D69, D70). | Leave the claims uncited | Joseph | The professor's poster instructions (References: credit sources); syllabus GAI policy (no AI-generated citations: [1]–[4] are Joseph's sources, [5]–[6] his own work); midterm §4; report §2, §9; D147. | Follows |
 ---
 
 ## Questions register
@@ -919,6 +934,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J458 | 458 | make sure that you have a reference to what is claimed as well so like for scrapers didnt know about the defenses, the one small local LLM | Every poster claim cited; References numbered [1]–[6] with the midterm and the repository added (D148) |
 | J457 | 457 | i think it would also be good to mention limitations of this blue team research? | A five-bullet Limitations list added to the takeaway in all five designs (D147); design pick still pending (C45) |
 | J456 | 456 | the graph about the 4 scrapers is wrong (adaptive shown building on the LLM); make 5 different designs with the professor's section outline and let me pick | Diagram corrected to a branch ((c) and (d) both build on (b)); report wording corrected; 5 designs made (D146); pick pending (C45) |
 | J455 | 455 | (re-sent with the friend's poster attached) can you put a small blue outline around each section? to sectionate each part, this was my friends poster as well if you want to look at it for sections etc | Thin blue outlines around the 5 sections, with spacing so none touch (D145) |
@@ -20746,3 +20762,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** C45 (the design pick), still open.
 
 **Direction and fit:** D147 (Follows).
+
+### Turn 458 — 2026-12-07 17:26 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> make sure that you have a reference to what is claimed as well so like for scrapers didnt know about the defenses, the one small local LLM
+
+**What Claude did:**
+- Added citations to the poster generator (D148): the problem's "Who" and "Why it matters", the takeaway's LLM explanation, and every limitation.
+- Numbered the References [1]–[6], adding the midterm [5] and the repository [6].
+- Reworded two claims so a source supports them: "site owners rarely know" became cited facts, and "a larger model might recover more" became "larger models were not tested".
+- Rebuilt all five designs and checked the renders; raised the references to 17 pt; saved to `poster/options/` with a new overview image.
+
+**Claude's answer (summary):** which source backs each limitation and claim; no new outside sources were added; the design pick (C45) is still open.
+
+**Questions Claude asked:** C45 still open.
+
+**Direction and fit:** D148 (Follows).
