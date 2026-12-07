@@ -1090,7 +1090,7 @@ Joseph's own files were not edited. Found and left for him: leftover instruction
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
-| J550 | 550 | (uploaded the fixed poster PDF and PPTX) | Typo fixed, nothing else changed; files committed; optional nits: label capitals, the Fig. 3 period; PR opened |
+| J550 | 550 | (uploaded the fixed poster PDF and PPTX) | Typo fixed, nothing else changed; files committed; optional nits: label capitals, the Fig. 3 period; PR #83 |
 | J549 | 549 | whats the typo | "sas" before [6] in the first Limitations bullet (section 5); delete it, re-export, send both files |
 | J548 | 548 | i just got rid of some backgrounds like for behind the text | Confirmed (7 background fills removed; text unchanged); files committed; PR #82 |
 | J547 | 547 | (uploaded updated poster PDF and PPTX) "these are the updated" | Checked: valid; PDF and PPTX match; only change besides the backgrounds is a typo, "sas[6]", in Limitations |
@@ -22715,7 +22715,7 @@ The answer is in Turn 548's entry.
 - **Text:** the only change from Turn 547's version is "sas[6]" → "[6]". There is no geometry change.
 - **The PDF:** its text has no "sas", and its render changes only on that line, which reflowed (plus edge anti-aliasing).
 - **Proofreading:** read the poster's whole text; no other typos were found. A spell-check package was not installed; that install was refused.
-- **Repository:** merged `main` (PR #82 merged), replaced `poster/poster.pptx` and `.pdf`, regenerated `poster-preview.png` (60 dpi), committed and pushed, and opened a PR.
+- **Repository:** merged `main` (PR #82 merged), replaced `poster/poster.pptx` and `.pdf`, regenerated `poster-preview.png` (60 dpi), committed and pushed, and opened [PR #83](https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/pull/83).
 
 **Claude's answer (summary):** the typo is fixed and nothing else changed; these are the final files. Optional style nits, all his choice:
 - "What is the Goal:" and "Success Criteria:" are capitalized unlike the other labels ("Who is this for:", "Why it matters:");
