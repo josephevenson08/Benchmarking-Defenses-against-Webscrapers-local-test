@@ -524,6 +524,16 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Where the idea came from:** the friend's poster (results grouped under numbered questions), offered in Turn 455. No content was copied.
 - **Scope and checks:** option 1 only; `validate.py` passes; the results area was checked in a render. | Leave the results as they were | Claude (Joseph said yes to revising section by section) | The professor's poster instructions (results: most space; graphs and tables that make the work easier to describe; the one-minute reader); D148, D151. | Follows |
 | D153 | 465 | **Takeaway checked against the professor's rule: it already met it.** Two citations were added for consistency with D148: "Downside: … 15 of 20 simulated visitors [6]" (the false-positive check) and "Next: … overstate poisoning [5]" (the midterm's planned test). Option 1 only; `validate.py` passes; the takeaway was checked in a render. | No change | Claude (section-by-section revision) | The professor's poster instructions (takeaway: finding, limitations, next change, an unexpected result or failed test with its lesson); D148. | Follows |
+| D154 | 468 | **Fig. 2 is now four scraper boxes instead of a branch diagram** (Joseph: "why not just have 4 sections that explain each?"). The "(b) +" notation suggested that (c) and (d) contain everything (b) does. In fact each scraper is a separate program: (b), (c) and (d) share only the browser page-loading; (c) replaces the reading rule with an LLM, (d) with waiting, visibility and on-screen order.
+- **The four boxes (2 × 2), each saying what it uses, how it reads, and whether it follows hidden links:**
+  - (a) requests + Beautiful Soup, source order, every link;
+  - (b) headless Chromium, scripts run, then (a)'s rule, every link;
+  - (c) Chromium, then Llama 3.2 3B reads the visible text, every link;
+  - (d) Chromium, waits, visible elements only, on-screen order, skips hidden links, no LLM.
+- **Caption:** "The four scrapers: (b), (c) and (d) use a real browser; only (c) uses an LLM; only (d) waits."
+- **Report** (doc rev 37): §4's lead and the Table 2 caption reworded the same way ("all load pages in a real browser; only (c) uses an LLM …").
+- **Sources:** D51 ((b) applies (a)'s rule to the DOM after load), D99 ((d) part 2), (c)'s code (`inner_text`; the model call).
+- **Scope and checks:** option 1 only; `validate.py` passes; the boxes were checked in a render. | Keep the branch diagram | Joseph | The professor's poster instructions (approach: explain how it works); midterm §2 scraper rows; D146, D151. | Follows (corrects D146's diagram wording) |
 ---
 
 ## Questions register
@@ -964,6 +974,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J468 | 468 | im still not understanding the 2nd part, does the adaptive scraper also have the browser and raw html features and the llm does too? why not just have with 4 sections that explain each? | Explained what each scraper actually does; Fig. 2 replaced by four boxes; report wording fixed (D154) |
 | J467 | 467 | let me see the power point | Sent the final poster.pptx and the preview |
 | J466 | 466 | yes (go through References) | References meets the rule; QR re-tested on the final file; all six references cited; revision pass complete |
 | J465 | 465 | yes (go through Takeaway) | Takeaway met the rule; [6] and [5] citations added (D153) |
@@ -20965,3 +20976,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 468 — 2026-12-07 17:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> im still not understanding the 2nd part, does the adaptive scraper also have teh browser and raw html features and the llm does too? why not just have with 4 sections that explain each?
+
+**What Claude did:**
+- Explained, in a table, what each scraper uses: browser or not, how it reads, LLM or not, hidden links or not. (b), (c) and (d) share only the browser; only (c) uses the LLM; neither (c) nor (d) uses (a)'s raw-HTML reading.
+- Replaced the branch diagram with four boxes (D154) and fixed the report's matching sentences (doc rev 37).
+- Rebuilt option 1; it passes `validate.py`, and the render was checked.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** the explanation table, and confirmation that the four boxes now say this on the poster and the report matches.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D154 (Follows; corrects D146).
