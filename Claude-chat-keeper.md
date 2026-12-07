@@ -495,6 +495,11 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 
 **Sizes:** References 17 pt, the tools/data/AI-use lines 16 pt. All five designs pass `validate.py`; the problem, takeaway and references were checked in renders. No new outside sources: [1]–[4] are the papers Joseph supplied (D69, D70). | Leave the claims uncited | Joseph | The professor's poster instructions (References: credit sources); syllabus GAI policy (no AI-generated citations: [1]–[4] are Joseph's sources, [5]–[6] his own work); midterm §4; report §2, §9; D147. | Follows |
 | D149 | 460 | **The final poster design is option 1, clean light** (C45; Joseph first asked for option 3's file, then chose option 1). `poster/poster.pptx`, `poster/poster.pdf` and `poster-preview.png` are now option 1, with the corrected scraper diagram, the limitations list and the citations (D146–D148). The other four designs stay in `poster/options/`; the earlier template-style design stays as `poster/poster-v1-template-style.*`. | Options 2–5 | Joseph | The professor's poster instructions; D146–D148. | Follows |
+| D150 | 462 | **"Key terms" added at the top of Problem and goal** (Joseph asked whether to define the problem's terms first): "a web scraper is a program that visits web pages and copies their content automatically. A page defense is a change to the page itself (its HTML, CSS or links) meant to stop or catch scrapers while still serving people."
+- **Layout:** the problem text is now 21 pt. Section 1 grew 0.8 in and column A's section 2 moved down 0.8 in into the spare space at its bottom (a post-build shift in the generator); the section frames were adjusted to match.
+- **Title:** checked and unchanged.
+- **Scope:** built for option 1 only (the final design, D149): `poster/poster.*` and `poster/options/option-1.*`. Options 2–5 stay archived without this change.
+- **Checks:** `validate.py --original` passes; column A was checked in a render. | No definitions | Joseph (asked); Claude (wording) | The professor's poster instructions (the one-minute reader must be able to explain the problem); D149. | Follows |
 ---
 
 ## Questions register
@@ -935,6 +940,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J462 | 462 | should i get a short definition as to what the problem is or the beginning, like what a scraper is and what a page defense is, lets go back through all sections and revise | Yes: Key terms added to Problem and goal (D150); title checked; the section-by-section pass continues |
 | J461 | 461 | can i get the powerpoint for option 1 | Sent option-1.pptx; option 1 made the official poster (D149) |
 | J460 | 460 | actually option 1 | Option 1 chosen (C45 → D149); interrupted, then completed in Turn 461 |
 | J459 | 459 | can i have the power point for option 3 | Sent option-3.pptx; asked whether it is the final pick |
@@ -20828,3 +20834,20 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D149 (Follows).
+
+### Turn 462 — 2026-12-07 17:32 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> should i get a short definition as to what the problem is or the beginning, like what a scraper is and what a page defense is, lets go back through all sections and revise
+
+**What Claude did:**
+- Recommended defining "web scraper" and "page defense" at the top of Problem and goal.
+- Added them (D150), shifted column A to make room, and rebuilt option 1; it passes `validate.py`, and the column was checked in a render.
+- Updated `poster/poster.*`, `poster/options/option-1.*` and the preview PNG.
+
+**Claude's answer (summary):** the definitions, and the title (no change needed). It proposed doing the approach section next, with one-line definitions of the four defenses (shuffling, honeypot, poisoning, tarpit), since only what each targets is on the poster now.
+
+**Questions Claude asked:** whether to go on to the approach section with the defense definitions (in chat).
+
+**Direction and fit:** D150 (Follows).
