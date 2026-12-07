@@ -440,6 +440,19 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
   - it adds that Joseph applied that idea with flexbox `order`, "which I learned for this project".
 - **Table 2 caption** shortened so the panel still fits; the render was checked.
 - **This replaces D138's "CSS3 layout" wording**, which named a topic the slides don't cover. The report makes no class claim about flexbox, so it is unchanged. | Keep "CSS3 layout"; switch the decision to robots.txt and HTTP | Claude (Joseph flagged it) | The professor's poster instructions ("explain how a concept from class helped you make it"); Lectures 6–7; the midterm study guide (floats and clearing); D138. | Follows (corrects D138) |
+| D144 | 453 | **Poster redesigned: light and modern, with more visuals (C44).** Joseph wanted his poster not to look like everyone else's, with a graph and more visuals.
+- **Kept:** 36 × 48 in (48 × 36 landscape), the SLU logo (on a blue tile), the professor's sections, all wording from D136–D143, the QR code.
+- **New style:** white background; SLU-blue headings with numbered section markers (1 problem, 2 approach, 3 results, 4 takeaway) in place of the template's header bars; one orange accent for scraper (d) and the main finding; light-tint panels.
+- **New visuals:**
+  - a stat-chip row (4 defenses, 4 scrapers, 57 runs, 70 known answers) beside the main finding;
+  - Fig. 1, "how one run works", 4 steps with the reused tools in grey;
+  - Fig. 2, the capability staircase, (a) to (d);
+  - Fig. 3, an annotated screenshot of the shuffled p1 from `results/rerun-user-cost/screenshots/shuffled/products-p1.png`, next to the real source order of `conditions/shuffled/products/p1.html` (regenerated from the seed). In source order, "Name" is followed by "$89.99";
+  - Fig. 6, a new native bar chart of seconds per page on the baseline ((a) 0.014, (b) 0.020, (d) 3.04, (c) 5.03 s, from `cells.csv`).
+- **Kept as before:** Fig. 4 (accuracy grid), Fig. 5 (protection chart), Table 1 (cost) and "The results hold" chips.
+- **Left out:** the LLM field-by-field chart, to keep the poster uncluttered (Claude's recommendation; Joseph asked what helps readers most).
+- **Files:** `poster/poster.pptx` and `.pdf` are the new design; the old design is kept as `poster/poster-v1-template-style.*`.
+- **Checks:** `validate.py --original` passes; the full render was checked (one layout fix); the QR decodes; no template leftovers. | Keep the template style; dark and bold; template colors with a new layout | Joseph | The professor's poster instructions (the template "only for the format"; 36 × 48; the required sections; figures over text; annotated screenshots); D135–D143. | Follows (format kept: size and sections; the visual style changed at Joseph's request) |
 ---
 
 ## Questions register
@@ -880,6 +893,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J453 | 453 | can you make the layout and format different by chance, i dont want mine to look like everyone elses in a sense, i would also like maybe a graph as well and more visuals or different visuals, | C44 asked; poster redesigned light and modern, with a screenshot, a staircase, a flow and a speed chart (D144) |
 | J452 | 452 | ok let me see the poster | Poster preview image rendered and sent |
 | J451 | 451 | the CSS lecture slides (Lectures 6 and 7) and the midterm study guide: "i think the only flexible layout for css we covered was the floating technique" | Slides searched: no flexbox; class concept changed to floats and document flow (D143) |
 | J450 | 450 | yes apply the fixes | Fixes 1–5 applied, plus a white panel behind Fig. 3 (D142) |
@@ -946,6 +960,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | C41 | 368 | Joseph asked Claude to write the rest of `poisoned.js`; the midterm and CLAUDE.md say Joseph writes the defenses. How to finish it? Options: "I finish it, faster (Recommended)", "Claude writes the fakes" (Joseph the swap; a deviation), "Claude writes the rest" (a deviation, as with (d)). | "I finish it, faster (Recommended)" | Closed (Turn 368; D109). Reversed in Turn 370: Joseph asked for the whole file (D110) |
 | C42 | 384 | Which 2–3 metrics should the report keep for comparing the scrapers and defenses against each other? (multiple choice) Options: "Recall/accuracy (Recommended)", "Detection rate (Recommended)", "Cost to visitors (Recommended)" (one table: load-time change, reading order, seconds of fakes), "Fake-value rate". | Recall/accuracy, Detection rate, Cost to visitors | Closed (Turn 384; D118) |
 | C43 | 442 | Which poster title? Options: "Question + description (Recommended)", "Same as the report" (Benchmarking Defenses Against Automated and LLM-Based Web Scraping), "Name: description" (ScraperBench: …). Each made "Web Technologies Fall 2026" the subtitle. | Question + description (Recommended) | Closed (Turn 442) → D136 |
+| C44 | 453 | (1) Which look for the redesign? Options: "Light and modern (Recommended)", "Dark and bold", "Template colors, new layout". (2) Which new visuals (multi-select)? Options: annotated screenshot, LLM field-by-field chart, scraper speed chart, capability staircase. | (1) Light and modern. (2) "what do you think is most beneficial to someone reading my poster?" + scraper speed chart → Claude chose the annotated screenshot, the staircase and the speed chart | Closed (Turn 453) → D144 |
 
 ---
 
@@ -20596,3 +20611,22 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 453 — 2026-12-07 17:02 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> can you make the layout and format different by chance, i dont want mine to look like everyone elses in a sense, i would also like maybe a graph as well and more visuals or different visuals,
+
+**What Claude did:**
+- Checked the saved screenshots, then asked C44.
+- Regenerated `conditions/shuffled` to read p1's real source order.
+- Wrote `build_poster_v2.py` (scratchpad) for the new design, D144. Rendered it, fixed one layout gap (the Fig. 3 caption sat far from its screenshot), and rebalanced the column.
+- Checks: `validate.py --original` passes; the QR decodes; no leftovers.
+- Saved the new design as `poster/poster.*`, kept the old one as `poster/poster-v1-template-style.*`, and updated the preview PNG.
+
+**Claude's answer (summary):** the new design and what's on it. Claude recommended the annotated screenshot, the staircase and the speed chart as the most useful for a one-minute reader, and left out the LLM field chart to avoid clutter. The old design is kept for comparison.
+
+**Questions Claude asked:** C44 (look; new visuals).
+
+**Direction and fit:** D144 (Follows; format kept, style changed at Joseph's request).
