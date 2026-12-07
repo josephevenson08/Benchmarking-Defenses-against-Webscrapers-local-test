@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J502 | 502 | can we emphasize this more: shuffling fails against the on-screen-order scraper, poisoning against the one that waits, honeypot against the one that skips hidden links | A four-line defense → skill list for the Takeaway opening, with formatting tips |
 | J501 | 501 | ok now takeawy walk me through that | Walked through the 5 parts against the rule, with the current text; still accurate after D158; trim option |
 | J500 | 500 | ok now what is the table 2 caption | Final Table 2 caption given (with "Highlighted: the real costs") |
 | J499 | 499 | how do i make it more highlighted | PowerPoint steps: deeper orange fill, bold, a 2¼ pt orange border; a caption cue; avoid red |
@@ -21679,3 +21680,25 @@ Still accurate after D158. If space is needed, trim the limitations to the first
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 502 — 2026-12-07 18:52 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> can we emphasize this more Shuffling fails against the scraper that reads on-screen order, poisoning against the one that waits, and the honeypot against the one that skips hidden links.
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** text to make the defense-to-skill mapping prominent. The Takeaway opens with "No single defense stops every scraper. Each one is beaten by a single skill:" followed by four bullets:
+- shuffling → reading in on-screen order (d);
+- poisoning → waiting for the page to settle (d);
+- honeypot → skipping hidden links (d);
+- tarpit → obeying robots.txt;
+
+then "Page defenses raise the bar, but none closes the door."
+
+Formatting tips: bold defense names, "(d)" in orange to match the charts, same size as the first line. Checked against the results (d beat the three) and Test 6 (scrapers that obeyed robots.txt never entered the maze). If space is short, trim the limitations to three bullets.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help; Joseph is editing his copy).
