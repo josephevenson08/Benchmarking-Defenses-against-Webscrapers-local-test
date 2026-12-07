@@ -471,6 +471,14 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 - **Checks:** all five pass `validate.py --original`; the contact sheet was checked, with zooms on the diagram and the dark theme.
 
 The chosen design will replace `poster/poster.*` (C45, pending). | Fix the diagram in the current design only | Joseph (asked for five designs to pick from) | The professor's poster instructions (all sections); midterm §2 (the scraper descriptions: (c) sends (b)'s text to a model; (d) waits, ignores hidden elements, sorts by CSS order); D144, D145. | Follows |
+| D147 | 457 | **A "Limitations" list in the poster takeaway, in all five designs** (Joseph: "mention limitations of this blue team research"). It replaces the one-line "Limits:" with five bullets, each from the report's §9:
+1. one small synthetic site;
+2. scrapers that did not know the defenses (real adaptive bots would likely do better);
+3. one small local LLM;
+4. designer bias, including (d)'s 3 s wait set to outlast the 2 s swap;
+5. 3 runs per cell, a simulated visitor rather than real people, and no significance tests.
+
+The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were rebuilt and pass `validate.py`; the takeaway was checked in a render (light and dark). | Leave the one-line "Limits:" | Joseph (suggested); Claude (wording from the report) | The professor's poster instructions (Takeaway: "most important finding, limitations, and one specific change"); midterm §4 limitations; report §9; D146. | Follows |
 ---
 
 ## Questions register
@@ -911,6 +919,7 @@ The chosen design will replace `poster/poster.*` (C45, pending). | Fix the diagr
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J457 | 457 | i think it would also be good to mention limitations of this blue team research? | A five-bullet Limitations list added to the takeaway in all five designs (D147); design pick still pending (C45) |
 | J456 | 456 | the graph about the 4 scrapers is wrong (adaptive shown building on the LLM); make 5 different designs with the professor's section outline and let me pick | Diagram corrected to a branch ((c) and (d) both build on (b)); report wording corrected; 5 designs made (D146); pick pending (C45) |
 | J455 | 455 | (re-sent with the friend's poster attached) can you put a small blue outline around each section? to sectionate each part, this was my friends poster as well if you want to look at it for sections etc | Thin blue outlines around the 5 sections, with spacing so none touch (D145) |
 | J454 | 454 | can you put a small blue outline around each section? to sectionate each part | Same request as Turn 455, which re-sent it with an attachment; handled there |
@@ -20723,3 +20732,17 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** C45 (which design), asked in chat.
 
 **Direction and fit:** D146 (Follows).
+
+### Turn 457 — 2026-12-07 17:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i think it would also be good to mention limitations of this blue team research?
+
+**What Claude did:** added the five-bullet Limitations list to the poster generator's takeaway, rebuilt all five designs, checked the takeaway in light and dark renders, enlarged the text to fill the panel, rebuilt the overview image and saved everything to `poster/options/` (D147).
+
+**Claude's answer (summary):** agreed that a fuller list helps, since the professor asks for limitations in the Takeaway; gave the five bullets, each from the report's §9; the design pick is still open.
+
+**Questions Claude asked:** C45 (the design pick), still open.
+
+**Direction and fit:** D147 (Follows).
