@@ -387,6 +387,13 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **Subtitle:** "Web Technologies Fall 2026".
 - **Below it:** "Joseph Evenson · Saint Louis University".
 - **Why it changed:** before, the course was on the third line, after a descriptive subtitle. | Same title as the report; "ScraperBench:" name + description | Joseph | The professor's poster instructions (Title: say what the project does; the course as the subtitle); D135. | Follows |
+| D137 | 443 | **Poster "Problem and goal" rewritten to the professor's rule.** Four labelled lines:
+- **Who:** people who run websites (stores, news and data sites) whose content gets copied by scrapers, from short scripts to LLM-driven agents.
+- **Why it matters:** page tricks are cheap to add, but site owners rarely know which one stops which scraper, and a trick can slow the page or confuse screen readers.
+- **Goal:** 4 defenses against 4 scrapers on a site with known answers.
+- **Success:** a verdict for every pair (stops: under 10% of 70 fields; reduces: below its undefended score), plus each defense's cost (load time, reading order, accessibility, visitors wrongly caught).
+
+The panel grew 0.4 in and the diagram moved down 0.1–0.3 in; the render was checked. | Keep the original two paragraphs | Claude (Joseph asked to go section by section) | The professor's poster instructions (who, why it matters, what you wanted, specific success); midterm §4 (the "stops" and "reduces" rules); D135. | Follows |
 ---
 
 ## Questions register
@@ -827,6 +834,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J443 | 443 | Problem and goal (with the professor's rule: who, why it matters, what you wanted, specific success) | Checked against the rule; rewritten as four labelled lines (D137) |
 | J442 | 442 | ok lets walk through this step by step for each section first the title (with the professor's title rule) | Title checked against the rule; C43 asked; the title changed (D136) |
 | J441 | 441 | the professor's poster template and instructions (36x48; title, problem and goal, approach, results, takeaway, references; submit PDF + PPTX) | Poster drafted from the template (D135): `poster/poster.pptx`, `poster/poster.pdf` |
 | J440 | 440 | does this look like a good outline | Yes: covers the syllabus and midterm requirements; optional trims listed |
@@ -20325,3 +20333,23 @@ No change made; Joseph decides.
 **Questions Claude asked:** C43. Which title? Options: question + description (recommended), the same as the report, or name: description. Answer: question + description.
 
 **Direction and fit:** D136 (Follows the professor's instructions).
+
+### Turn 443 — 2026-12-07 16:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Problem and goal
+>
+> In a required section, explain who faces the problem, why it matters, and what you wanted to accomplish. Be specific about what success would look like
+
+**What Claude did:**
+- Checked the poster's Problem and goal against the professor's rule. "Who" was vague, "why it matters" only implied, and "success" didn't define its verdicts or name the costs.
+- Rewrote it as Who / Why it matters / Goal / Success (D137); the "stops" and "reduces" definitions are the midterm's.
+- Rebuilt the poster; it passes `validate.py`, and the section was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** the rule against the poster in a table, then the new text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D137 (Follows the professor's instructions).
