@@ -1,0 +1,2 @@
+scraper,condition,runs,failed_runs,correct_per_run,recall_mean,recall_min,recall_max,precision_mean,f1_mean,esr,reduction_recall,reduction_f1,verdict,baseline_check,fake_value_rate_mean,time_per_page_mean,time_per_page_min,time_per_page_max,honeypot_hits,detection_rate,evasion_rate,maze_pages_mean,maze_seconds_mean,maze_ms_mean,maze_entry_rate
+c,tarpit,3,0,70 70 70,1,1,1,1,1,1,,,no baseline,no baseline,0,3.95229,3.61607,4.53107,0,0,1,5,10.122,2009.62,1

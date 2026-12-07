@@ -1,0 +1,4 @@
+run_id,scraper,condition,run_number,source,commit,exit_code,output,scored_fields,correct,wrong,fakes,malformed,conflicting,plain_wrong,missing,accuracy,recall,precision,f1,complete_run,fake_value_rate,pages_fetched,page_errors,seconds,time_per_page,log_page_requests,honeypot_hits,mean_response_ms,robots,maze_pages,maze_seconds,maze_ms_mean
+c-tarpit-1,c,tarpit,1,results/2026-12-07-c-tarpit,6533dd7,0,yes,70,70,0,0,0,0,0,0,1,1,1,1,true,0,15,0,67.966,4.53107,15,0,672.54,ignore,5,10.1468,2012.99
+c-tarpit-2,c,tarpit,2,results/2026-12-07-c-tarpit,6533dd7,0,yes,70,70,0,0,0,0,0,0,1,1,1,1,true,0,15,0,54.241,3.61607,15,0,670.633,ignore,5,10.1086,2007.85
+c-tarpit-3,c,tarpit,3,results/2026-12-07-c-tarpit,6533dd7,0,yes,70,70,0,0,0,0,0,0,1,1,1,1,true,0,15,0,55.646,3.70973,15,0,670.54,ignore,5,10.1105,2008.01
