@@ -964,6 +964,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J466 | 466 | yes (go through References) | References meets the rule; QR re-tested on the final file; all six references cited; revision pass complete |
 | J465 | 465 | yes (go through Takeaway) | Takeaway met the rule; [6] and [5] citations added (D153) |
 | J464 | 464 | yesa (go through Results and evidence) | Question headings above the four results visuals, and the data source cited (D152) |
 | J463 | 463 | yes give short definitions to each of the scrapers | Scraper definitions in Fig. 2 and a defenses table (Table 1) added (D151) |
@@ -1050,7 +1051,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 
 ## Open items
 
-**▶ Resume here (Turn 461, Mon Dec 7):** final poster = option 1 (D149), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 466, Mon Dec 7):** final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -20932,3 +20933,20 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D153 (Follows).
+
+### Turn 466 — 2026-12-07 17:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> yes
+
+**What Claude did:** no project files changed apart from this log. Checked References against the professor's rule:
+- **Credits:** sources [1]–[4], the midterm [5] and the repository [6]; data (invented, no real sites); images (figures and screenshot from the Nov 30 results; SLU logo from the template); tools; the AI-use line.
+- **Every reference is cited** somewhere on the poster: [1] in Who and the limitations; [2] in Who; [3] in "[1–3]"; [4] in Why it matters; [5] in the limitations and Next; [6] throughout.
+- **QR code:** re-tested from the final `poster/poster.pdf`; it decodes to the repository URL, which is public.
+
+**Claude's answer (summary):** References meets the rule, so no change. The section-by-section revision is complete. The question-heading layout idea from the friend's poster is not content and needs no credit (optional). What's left: the one-minute classmate test, merge #77, the PDF from PowerPoint, printing, and submitting the PDF and PPTX.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
