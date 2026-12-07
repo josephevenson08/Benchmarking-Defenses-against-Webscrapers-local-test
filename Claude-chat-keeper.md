@@ -382,6 +382,11 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 - **QR code:** links to the GitHub repository (public, checked through the API). It was generated with segno and decoded back to the same URL with zxing-cpp.
 - **Files:** `poster/poster.pptx` and `poster/poster.pdf` (a LibreOffice preview). Both pass `validate.py --original`, and the render was checked by eye: no overflow, no template leftovers.
 - **Disclosed** on the poster itself (the AI-use line) and in the README. | Leave the poster to Joseph | Joseph (shared the template and instructions) | Syllabus "Final Deliverables" (poster and demo); the professor's poster instructions; syllabus GAI policy (documentation allowed, no AI citations: the references are the report's). | **Adds** (not in the midterm's AI split; disclosed) |
+| D136 | 442 | **Poster title (C43):** the question plus a description, with the course as the subtitle, as the professor's instructions ask.
+- **Title:** "Which Page Defenses Stop Which Web Scrapers?" / "Testing Four Defenses Against Scrapers, from HTML Parsers to an LLM".
+- **Subtitle:** "Web Technologies Fall 2026".
+- **Below it:** "Joseph Evenson · Saint Louis University".
+- **Why it changed:** before, the course was on the third line, after a descriptive subtitle. | Same title as the report; "ScraperBench:" name + description | Joseph | The professor's poster instructions (Title: say what the project does; the course as the subtitle); D135. | Follows |
 ---
 
 ## Questions register
@@ -822,6 +827,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J442 | 442 | ok lets walk through this step by step for each section first the title (with the professor's title rule) | Title checked against the rule; C43 asked; the title changed (D136) |
 | J441 | 441 | the professor's poster template and instructions (36x48; title, problem and goal, approach, results, takeaway, references; submit PDF + PPTX) | Poster drafted from the template (D135): `poster/poster.pptx`, `poster/poster.pdf` |
 | J440 | 440 | does this look like a good outline | Yes: covers the syllabus and midterm requirements; optional trims listed |
 | J439 | 439 | how does my outline look now can you show me | The report's current outline, with figures, tables and the parts still to fill |
@@ -876,6 +882,7 @@ Claude writes no `poisoned.js` code and checks each paste. | Claude writes every
 | C40 | 326 | How to package the weekly summary for the Mon Nov 23 scrum meeting? Options: "Slides (Recommended)", "Word doc", "Both". | "make me a word doc with simple matplotlib graphs and tables, nothing crazy. then mention what we have done since monday" | Closed (Turn 326): Word doc made |
 | C41 | 368 | Joseph asked Claude to write the rest of `poisoned.js`; the midterm and CLAUDE.md say Joseph writes the defenses. How to finish it? Options: "I finish it, faster (Recommended)", "Claude writes the fakes" (Joseph the swap; a deviation), "Claude writes the rest" (a deviation, as with (d)). | "I finish it, faster (Recommended)" | Closed (Turn 368; D109). Reversed in Turn 370: Joseph asked for the whole file (D110) |
 | C42 | 384 | Which 2–3 metrics should the report keep for comparing the scrapers and defenses against each other? (multiple choice) Options: "Recall/accuracy (Recommended)", "Detection rate (Recommended)", "Cost to visitors (Recommended)" (one table: load-time change, reading order, seconds of fakes), "Fake-value rate". | Recall/accuracy, Detection rate, Cost to visitors | Closed (Turn 384; D118) |
+| C43 | 442 | Which poster title? Options: "Question + description (Recommended)", "Same as the report" (Benchmarking Defenses Against Automated and LLM-Based Web Scraping), "Name: description" (ScraperBench: …). Each made "Web Technologies Fall 2026" the subtitle. | Question + description (Recommended) | Closed (Turn 442) → D136 |
 
 ---
 
@@ -20298,3 +20305,23 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D135 (Adds; disclosed).
+
+### Turn 442 — 2026-12-07 16:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok lets walk through this step by step for each section first the title 
+>
+> Choose a title that tells readers what your project does. If you gave a name of your system, add a short description. For example, StudySpot: Finding Open Study Rooms on Campus. Include the course Web Technologies Fall 2026 as subtitle.
+
+**What Claude did:**
+- Checked the poster's title band against the professor's title rule. It says what the project does, but the course was on the third line instead of being the subtitle.
+- Asked C43.
+- Rebuilt the poster with the chosen title (D136); it passes `validate.py`, and the title band was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** a table of the rule against the poster, the one fix needed, and the new title band.
+
+**Questions Claude asked:** C43. Which title? Options: question + description (recommended), the same as the report, or name: description. Answer: question + description.
+
+**Direction and fit:** D136 (Follows the professor's instructions).
