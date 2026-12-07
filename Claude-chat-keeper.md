@@ -424,6 +424,14 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 - **Text size:** 20 pt to 23 pt, to fill the panel.
 - **QR re-tested:** decoded from the rendered final PDF (zxing-cpp); it gives the repository URL, and the repository is public.
 - **The one-minute classmate test** is Joseph's to run (the professor's instruction). | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (credit sources, datasets and images; test the QR; the one-minute test); syllabus GAI policy (the references are the report's, not AI-generated); D135. | Follows |
+| D142 | 450 | **The strict audit's fixes applied to the poster** (Joseph: "yes apply the fixes"):
+1. **Captions and numbering:** Fig. 1 is the diagram, Fig. 2 the accuracy grid, Fig. 3 the protection chart. Table 1 (the scraper and defense list) and Table 2 (the worked example) got captions; the cost table is Table 3.
+2. **Data list box:** "Data list (70 values)" / "stored as JSON"; the key reads "Grey: reused tools and formats".
+3. **Main finding:** "(d) kept 100% accuracy against shuffling and poisoning and was never caught by the honeypot".
+4. **Alt text:** on the SLU logo, the QR code and the chart.
+5. **Chart text:** data labels 16 to 20 pt, axis 18 to 20 pt; the grid's verdict words 18 to 20 pt.
+
+Also found during this check: **Fig. 3 had a transparent background**, so its black text sat on the dark blue. A white panel now sits behind it, like the other figures. The render was checked, the QR still decodes to the repository URL, and `validate.py --original` passes. | Leave the gaps | Joseph | The professor's poster instructions (captions that say what to notice; built against reused; main finding at the top; readability); the Turn 449 audit; D135. | Follows |
 ---
 
 ## Questions register
@@ -864,6 +872,7 @@ The render was checked. | Keep it as it was | Claude (Joseph walking through sec
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J450 | 450 | yes apply the fixes | Fixes 1–5 applied, plus a white panel behind Fig. 3 (D142) |
 | J449 | 449 | recheck all points with a strict guideline and then i will review, if something is missing tell me, do not miss anything | Strict audit: numbers all verified; 5 fixable gaps and 1 confirmation listed; Joseph's remaining tasks listed |
 | J448 | 448 | References (with the professor's rule) | Data and image credits added, tools named, QR re-tested from the final PDF (D141); classmate test explained |
 | J447 | 447 | Takeaway (with the professor's rule) | Checked against the rule; lessons, the tarpit downside and the reason for the next test added (D140) |
@@ -20507,3 +20516,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** whether to apply fixes 1–5 (in chat).
 
 **Direction and fit:** no new decision.
+
+### Turn 450 — 2026-12-07 16:52 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> yes apply the fixes
+
+**What Claude did:**
+- Applied the five fixes from the Turn 449 audit (D142).
+- A larger render then showed Fig. 3's transparent background, with black text on the dark blue; added a white panel behind it.
+- Rebuilt the poster; it passes `validate.py`. The QR decodes, and the alt text is set on the logo, the QR and the chart.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** what each fix changed; the chart contrast problem it found and fixed; the flexbox confirmation still open; Joseph's remaining steps.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D142 (Follows the professor's instructions).
