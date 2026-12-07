@@ -1045,6 +1045,7 @@ Option 1 only; `validate.py` passes; the takeaway and caption were checked in re
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J526 | 526 | (pasted his previous five-bullet limitations) | All five shortened to about one line each, citations kept; what was trimmed |
 | J525 | 525 | and finally simplify the limitations down to be put in | One-line or three-bullet limitations (small site and model; scrapers that didn't adapt; 3 runs) with citations |
 | J524 | 524 | (hidden costs line) but didnt some defenses do that? | Yes: poisoning's 2 s of fakes and the tarpit's link; poster takeaway, Table 2 caption and report conclusion corrected (D163) |
 | J523 | 523 | can you expand the takeaway section a little bit more based on what you sent earlier about main takeaways | Takeaway expanded: hidden costs, a higher price for scrapers, four site-owner tips (D162) |
@@ -22149,6 +22150,34 @@ The professor's Takeaway rule is still covered. Cut to the report or to talking 
 **What Claude did:** no project files changed apart from this log. The repository copy's "Surprises and limits" box already holds the simple one-line version (D161).
 
 **Claude's answer (summary):** the simplified limitations to paste, as one line ("one small, made-up site and one small AI model [6]; scrapers that didn't adapt to the defenses [5]; only 3 runs per combination [5]") or as three bullets. The other two (designer bias; the scripted visitor) stay in the report and can be mentioned out loud.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help).
+
+### Turn 526 — 2026-12-07 19:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> this is what i had before:
+>
+> Limitations
+> One small synthetic site: 10 pages, 70 fields, one layout [6]; results may not carry over to real websites.
+> My scrapers used fixed rules and knew nothing of the defenses [5]; agents that read the rendered page get past structural defenses [1], so real bots built to beat a defense would likely do even better.
+> One small local LLM, Llama 3.2 3B at temperature 0 [6]; larger models were not tested.
+> Designer bias: the defenses and the scrapers were built for the same project, and (d)'s 3 s wait was set to outlast the 2 s swap [5].
+> 3 runs per cell with no significance tests [5]; the visitor check used a script, not real people [6].
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** Joseph's five limitations, each shortened to about one line with all five points and citations kept:
+1. a small made-up site [6];
+2. scrapers that knew nothing of the defenses [5], so real bots would likely do better [1];
+3. one small AI model [6], larger ones not tested;
+4. designer bias, with (d)'s 3 s wait set to beat the 2 s swap [5];
+5. only 3 runs and no significance tests [5]; the visitor test used a script [6].
+
+Listed what was trimmed from each; the three-bullet version remains the option if space is tight.
 
 **Questions Claude asked:** none.
 
