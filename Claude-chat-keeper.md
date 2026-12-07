@@ -980,6 +980,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J470 | 470 | (mid-turn) the one-minute rule: a visitor should be able to explain the problem, what was built or investigated, and what was learned; check this before the next revision | One-minute check: problem and build pass; "what you learned" at risk; four concrete fixes proposed |
 | J469 | 469 | also can you add color to teh graphs and visuals, to make them stand out more | Per-scraper colors, a verdict-colored accuracy grid, colored chips; a caption error fixed (D155) |
 | J468 | 468 | im still not understanding the 2nd part, does the adaptive scraper also have the browser and raw html features and the llm does too? why not just have with 4 sections that explain each? | Explained what each scraper actually does; Fig. 2 replaced by four boxes; report wording fixed (D154) |
 | J467 | 467 | let me see the power point | Sent the final poster.pptx and the preview |
@@ -21019,3 +21020,31 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D155 (Follows).
+
+### Turn 470 — 2026-12-07 17:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> "A classmate or a faculty member attending our poster session should be able to look at your poster for one minute and explain what problem you tackled, what you built or investigated, and what you learned." this is the biggest thing to make sure ill revise this next version after you check this
+
+**What Claude did:** no project files changed apart from this log. A one-minute-reader check of the final poster (option 1, D155), using only what is legible from a few feet away: the title, subtitle, chips, main finding, section headings, the questions above the results, the figure colors and the chart labels.
+
+**Claude's answer (summary):**
+- **"What problem":** passes (title, subtitle, Key terms).
+- **"What you built":** passes (the chips, section 2's heading, Fig. 1's flow, the scraper boxes).
+- **"What you learned":** at risk, for four reasons:
+  1. The main finding is abstract ("fails against the scraper with the skill it targets"), and a newcomer can't decode "skill" without Table 1.
+  2. Fig. 5's key point, that (d) is never stopped except by the tarpit, shows only as missing orange bars, with small "0%" labels.
+  3. Fig. 4's color legend is only in the 18 pt caption.
+  4. The takeaway's first line is a metaphor ("raise the bar; none closes the door").
+- **Proposed fixes:**
+  - a concrete main finding: "No single defense stopped every scraper. Shuffling and poisoning stopped the simple scrapers (0–6% of fields right), but the adaptive scraper, which waits and reads the page as it appears on screen, still got 100%; the hidden-link honeypot caught every scraper except it";
+  - chart titles that state the finding (Fig. 5: "Every defense misses a scraper; only the tarpit caught (d)"; Fig. 6: "The LLM scraper is about 360× slower than raw HTML");
+  - a small color legend above Fig. 4;
+  - a concrete first takeaway line: "No single defense stops every scraper".
+
+Joseph will revise next; Claude offered to apply these first.
+
+**Questions Claude asked:** whether to apply the four fixes (in chat).
+
+**Direction and fit:** no new decision.
