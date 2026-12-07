@@ -1116,7 +1116,7 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
-| J551 | 551 | (uploaded the final-project handout) | Checked it against the project; README "For the grader" and the Dec 12 dates (D169); asked C46; the report rebuilt as 2-page LaTeX in `report/` (D168); PR opened |
+| J551 | 551 | (uploaded the final-project handout) | Checked it against the project; README "For the grader" and the Dec 12 dates (D169); asked C46; the report rebuilt as 2-page LaTeX in `report/` (D168); PR #84 |
 | J550 | 550 | (uploaded the fixed poster PDF and PPTX) | Typo fixed, nothing else changed; files committed; optional nits: label capitals, the Fig. 3 period; PR #83 |
 | J549 | 549 | whats the typo | "sas" before [6] in the first Limitations bullet (section 5); delete it, re-export, send both files |
 | J548 | 548 | i just got rid of some backgrounds like for behind the text | Confirmed (7 background fills removed; text unchanged); files committed; PR #82 |
@@ -22785,7 +22785,7 @@ The answer is in Turn 548's entry.
   - trimmed it so the body fits 2 pages with the draft notes off, leaving room for the feedback.
   - Every number in it was checked against `results/`.
   - The code trace was run in the cloud: the shuffled p1 source has "Name" followed by "$89.99", and "Brand" is the last element.
-- **Committed and pushed; opened a PR.**
+- **Committed and pushed; opened [PR #84](https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/pull/84).**
 
 **Claude's answer (summary):** what the handout changes (Dec 12; the LaTeX report; the grader section), what was built, and what Joseph does next:
 - check Table 1 against his midterm §1;
