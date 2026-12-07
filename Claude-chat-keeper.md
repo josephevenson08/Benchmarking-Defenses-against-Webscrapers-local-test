@@ -21512,6 +21512,8 @@ It stays consistent with the main finding, because scrapers that obey robots.txt
 
 **Claude's answer (summary):** the earlier Fig. 6 caption is accurate but doesn't say why the speeds matter. Proposed: "Skills cost time. On the undefended site, raw HTML took 0.014 s a page, the adaptive scraper 3.04 s and the LLM scraper 5.03 s (about 360× slower). A scraper that beats shuffling and poisoning, like (d), runs about 200× slower than one they stop." This adds a second benefit of the defenses: a scraper that gets past them is much slower.
 
+**Correction in the same turn:** the unrounded means (`cells.csv` `time_per_page_mean`) give (c) ÷ (a) = 347 and (d) ÷ (a) = 210. So "about 360×" (from the rounded 5.03 / 0.014) should be **about 350×**, and "about 200×" stands. Joseph was told to change "360×" to "350×" in his copy, including the Fig. 6 title if kept. **Pending:** the repository copy (`poster/poster.pptx`, the Fig. 6 title from D156) still says 360×. Fix it if the repository copy is used, or replace it with Joseph's file.
+
 **Questions Claude asked:** none.
 
-**Direction and fit:** no new decision (text help).
+**Direction and fit:** no new decision (text help; a factual correction to D156's Fig. 6 wording).
