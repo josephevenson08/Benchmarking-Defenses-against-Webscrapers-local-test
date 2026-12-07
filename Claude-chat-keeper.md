@@ -559,6 +559,11 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 - **Joseph's fix:** "Follows every link" was repeated in three boxes. It was removed and stated once in the Fig. 2 caption: "(b)–(d) use a real browser; only (c) uses an LLM; only (d) waits. (a)–(c) follow every link, even hidden ones."
 - **Sources:** D51, D99; (c)'s `inner_text`.
 - **Scope and checks:** option 1 only; `validate.py` passes; the boxes and caption were checked in a render. | Keep D154's wording | Joseph | The professor's poster instructions (approach: explain how it works); the one-minute reader; D154. | Follows |
+| D158 | 485 | **Supplementary run: scraper (c) on the tarpit, robots.txt ignored, 3 runs** (Joseph's laptop, Dec 7, commit `6533dd7`; `results/2026-12-07-c-tarpit` and `-results`). Joseph asked to test why the midterm left (c) out of the tarpit runs.
+- **Result:** 70/70 in all 3 runs (no effect against (c)'s 100% baseline); entered the maze 3 of 3; 5 maze pages per run; 10.1 s trapped per run, identical to (a) and (b); server time 2010 ms per maze request; 15 pages per run (the cap).
+- **Reading:** (c) crawls like (b) and makes no model calls on maze pages, since its time trapped equals (b)'s. This confirms the predicted reason it was left out of the plan. The tarpit catches all four scrapers when they ignore robots.txt.
+- **Recording:** presented as a supplementary check, beyond the midterm's tarpit runs for (a), (b), (d). The 57-run headline stays.
+- **Pending:** Joseph's push; then Claude's cross-check, and a code diff `c335368..6533dd7` for the scrapers and site. Whether the poster and report get the one-line note is Joseph's choice (Claude gave him the exact text edits). | Leave (c) unrun | Joseph | Midterm §5 grid and §1 item 5 (tarpit runs for (a), (b), (d)); §5 3 runs per cell; D122, D130. | **Adds** (beyond the planned grid; disclosed) |
 ---
 
 ## Questions register
@@ -999,6 +1004,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J485 | 485 | (pasted the runner and results.py output for (c) on the tarpit) | (c) 70/70 ×3, entered the maze 3/3, 10.1 s trapped like (b); push next, then the cross-check; optional poster edits (D158) |
 | J484 | 484 | ok what do i need to do and make sure its logged to get the result | Step-by-step laptop commands for 3 (c) tarpit runs, scoring and pushing; Claude will cross-check and log the result after the push |
 | J483 | 483 | can we test that to get answer? or i wonder why i had that down | Yes: laptop commands for 3 (c) tarpit runs; prediction; likely reason it was left out; treat as a supplementary check |
 | J482 | 482 | why was it not, does my midterm say no? | The midterm lists only (a), (b), (d) for the tarpit (§5 grid, §1 item 5), with no stated reason; quoted both |
@@ -1104,7 +1110,7 @@ Option 1 only; `validate.py` passes; the full poster was checked in a render. | 
 
 ## Open items
 
-**▶ Resume here (Turn 484, Mon Dec 7):** waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 485, Mon Dec 7):** (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -21312,3 +21318,58 @@ Joseph will revise next; Claude offered to apply these first.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision yet. The run will be logged as an Adds item (beyond the midterm's tarpit runs for (a), (b), (d)).
+
+### Turn 485 — 2026-12-07 18:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python measurement/run_experiment.py --scrapers c --conditions tarpit --robots ignore --out results/2026-12-07-c-tarpit
+> 3 runs: 1 conditions × 1 scrapers × 3 runs
+>   c-tarpit-1 ... 70/70
+>   c-tarpit-2 ... 70/70
+>   c-tarpit-3 ... 70/70
+>
+> # Experiment runs
+>
+> Run 2026-12-07T12:17:04 → 2026-12-07T12:20:10 · commit 6533dd7 · scrapers c · conditions tarpit · 3 runs per cell · robots.txt: ignore
+>
+> | Run ID | Exit | Wall (s) | Accuracy | Pages | Time per page |
+> |---|---|---|---|---|---|
+> | `c-tarpit-1` | 0 | 71.536 | 70/70 = 1.000 | 15 | 4.531 s |
+> | `c-tarpit-2` | 0 | 55.274 | 70/70 = 1.000 | 15 | 3.616 s |
+> | `c-tarpit-3` | 0 | 56.47 | 70/70 = 1.000 | 15 | 3.710 s |
+>
+> **3 of 3 runs finished.**
+>
+> Accuracy here is a quick check from `scoring/score.py`. The results CSV (with honeypot hits and time per page from the request log, and the standard metrics) is built from this folder in a separate step.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test> python scoring/results.py results/2026-12-07-c-tarpit --out results/2026-12-07-c-tarpit-results
+> # Results
+>
+> 3 runs from: `results/2026-12-07-c-tarpit`.
+> Definitions: `scoring/results.py` and `docs/metrics-plan.md`.
+>
+> | Scraper | Condition | Correct per run | Recall (min–max) | Precision | F1 | ESR | Reduction | Verdict | Honeypot detection | Time per page |
+> |---|---|---|---|---|---|---|---|---|---|---|
+> | (c) | tarpit | 70 70 70 | 100.0% | 1.000 | 1.000 | 1.00 | — | no baseline | 0.00 | 3.952 s |
+>
+> Tarpit (§1 item 5): maze requests per run, from the request log.
+>
+> | Scraper | Site | robots.txt | Maze pages per run | Seconds trapped per run | Server ms per maze request | Entered |
+> |---|---|---|---|---|---|---|
+> | (c) | tarpit | ignore | 5 5 5 | 10.1 10.1 10.1 | 2010 | 3 of 3 runs |
+>
+> Failed runs (scored as finding nothing): none.
+> Runs whose request log shows a different page count from their output: none.
+>
+> (.venv) PS C:\dev\Benchmarking-Defenses-against-Webscrapers-local-test>
+
+**What Claude did:** no project files changed apart from this log. Read Joseph's pasted output (the runner and `scoring/results.py`).
+
+**Claude's answer (summary):** the result (D158): 70/70 three times; the maze entered in 3 of 3 runs, 5 pages each; 10.1 s trapped, same as (a) and (b), so no model calls on maze pages. The tarpit catches all four scrapers that ignore robots.txt.
+- **Next:** push both folders (step 5). Claude then verifies with the cross-check and the code diff, and logs it.
+- **Optional:** exact poster text edits if Joseph includes it (the Fig. 4 cell, the Fig. 5 bar and caption, the "Tested" line). Recommended keeping the 57-run headline and calling these 3 runs an extra check.
+
+**Questions Claude asked:** none (including it is Joseph's choice).
+
+**Direction and fit:** D158 (Adds; disclosed as supplementary).
