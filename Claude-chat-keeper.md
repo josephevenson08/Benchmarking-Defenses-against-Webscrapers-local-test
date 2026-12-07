@@ -834,6 +834,7 @@ The panel grew 0.4 in and the diagram moved down 0.1–0.3 in; the render was ch
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J444 | 444 | maybe make it more wordy like the poster template idk what do you think | Recommended keeping it short (the professor's instructions); offered 27 pt text to fill the panel instead |
 | J443 | 443 | Problem and goal (with the professor's rule: who, why it matters, what you wanted, specific success) | Checked against the rule; rewritten as four labelled lines (D137) |
 | J442 | 442 | ok lets walk through this step by step for each section first the title (with the professor's title rule) | Title checked against the rule; C43 asked; the title changed (D136) |
 | J441 | 441 | the professor's poster template and instructions (36x48; title, problem and goal, approach, results, takeaway, references; submit PDF + PPTX) | Poster drafted from the template (D135): `poster/poster.pptx`, `poster/poster.pdf` |
@@ -20353,3 +20354,17 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D137 (Follows the professor's instructions).
+
+### Turn 444 — 2026-12-07 16:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> maybe make it more wordy like the poster template idk what do you think
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** recommended against a wordier Problem and goal. The professor's instructions say not to hide the main points in long paragraphs, to use short paragraphs, and that figures matter more than text; they also set the one-minute test and say the template is "only for the format". Offered instead to raise the section from 24 pt to about 27 pt (the template's body size) so the panel looks full without more words, and to apply the same check to later sections.
+
+**Questions Claude asked:** offered the font change (a yes/no in chat); no answer yet.
+
+**Direction and fit:** no new decision.
