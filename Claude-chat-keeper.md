@@ -400,6 +400,14 @@ The panel grew 0.4 in and the diagram moved down 0.1–0.3 in; the render was ch
 - **Design decision:** now names the class topic (CSS3 layout) and why the decision matters: the page looks the same, with 0% of pixels changed (Test 4, the rerun's user cost).
 
 The heading ("A test site with 70 known answers") states the solution, as the rule asks. The render was checked: everything fits. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (how it works, a labelled diagram or worked example, one decision with a class concept, built against reused, no "Solution" title, captions); syllabus topic 2 (HTML5, CSS3); D135. | Follows |
+| D139 | 446 | **Poster results section checked against the professor's rule; two gaps filled.**
+- **"Tested / How" line under the heading:**
+  - tested: 4 scrapers on 5 versions of the site, 3 runs each, 57 runs, with (c) not run on the tarpit;
+  - how: answers scored against the 70 known values; trap hits read from the server log; cost measured in Chromium (Lighthouse, axe-core, screenshots) and with 20 simulated visitor sessions per trap.
+- **Comparisons made explicit:**
+  - Fig. 2: protection = the drop from the scraper's undefended accuracy, or the share of runs caught;
+  - Table 1: header "Cost vs. undefended site"; the caption begins "Compared with the undefended site".
+- **Layout:** the figures and tables were tightened slightly to make room. The section stays the largest on the poster, about 32 × 19 in. The render was checked. | Keep it as it was | Claude (Joseph walking through section by section) | The professor's poster instructions (most space; what was tested, how, what happened; graphs and tables; say what each improvement is compared with); midterm §5 (3 runs per cell, the comparison with the baseline); D135. | Follows |
 ---
 
 ## Questions register
@@ -840,6 +848,7 @@ The heading ("A test site with 70 known answers") states the solution, as the ru
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J446 | 446 | Results and evidence (with the professor's rule) | Checked against the rule; Tested/How line added and comparisons made explicit (D139) |
 | J445 | 445 | ok so Your approach/Solution (with the professor's rule) | Checked against the rule; built-vs-reused in the diagram, Fig. A caption, class concept named (D138) |
 | J444 | 444 | maybe make it more wordy like the poster template idk what do you think | Recommended keeping it short (the professor's instructions); offered 27 pt text to fill the panel instead |
 | J443 | 443 | Problem and goal (with the professor's rule: who, why it matters, what you wanted, specific success) | Checked against the rule; rewritten as four labelled lines (D137) |
@@ -20394,3 +20403,22 @@ No change made; Joseph decides.
 **Questions Claude asked:** none.
 
 **Direction and fit:** D138 (Follows the professor's instructions).
+
+### Turn 446 — 2026-12-07 16:44 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Results and evidence
+>
+> Give this section the most space. Describe what you implemented or tested, how you tested it, and what happened. Use graphs, tables, or annotated screenshot so it's easier to descibe your work. If you claim an improvement, say what you compared it with
+
+**What Claude did:**
+- Checked the poster's results section against the professor's rule. Gaps: what was tested and how weren't stated in one place, and Fig. 2 and Table 1 didn't say what they were compared with.
+- Applied D139; the poster passes `validate.py`, and the results area was checked in a render.
+- Copied the files to `poster/`.
+
+**Claude's answer (summary):** the rule against the poster in a table, and the two changes.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D139 (Follows the professor's instructions).
