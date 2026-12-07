@@ -534,6 +534,12 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 - **Report** (doc rev 37): §4's lead and the Table 2 caption reworded the same way ("all load pages in a real browser; only (c) uses an LLM …").
 - **Sources:** D51 ((b) applies (a)'s rule to the DOM after load), D99 ((d) part 2), (c)'s code (`inner_text`; the model call).
 - **Scope and checks:** option 1 only; `validate.py` passes; the boxes were checked in a render. | Keep the branch diagram | Joseph | The professor's poster instructions (approach: explain how it works); midterm §2 scraper rows; D146, D151. | Follows (corrects D146's diagram wording) |
+| D155 | 469 | **More color in the poster's visuals** (Joseph: "add color to the graphs and visuals, to make them stand out more").
+- **One color per scraper,** used everywhere it appears (the Fig. 2 boxes, Fig. 5's bars, Fig. 6's bars). The colors come from the Okabe-Ito palette, which stays distinct for color-blind readers: (a) sky blue 56B4E9, (b) blue 0072B2, (c) reddish purple CC79A7, (d) orange E69F00.
+- **Fig. 4 colored by verdict:** green = stops, amber = reduces, red = no effect. The traps' columns are grey with the baseline, because they catch scrapers rather than lower accuracy; the caption explains this. The verdict words stay in the cells, so color is not the only cue.
+- **Headline chips:** each number in its own color; the "results hold" numbers in green.
+- **Fix:** Fig. 4's caption said "Shuffling and poisoning stop (a)–(c)", but shuffling only reduces (c). It now reads "Shuffling stops (a) and (b) and reduces (c); poisoning stops (a)–(c)".
+- **Scope and checks:** option 1 only; `validate.py` passes; the full poster and the grid were checked in renders. | Keep the blue-only palette | Joseph | The professor's poster instructions ("figures are more important than text"; captions that say what to notice); D152–D154. | Follows |
 ---
 
 ## Questions register
@@ -974,6 +980,7 @@ The takeaway text is now 22 pt, with the bullets at 20 pt. All five designs were
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J469 | 469 | also can you add color to teh graphs and visuals, to make them stand out more | Per-scraper colors, a verdict-colored accuracy grid, colored chips; a caption error fixed (D155) |
 | J468 | 468 | im still not understanding the 2nd part, does the adaptive scraper also have the browser and raw html features and the llm does too? why not just have with 4 sections that explain each? | Explained what each scraper actually does; Fig. 2 replaced by four boxes; report wording fixed (D154) |
 | J467 | 467 | let me see the power point | Sent the final poster.pptx and the preview |
 | J466 | 466 | yes (go through References) | References meets the rule; QR re-tested on the final file; all six references cited; revision pass complete |
@@ -20994,3 +21001,21 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none.
 
 **Direction and fit:** D154 (Follows; corrects D146).
+
+### Turn 469 — 2026-12-07 17:45 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also can you add color to teh graphs and visuals, to make them stand out more
+
+**What Claude did:**
+- Added a color-blind-safe color for each scraper across the visuals, colored the accuracy grid by verdict (traps grey), and colored the chip numbers (D155).
+- Found and fixed a caption error: shuffling reduces (c), it doesn't stop it.
+- Rebuilt option 1; it passes `validate.py`, and the full poster and the grid were checked in renders.
+- Updated `poster/poster.*`, `option-1.*` and the preview.
+
+**Claude's answer (summary):** what each color means, why the trap columns are grey, and the caption fix.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D155 (Follows).
