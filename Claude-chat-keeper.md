@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J499 | 499 | how do i make it more highlighted | PowerPoint steps: deeper orange fill, bold, a 2¼ pt orange border; a caption cue; avoid red |
 | J498 | 498 | why are 3 boxes highlighed? | They mark the only real costs (shuffling's reading order, poisoning's 2 s of fakes, the tarpit's 15 of 20 visitors); the honeypot costs nothing |
 | J497 | 497 | the titles of each column seem whacky for the values below them (Table 2) | New headers matching the values, one format per column, updated caption |
 | J496 | 496 | what does this add? (about Table 2) | Table 2 answers the cost half of the research question; what each column shows; pairs with Fig. 5 |
@@ -21615,3 +21616,23 @@ The honeypot has no highlight because it costs nothing measurable (the best trad
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 499 — 2026-12-07 18:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> how do i make it more highlighted
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** PowerPoint steps to make Table 2's three highlighted cells stand out:
+- a stronger fill (Shading → hex F7B267);
+- bold text;
+- a 2¼ pt orange border (Pen Color C85F00, Borders → Outside Borders);
+- optionally, a caption cue: "Highlighted: the real costs to visitors".
+
+Advised against red, which already means "no effect" in Fig. 4.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (Joseph is editing his copy).
