@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J496 | 496 | what does this add? (about Table 2) | Table 2 answers the cost half of the research question; what each column shows; pairs with Fig. 5 |
 | J495 | 495 | ok now table 2 | Table 2 reviewed: header and caption text given (all three highlighted costs, LCP defined, "—" explained, [6]) |
 | J494 | 494 | and what are teh corrent values of each? | Exact baseline times per page and ratios to (a): 0.0145, 0.0199, 3.0379 (210×), 5.0266 s (347×) |
 | J493 | 493 | and is the fig 6 caption good? | Accurate, but a stronger version proposed: a scraper that beats shuffling and poisoning runs about 200× slower (ratios checked) |
@@ -21555,3 +21556,23 @@ So the caption values (0.014 s, 3.04 s, 5.03 s, about 350×, about 200×) are co
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help; Joseph is editing his copy).
+
+### Turn 496 — 2026-12-07 18:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what does this add?
+
+**What Claude did:** no project files changed apart from this log.
+
+**Claude's answer (summary):** read as "what does Table 2 add". It answers the second half of the research question: what each defense costs real visitors. A table explained what each column shows:
+- load time (no slowdown);
+- reading order (shuffling's hidden accessibility cost);
+- fakes on screen (poisoning's 2 s);
+- visitors caught (honeypot 0, tarpit 15 of 20).
+
+Next to Fig. 5 it pairs protection with cost, as the midterm planned (§5 "one pairing accuracy drop with user cost"), and shows the honeypot as the best trade-off. The proposed caption changes only explain, define and cite; they add no new results.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
