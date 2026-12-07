@@ -457,6 +457,20 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 - **Spacing:** the problem panel was shortened 0.4 in, and the bottom row (takeaway, results hold, references) moved down 0.2 in, so the outlines sit 0.25–0.35 in apart and never touch.
 - **The friend's poster** (Mathew Shereni's, shared for reference) was looked at for how it separates its sections. Nothing from it was copied. One idea noted for Joseph: results grouped under numbered questions.
 - **Checks:** `validate.py --original` passes; the render was checked, with a zoom on the outline edges. | Leave the sections unoutlined | Joseph | The professor's poster instructions (readability, clear sections); D144. | Follows |
+| D146 | 456 | **The scraper diagram corrected, and five poster designs made for Joseph to pick from.**
+- **The error (Joseph caught it):** the staircase (Fig. 2) stacked (d) on (c), as if the adaptive scraper used the LLM. It doesn't. (c) and (d) each build on the browser (b): (c) = (b) + an LLM reads the text; (d) = (b) + waits, skips hidden links, uses on-screen order.
+  - **Poster:** the staircase is now a branch diagram, (a) → (b) → (c) and (d), with the caption "Scrapers (c) and (d) both build on the browser (b); (d) does not use the LLM".
+  - **Report:** two sentences said "each scraper adds one capability" (§4's lead and the Table 2 caption). Both were corrected directly in the doc (rev 34).
+- **Five designs,** all with the professor's six sections, the same checked wording, the corrected diagram, 36 × 48 in, the SLU logo and the tested QR code:
+  1. clean light, outlined sections, numbered markers;
+  2. soft cards on light grey, mirrored (results on the left), large "01–04" numbers;
+  3. SLU-blue background with white cards and header bars (template-like);
+  4. dark navy with cards, mirrored;
+  5. editorial: white, teal, no boxes, large numbers.
+- **Files:** `poster/options/option-1…5.pptx` and `.pdf`, plus `all-five-options.jpg`. Built by `build_poster_v3.py` (scratchpad), one generator with a theme per design.
+- **Checks:** all five pass `validate.py --original`; the contact sheet was checked, with zooms on the diagram and the dark theme.
+
+The chosen design will replace `poster/poster.*` (C45, pending). | Fix the diagram in the current design only | Joseph (asked for five designs to pick from) | The professor's poster instructions (all sections); midterm §2 (the scraper descriptions: (c) sends (b)'s text to a model; (d) waits, ignores hidden elements, sorts by CSS order); D144, D145. | Follows |
 ---
 
 ## Questions register
@@ -897,6 +911,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J456 | 456 | the graph about the 4 scrapers is wrong (adaptive shown building on the LLM); make 5 different designs with the professor's section outline and let me pick | Diagram corrected to a branch ((c) and (d) both build on (b)); report wording corrected; 5 designs made (D146); pick pending (C45) |
 | J455 | 455 | (re-sent with the friend's poster attached) can you put a small blue outline around each section? to sectionate each part, this was my friends poster as well if you want to look at it for sections etc | Thin blue outlines around the 5 sections, with spacing so none touch (D145) |
 | J454 | 454 | can you put a small blue outline around each section? to sectionate each part | Same request as Turn 455, which re-sent it with an attachment; handled there |
 | J453 | 453 | can you make the layout and format different by chance, i dont want mine to look like everyone elses in a sense, i would also like maybe a graph as well and more visuals or different visuals, | C44 asked; poster redesigned light and modern, with a screenshot, a staircase, a flow and a speed chart (D144) |
@@ -967,6 +982,7 @@ Also found during this check: **Fig. 3 had a transparent background**, so its bl
 | C42 | 384 | Which 2–3 metrics should the report keep for comparing the scrapers and defenses against each other? (multiple choice) Options: "Recall/accuracy (Recommended)", "Detection rate (Recommended)", "Cost to visitors (Recommended)" (one table: load-time change, reading order, seconds of fakes), "Fake-value rate". | Recall/accuracy, Detection rate, Cost to visitors | Closed (Turn 384; D118) |
 | C43 | 442 | Which poster title? Options: "Question + description (Recommended)", "Same as the report" (Benchmarking Defenses Against Automated and LLM-Based Web Scraping), "Name: description" (ScraperBench: …). Each made "Web Technologies Fall 2026" the subtitle. | Question + description (Recommended) | Closed (Turn 442) → D136 |
 | C44 | 453 | (1) Which look for the redesign? Options: "Light and modern (Recommended)", "Dark and bold", "Template colors, new layout". (2) Which new visuals (multi-select)? Options: annotated screenshot, LLM field-by-field chart, scraper speed chart, capability staircase. | (1) Light and modern. (2) "what do you think is most beneficial to someone reading my poster?" + scraper speed chart → Claude chose the annotated screenshot, the staircase and the speed chart | Closed (Turn 453) → D144 |
+| C45 | 456 | Which of the five poster designs? (1 clean light, 2 soft cards mirrored, 3 SLU blue cards, 4 dark navy mirrored, 5 editorial) | Pending | Open |
 
 ---
 
@@ -20668,3 +20684,42 @@ Joseph's own tasks: the one-minute classmate test, the PDF exported from PowerPo
 **Questions Claude asked:** none (the numbered-questions idea was offered, not asked).
 
 **Direction and fit:** D145 (Follows).
+
+### Turn 456 — 2026-12-07 17:18 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> the graphj about the 4 scraps is wrong because why is the addaptive say + waits after teh LLM, it doesnt have the LLM, can you generate 5 different parallel designs for this with the correct outline from Title 
+>
+> Choose a title that tells readers what your project does. If you gave a name of your system, add a short description. For example, StudySpot: Finding Open Study Rooms on Campus. Include the course Web Technologies Fall 2026 as subtitle.
+> Problem and goal
+>
+> In a required section, explain who faces the problem, why it matters, and what you wanted to accomplish. Be specific about what success would look like.
+> Your approach/Solution
+>
+> Explain how your solution works. Use a labeled diagram, a sequence of screenshots, or a worked example. Highlight one important design decision and explain how a concept from class helped you make it. Make clear which parts your team created and which tools or components you reused. Don't have a section titled "Solution" but state what is the solution.
+> Results and evidence
+>
+> Give this section the most space. Describe what you implemented or tested, how you tested it, and what happened. Use graphs, tables, or annotated screenshot so it's easier to descibe your work. If you claim an improvement, say what you compared it with. 
+> Takeaway 
+>
+> Close with your most important finding, limitations, and one specific change you would make next (optional). An unexpected result or a failed test is worth including if you can explain what it taught you.
+> References
+>
+> Credit outside sources, datasets, and images. If you include a QR code for a demo or repository, test it. Ask a classmate to read the poster for one minute without your help. If they can’t explain the problem, your contribution, and the result, revise the part they missed.
+>
+>
+> and let me pick between them
+
+**What Claude did:**
+- Confirmed Joseph's catch: (d) builds on (b), not on (c).
+- Replaced the staircase with a branch diagram, and fixed the same error in the report (two sentences, doc rev 34).
+- Generalized the poster script into a five-theme generator and built five designs (D146).
+- Checks: all pass `validate.py`; one contact sheet of all five, plus zooms on the diagram and the dark theme, were checked.
+- Saved everything to `poster/options/`.
+
+**Claude's answer (summary):** the corrected diagram, the five designs with what differs between them, the report fix, and a request to pick one.
+
+**Questions Claude asked:** C45 (which design), asked in chat.
+
+**Direction and fit:** D146 (Follows).
