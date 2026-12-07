@@ -1012,6 +1012,7 @@ The headline "57 runs" is kept. Joseph has been revising his own copy, so the ex
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J493 | 493 | and is the fig 6 caption good? | Accurate, but a stronger version proposed: a scraper that beats shuffling and poisoning runs about 200× slower (ratios checked) |
 | J492 | 492 | lets add titels to teh axisis of fig 6 | Bottom: "Seconds per page (undefended site)"; left: "Scraper"; PowerPoint steps |
 | J491 | 491 | do i need a title for the graph or can i just explain the meaning in the comment? it looks funky with it | No: drop the chart titles (the question above acts as one), keep the axis titles, lead each caption with the finding; Fig. 5 and Fig. 6 captions given |
 | J490 | 490 | ok tell me what the title is, the axis titles and then the fig 5 comment | Gave the Fig. 5 title, the axis titles (y: Protection (%); x: none) and a caption with the Test 6 robots.txt evidence |
@@ -21500,3 +21501,17 @@ It stays consistent with the main finding, because scrapers that obey robots.txt
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (text help; Joseph is editing his copy).
+
+### Turn 493 — 2026-12-07 18:37 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and is the fig 6 caption good?
+
+**What Claude did:** no project files changed apart from this log. Recomputed the ratios from `results/rerun-results/cells.csv` (baseline time per page): (d) ÷ (a) and (c) ÷ (a).
+
+**Claude's answer (summary):** the earlier Fig. 6 caption is accurate but doesn't say why the speeds matter. Proposed: "Skills cost time. On the undefended site, raw HTML took 0.014 s a page, the adaptive scraper 3.04 s and the LLM scraper 5.03 s (about 360× slower). A scraper that beats shuffling and poisoning, like (d), runs about 200× slower than one they stop." This adds a second benefit of the defenses: a scraper that gets past them is much slower.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (text help).
