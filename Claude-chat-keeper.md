@@ -1131,6 +1131,7 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J569 | 569 | whats a better way to say this i think people will be confused | Main finding reworded around "hide the data" vs "catch the scraper"; three versions, one recommended |
 | J568 | 568 | what do you mean by no single degense stopped every scraper when tarpit did | Tarpit caught all four but stopped none (100% accuracy; only scrapers ignoring robots.txt enter); two clearer rewordings |
 | J567 | 567 | or of the entire outline again around 2 pages | Compact outline of the whole report, with a 2-page budget (interrupted Turn 566) |
 | J566 | 566 | can you give me an outline of sections 2 and forward | Outline of sections 2–4, the references and the appendix, with handout items and line budgets |
@@ -23402,6 +23403,20 @@ Table 1's evidence now uses the poster's results (100% undefended, same look, po
 **What Claude did:** no project files changed apart from this log. Checked the tarpit cells in `results/2026-12-07-results-all/cells.csv`: all four scrapers got recall 1.0 (100% of fields), entered the maze in 3 of 3 runs, and were trapped for 10.1 s, or 22.2 s for (d).
 
 **Claude's answer (summary):** "stopped" means accuracy fell below 10%. The tarpit never lowered anyone's accuracy, since all four still got 70/70; it caught them and cost them time. It caught them only because the runs were set to ignore robots.txt (scrapers that obey it never enter), and it also trapped 15 of 20 test visitors. So the sentence is accurate but easy to misread. Claude gave two clearer rewordings (a full one and a compact one that fits the 2-page layout), and noted that the poster has the same sentence, which can be changed too if it isn't printed yet.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 569 — 2026-12-08 15:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> whats a better way to say this i think people will be confused
+
+**What Claude did:** no project files changed apart from this log. Rewrote the main finding so readers don't confuse "stopped" with "caught". The recommended version names the two kinds of defense: some hide the data (shuffling, poisoning) and some catch the scraper (honeypot, tarpit). Claude also gave a plainer alternative and a one-sentence version for tight spaces. All keep the poster's numbers (0–6%, 100%, robots.txt).
+
+**Claude's answer (summary):** the three versions, with the recommendation and why. Use it on both the poster and the report.
 
 **Questions Claude asked:** none.
 
