@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J579 | 579 | instead of simplier words, use words that are from the poster like the defenses names and the scraper names | Main-finding versions and findings list rewritten in poster terms; lengths checked |
 | J578 | 578 | what are the main findings of my experiements, i dont like the wording of this | The main findings in plain words, with numbers; three banner options |
 | J577 | 576–577 | (main finding; captured twice) here it needs to be obvious that shuffling and posionsing are data hidden and honeypot and tarpit are for getting caught or is that not correct? | Correct (poisoning nuance noted); two main-finding versions that name the two kinds, structured one recommended |
 | J575 | 575 | the biggest thing is seeing if we also match to the outline given by the professor for the poster | Professor's outline (P1–P15) put first and checked against the poster: 12 Pass, 3 Fix, 1 borderline; fixes given |
@@ -23609,6 +23610,26 @@ On the poster, the midterm is cited only in Limitations and the next change, so 
 **What Claude did:** no project files changed apart from this log. Listed the experiment's main findings in plain words, each with its numbers from `results/` (the same values as the poster, checklist E1): one finding per defense, the adaptive scraper, the cost to visitors, the cost to scrapers, and reliability. Wrote three short banner sentences built from them.
 
 **Claude's answer (summary):** the findings list, then three plain-language options for the main finding.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 579 — 2026-12-08 15:51 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> instead of simplier words, use words that are from the poster like the defenses names and the scraper names
+
+**What Claude did:** no project files changed apart from this log. Rewrote the three main-finding versions and the findings list with the poster's own terms:
+- the defense names: shuffling, poisoning, honeypot, tarpit;
+- the scraper names: (a) raw HTML, (b) browser, (c) LLM, (d) adaptive;
+- the skill words: on-screen order, waiting, skipping hidden links, obeying robots.txt;
+- "fields right" and "caught".
+
+Checked each version's length against the current banner (423 characters). The numbers are unchanged (checklist E1, E2, E4).
+
+**Claude's answer (summary):** the three versions with their lengths, a recommendation, and the findings list in poster terms.
 
 **Questions Claude asked:** none.
 
