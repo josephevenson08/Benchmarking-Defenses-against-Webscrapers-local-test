@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J631 | 631 | no but i mean exclusively mention what those 7 test are | The 7 midterm tests named in plain words, with results; poster list and a compact version |
 | J630 | 630 | also should i mention the 7 planned tests or ? | Yes, briefly in the Checked line, as "the 7 tests from my midterm plan" [5]; optional short list; details in the report |
 | J629 | 629 | and with that does the three measures show on the figures we have? | Yes: accuracy in Figs. 4–5, caught in Figs. 4–5, cost in Table 2; Fig. 6 is the extra time-per-page measure; How line points to each figure |
 | J628 | 628 | ok now where is the checked sction now and my thought is should i meantion how the results were checked | Yes: one line in section 3 under Tested / How; the assembled top of section 3 |
@@ -24747,6 +24748,20 @@ Fig. 6 (time per page) is not one of the three; it is the midterm's time-per-pag
 **What Claude did:** no project files changed apart from this log. Advised on mentioning the 7 tests. Yes, briefly, inside the Checked line: say they are the midterm's planned tests (§5 Tests 1–7; checklist M11), which ties the poster to the plan, and optionally list what they cover in a few words. The details (input, expected, observed) go in the report (Table A1), not on the poster. Gave a short version and a version with the list. Noted, for honesty, that Test 4's by-eye part was done on the Nov 10 run (10/10), while the rerun's automated part passed.
 
 **Claude's answer (summary):** yes, in one line, with two versions.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 631 — 2026-12-08 17:34 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> no bu ti mean exclusively mention what those 7 test are
+
+**What Claude did:** no project files changed apart from this log. Joseph wants the 7 tests named explicitly. Listed the midterm's Tests 1–7 (§5; checklist M11) in plain words, each with what it checks and its final result, taken from the README's Testing table and the Nov 30 reports. Gave a poster-length list and a one-line compact version for tight space, and noted that the report covers them in Table A1.
+
+**Claude's answer (summary):** the 7 tests with results, and where they fit.
 
 **Questions Claude asked:** none.
 
