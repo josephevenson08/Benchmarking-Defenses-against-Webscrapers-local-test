@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J584 | 584 | and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research | Term map across the poster, main finding and research question; 4 mismatches fixed (visual fidelity, baseline vs undefended, caught vs trapped, "Protection") |
 | J583 | 583 | any way to make it less wordy? but keep the correctness | Section 1 cut to 998 characters (shorter than now) with every required element kept |
 | J582 | 581–582 | ok now section 1 (Problem and goal requirement; captured twice) | Critique (5 gaps) and revised section 1 tied to the midterm [5]; cut list if it overflows |
 | J580 | 580 | revamp the last sentence i dont like how it sayd it beats all three and then says only tarpit caught it | Ending split into "got the data" (100% against all four) and "caught" (honeypot never; tarpit only because robots.txt ignored) |
@@ -23700,6 +23701,26 @@ Wrote a revised section 1 (1,225 characters, against the current 1,037). "Why it
 **What Claude did:** no project files changed apart from this log. Condensed the revised section 1 from 1,225 to 998 characters (the current poster text is 1,037), keeping every required element: key terms, who, why, the goal with the midterm citation, and specific success criteria (16 pairs, 3 runs, the stops / reduces / no effect / caught verdicts, the cost measures). Kept [4] cited, since this is its only use on the poster. Avoided overclaiming: "it is unclear", not "no one knows".
 
 **Claude's answer (summary):** the shorter section 1 and what was cut versus kept.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 584 — 2026-12-08 16:00 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research
+
+**What Claude did:** no project files changed apart from this log. Checked how each key term is used across the poster's text (extracted from the final PPTX) against the main finding, section 1 and the midterm research question (checklist M1, E2). Found 4 mismatches:
+1. **Visual fidelity:** section 1's success list leaves out "how the page looks", the "visual fidelity" part of the research question, which Table 2's caption reports (SSIM ≥ 0.999).
+2. **Baseline vs undefended:** Fig. 4 says "baseline" (its column header, key and cells), while everywhere else says "undefended site".
+3. **Visitors:** "visitors wrongly caught" (section 1), "caught… no visitors" (Takeaway), "test visitors trapped" (Table 2) and "simulated visitors" (the Tested line and Table 2's caption) are mixed. Proposed rule: scrapers are *caught*, visitors are *trapped*, and "test visitors" everywhere after "20 simulated test visitors" in the Tested line.
+4. **"Protection":** Fig. 5's label (already covered in Turn 573).
+
+Gave the term map (term, meaning, where used) and the exact fixes, and updated section 1's success line (1,003 characters).
+
+**Claude's answer (summary):** the connected-terms map, the 4 fixes, the updated success line, and that the report should use the same terms.
 
 **Questions Claude asked:** none.
 
