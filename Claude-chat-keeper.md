@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J626 | 626 | should there be a section on how the results were checked? | No new section; move the Checked line into section 3 under Tested / How, expanded to say what each check means |
 | J625 | 625 | (pasted current sections 4 and 5, with references) | Section 4 done (fix line breaks); section 5 still old (5 changes); references all used and from his sources; AI-use note |
 | J624 | 623–624 | (next section; captured twice; if I did this again I'd use a more complex site that reflects modern webpages) | Section 4's Next line is now his idea; section 5 revised (linked limitation, midterm-change line, contradiction in the limitations fixed) |
 | J622 | 622 | simplify this section down | Section 4 cut to 127 words; dropped items noted (200× stays in the Fig. 6 caption) |
@@ -24661,6 +24662,20 @@ The recommendations became one line.
 - **AI-use line:** it still omits that Claude drafted much of the poster's wording. Per D165, Joseph discloses that in the README; Claude noted it once, given how much text was drafted today, and left the choice to him.
 
 **Claude's answer (summary):** section 4 is done apart from the line breaks; section 5 to paste, with its changes; the reference check; and the AI-use note.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 626 — 2026-12-08 17:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> should there be a section on how the results were checked?
+
+**What Claude did:** no project files changed apart from this log. Answered whether the poster needs a section on how the results were checked. Not a separate section: the professor's outline has five parts, and its "Results and evidence" part already asks "how you tested it". Recommended moving the existing "Checked" line from section 5 (Surprises and limits) into section 3, right under the Tested / How line, and making it say what each check means. The numbers come from results/: the clean rerun matched 18 of 19 combinations, the independent recount agreed 936/936, and Tests 1–7 passed (7/7). The report's section 3 already covers this.
+
+**Claude's answer (summary):** no new section; move and expand the Checked line, with replacement text; section 5 gets shorter.
 
 **Questions Claude asked:** none.
 
