@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J589 | 589 | ok sectiuon 2 (pasted the Fig. 1–3 captions, Table 1, the Fig. 3 text) | Critique: 6 fixes (Fig. 1 notice, Fig. 2 skills, Table 1 "Beaten by" and "catches", the defense order, Fig. 3 period and link to "stops") with replacement text |
 | J588 | 588 | any way to shorten this | Section 1 shortened (926 characters) with the same content and citations |
 | J587 | 587 | because we lowered the amount of metrics | Success line rebuilt on the three measures (D118), with Table 2's cost columns; page look stays in Table 2's caption |
 | J586 | 586 | ok so what should section 1 say | The final section 1 text (1,011 characters; fits) |
@@ -23801,6 +23802,74 @@ Gave the term map (term, meaning, where used) and the exact fixes, and updated s
 Phrases were trimmed, and nothing was changed in meaning.
 
 **Claude's answer (summary):** the shorter section 1 and the list of cuts.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 589 — 2026-12-08 16:08 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok sectiuon 2 
+>
+> fig 1 caption: Fig. 1  How one run works. Reused: Express, Playwright + Chromium, requests + Beautiful Soup, Ollama with Llama 3.2 3B, Lighthouse, axe-core, pixelmatch. Built for this project: the site and its 4 defenses, the request logger, the 4 scrapers, the scoring, the runners, the checks and the tests (some parts with AI help, see References).
+>
+>
+>
+>
+> fig 2 captiionFig. 2  (b)–(d) use a real browser; only (c) uses an LLM; only (d) waits. (a)–(c) follow every link, even hidden ones.
+>
+>
+> table 1 Defense
+> 	
+> What it does
+> 	
+> Targets
+> Shuffling
+> 	
+> scrambles the HTML order; CSS keeps the look
+> 	
+> on-screen order
+> Honeypot
+> 	
+> a link people can't see; a request to it flags a scraper
+> 	
+> skipping hidden links
+> Poisoning
+> 	
+> fake values first; real ones swapped in after 2 s
+> 	
+> waiting
+> Tarpit
+> 	
+> a slow maze of pages behind a robots.txt rule
+> 	
+> obeying robots.txt
+>
+>
+>
+>
+> fig 3 captionFig. 3  The shuffled product page p1 from the final runs: the same screen, a scrambled source
+>
+>
+> words under fig 3: In the source, "Name" is followed by "$89.99", the price, so scraper (a) reads $89.99 as the name. 
+> Result: 4 of 70 fields right.
+>
+> Labels and values are mixed in the HTML, and CSS puts each back in place, so the page looks the same (0% of pixels changed). 
+> From lecture (floats and document flow): CSS can draw a box away from its place in the document flow. I applied that idea with flexbox order, which I learned for this project.
+
+**What Claude did:** no project files changed apart from this log. Critiqued section 2 of the poster (Joseph pasted the Fig. 1, Fig. 2 and Fig. 3 captions, Table 1 as an image and text, and the words under Fig. 3) against the professor's outline (P4–P6, P11), the shared terms (E2) and the change map (B2). Checked the order of the defenses across the poster's text.
+- **Pass:** the approach heading; a labelled diagram and a worked example; the design decision ("Key decision: scramble the HTML, keep the page"); the course concept (floats and document flow); built vs. reused (Fig. 1's caption); and the Fig. 3 callout, which the reviewer praised.
+- **Fix:**
+  1. Fig. 1's caption doesn't say what to notice.
+  2. Fig. 2's caption doesn't tie (d) to Table 1's three skills.
+  3. Table 1's header "Targets" reads backwards (it lists the skill that *beats* each defense; the Takeaway says "beaten by").
+  4. Table 1 says "flags a scraper" where everything else says "caught".
+  5. The defense order differs: Table 1, Fig. 4 and Table 2 use shuffling, honeypot, poisoning, tarpit; the main finding, Fig. 5 and the Takeaway use shuffling, poisoning, honeypot, tarpit. Claude recommended the second order, which groups the defenses that stop scrapers before the ones that catch them.
+  6. Fig. 3's caption has no period; the callout could connect to "stops" and 5.7%.
+
+**Claude's answer (summary):** the verdict table and the replacement text for each element.
 
 **Questions Claude asked:** none.
 
