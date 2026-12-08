@@ -23777,7 +23777,7 @@ Gave the term map (term, meaning, where used) and the exact fixes, and updated s
 - runs caught, for the traps;
 - cost to visitors, with Table 2's four columns exactly: load time, reading order, time fake values are shown, test visitors trapped.
 
-"How the page looks" comes out of the success line, since it is not one of the three measures. It stays as the extra check in Table 2's caption ("Once loaded, the pages looked the same"), which still covers the research question's "visual fidelity". The new text is 1,029 characters, against the current 1,037.
+"How the page looks" comes out of the success line, since it is not one of the three measures. It stays as the extra check in Table 2's caption ("Once loaded, the pages looked the same"), which still covers the research question's "visual fidelity". The new text is 1,032 characters, against the current 1,037.
 
 **Claude's answer (summary):** the corrected section 1, and how each measure links to the D118 change, Figs. 4 and 5, and Table 2.
 
