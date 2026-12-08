@@ -1131,6 +1131,7 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J564 | 564 | (pasted the five-task table guideline) | Table 1 and the most-important-change paragraph |
 | J563 | 563 | ok lets go step by step give me the project ittle track and objective | Title, track and objective, from the poster |
 | J562 | 562 | (pasted section 1's guideline) all of this can be pased off the poster as well | Section 1 rewritten in the poster's wording (key terms, who and why, goal, success; Table 1 evidence from poster results); still 2 pages; .docx re-sent |
 | J561 | 561 | 2 page limit | Built a verified 2-page version (body 2 pages; references and appendix after); sent the .docx plus copy-paste and format settings |
@@ -23309,6 +23310,22 @@ Table 1's evidence now uses the poster's results (100% undefended, same look, po
 **What Claude did:** no project files changed apart from this log. Wrote the section 1 opening (title, track, objective) from the poster: its title and subtitle, "Blue Track (research)", and its "What is the Goal" line extended with the research question's two parts (which defense stops which scraper, and the cost to visitors).
 
 **Claude's answer (summary):** the three lines to paste. The midterm's project name is offered as an alternative title.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 564 — 2026-12-08 00:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> n a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why.
+
+**What Claude did:** no project files changed apart from this log. Wrote Table 1 (the five midterm tasks, with priority, status and evidence from the poster's results and the tests) and the most-important-change paragraph. That paragraph gives what changed, why (the instructor's scrum direction; (c) and (d) are the scrapers expected to beat the defenses) and the effect (poisoning and the tarpit built; (e) dropped as too slow on the CPU).
+
+**Claude's answer (summary):** the table and the paragraph to paste, and a reminder to check the task names against midterm §1.
 
 **Questions Claude asked:** none.
 
