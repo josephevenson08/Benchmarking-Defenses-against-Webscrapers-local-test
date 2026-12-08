@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J643 | 643 | (uploaded the fixed poster PDF and PPTX) | Fixes confirmed (banner, accuracy ×4, test visitors, period); ready to print; optional: tests heading, a missing space; files committed |
 | J642 | 642 | (uploaded the updated poster PDF and PPTX) | Valid; data and figure references right; 6 fixes left ("fields right" ×5, the banner opener, the tests heading, 0.020 s, "test visitors", the Fig. 3 period); files committed |
 | J641 | 640–641 | (what should the Tested / How / Checked lines say, and the Fig. 4 caption; captured twice) | Lines with corrected figure numbers; Checked without the tests; list heading; Fig. 4 caption |
 | J639 | 639 | (screenshot of the rebuilt section 3) | Works; fix the How line's figure numbers, move "7 tests passed" into the list heading, 0.020 s, optional bar labels |
@@ -25013,6 +25014,33 @@ The report keeps its full table.
 - **Committed:** this version as `poster/poster.pptx`, `.pdf` and the preview (60 dpi), after merging `main`, so the repository matches his current files. Opened a PR.
 
 **Claude's answer (summary):** what's correct, and the 6 remaining fixes with exact replacement text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It updates D165's files.
+
+### Turn 643 — 2026-12-08 17:53 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/b3d2593f-WebscrapervsDefensePoster_Evenson_Joseph.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/0c96ab66-WebscrapervsDefensePoster_Evenson_Joseph.pptx"
+
+**What Claude did:** checked Joseph's re-sent poster (PDF and PPTX; untrusted input, copied to the scratchpad).
+- **Validation:** `validate.py` passes.
+- **Text diff against Turn 642's version:** the changes are exactly the requested fixes:
+  - the banner opens "every defense has a scraper skill that beats it", with "answers correct" and "100% accuracy";
+  - section 1 says "accuracy" and "test visitors trapped";
+  - Fig. 1's box 4 says "Accuracy · Caught · Cost";
+  - Fig. 3's Result line says "answers correct", and its caption now ends with a period.
+- **Rendered check:** the layout is clean.
+- **Left (optional):**
+  - the tests heading still says "The 7 planned tests to check results:";
+  - box 4 is missing a space ("Accuracy· Caught");
+  - "0.02 s" can stay, since 0.0199 rounds to 0.02 and changing it needs a chart number format.
+- **No "fields right", "Protection", "scrambling" or "Fig. 6"** in the visible text.
+- **Committed:** this version as `poster/poster.pptx`, `.pdf` and the preview, after merging `main` (PR #85).
+
+**Claude's answer (summary):** the poster is ready to print; two optional nits; PR #85 to merge.
 
 **Questions Claude asked:** none.
 
