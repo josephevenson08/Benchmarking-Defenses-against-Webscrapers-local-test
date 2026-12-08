@@ -1131,6 +1131,7 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J562 | 562 | (pasted section 1's guideline) all of this can be pased off the poster as well | Section 1 rewritten in the poster's wording (key terms, who and why, goal, success; Table 1 evidence from poster results); still 2 pages; .docx re-sent |
 | J561 | 561 | 2 page limit | Built a verified 2-page version (body 2 pages; references and appendix after); sent the .docx plus copy-paste and format settings |
 | J560 | 560 | (re-pasted the report guidelines) | Checked his Word report: 9 pages; continued in Turn 561 |
 | J559 | 559 | (uploaded FinalReportWebTech.docx) im just posting this so i can download it on my desktop | Sent back as a downloadable file; not edited or committed |
@@ -23271,3 +23272,29 @@ The work continues in Turn 561 (Joseph added "2 page limit").
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision (D170's text trimmed to the 2-page limit).
+
+### Turn 562 — 2026-12-08 00:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why. 
+>
+>
+> all of this can be pased off the poster as well
+
+**What Claude did:** no project files changed apart from this log. Rewrote section 1 of the 2-page version in the poster's own wording:
+- Project and track, with the poster title;
+- Key terms;
+- Who and why, from the poster's "Who is this for" and "Why it matters";
+- Objective, from "What is the Goal";
+- Success, from "Success Criteria".
+
+Table 1's evidence now uses the poster's results (100% undefended, same look, poisoning 0% for (a)–(c), (c) 68% on shuffled, the tarpit caught all four), with the test numbers kept. The most important change is unchanged, since the poster does not cover it. The rebuilt .docx still fits: body 2 pages, 0.33 in spare on page 2, references on page 3. It was sent to Joseph.
+
+**Claude's answer (summary):** the poster-based section 1 as copy-paste, and the updated .docx.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text; section 1 aligned with the poster at Joseph's request).
