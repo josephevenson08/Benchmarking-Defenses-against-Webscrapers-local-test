@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J611 | 611 | wait is that right? | Yes, with two caveats ("simpler" = (a), (b); the tarpit catch needs robots.txt ignored); exact version given |
 | J610 | 610 | well d doesnt beat them all, it gets caught it just doesnt get stoped by the tarpit | Correct: option 2 was wrong; (d) is never stopped but the tarpit catches it; corrected caption |
 | J609 | 609 | so i want it simple but also just a short something to give the reader to takeaway from it | Simple Fig. 4 caption with a one-line takeaway (main finding wording) |
 | J608 | 608 | whats just a simple captioon for this figure | Short Fig. 4 caption (the key covers the colors): what the numbers are, row (d), the asterisk |
@@ -24307,3 +24308,27 @@ So "by their form" is only partly accurate. Brand and category are words, not fo
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision. It corrects Claude's own wording (E5).
+
+### Turn 611 — 2026-12-08 16:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> wait is that right?
+
+**What Claude did:** no project files changed apart from this log. Re-checked both Fig. 4 takeaways against `cells.csv`:
+- shuffling stops (a), (b) and reduces (c);
+- poisoning stops (a), (b), (c);
+- (d) is at 100% everywhere;
+- honeypot detection for (d) is 0; maze entry for (d) is 1.
+
+Both statements are true, with two precision gaps:
+1. "The simpler scrapers" means (a) and (b); for (c), shuffling only *reduces* (68.1%), while poisoning stops it.
+2. "Only the tarpit catches it" needs the robots.txt condition, as in the main finding.
+
+Gave the most precise version, which names the scrapers instead of saying "simpler".
+
+**Claude's answer (summary):** yes, with the two caveats and the exact version.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
