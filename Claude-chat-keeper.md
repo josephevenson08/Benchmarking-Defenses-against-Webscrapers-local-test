@@ -23718,7 +23718,7 @@ Wrote a revised section 1 (1,225 characters, against the current 1,037). "Why it
 3. **Visitors:** "visitors wrongly caught" (section 1), "caught… no visitors" (Takeaway), "test visitors trapped" (Table 2) and "simulated visitors" (the Tested line and Table 2's caption) are mixed. Proposed rule: scrapers are *caught*, visitors are *trapped*, and "test visitors" everywhere after "20 simulated test visitors" in the Tested line.
 4. **"Protection":** Fig. 5's label (already covered in Turn 573).
 
-Gave the term map (term, meaning, where used) and the exact fixes, and updated section 1's success line (1,003 characters).
+Gave the term map (term, meaning, where used) and the exact fixes, and updated section 1's success line (1,011 characters).
 
 **Claude's answer (summary):** the connected-terms map, the 4 fixes, the updated success line, and that the report should use the same terms.
 
