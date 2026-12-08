@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J592 | 592 | ok fig 2 now | Fig. 2 critiqued (boxes accurate); fixes: robots.txt default, "right after it loads", "HTML", caption tied to Table 1's skills |
 | J591 | 591 | (screenshots of section 2) we'll go one at a time | Fig. 1 critiqued: what to notice in the caption, box 4 shows the three measures, box 3 shows 3 runs; new text |
 | J590 | 590 | (pasted the approach outline) can we simply some of this down? | Section 2 simplified; one-line Solution statement added; mapped to each outline requirement |
 | J589 | 589 | ok sectiuon 2 (pasted the Fig. 1–3 captions, Table 1, the Fig. 3 text) | Critique: 6 fixes (Fig. 1 notice, Fig. 2 skills, Table 1 "Beaten by" and "catches", the defense order, Fig. 3 period and link to "stops") with replacement text |
@@ -23925,6 +23926,31 @@ A first draft came out longer (234 words vs 225, because of the added Solution l
 4. The red squiggle under "pixelmatch" is only Word's or PowerPoint's spell-check on a tool name; it won't print.
 
 **Claude's answer (summary):** the verdict, new text for boxes 3 and 4, and a shorter caption with what to notice. Fig. 2 comes next.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 592 — 2026-12-08 16:19 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok fig 2 now
+
+**What Claude did:** no project files changed apart from this log. Critiqued Fig. 2 (the four scraper boxes and the caption, from Joseph's screenshot). Checked each box against the code:
+- all four scrapers default to `--robots obey`;
+- (b) and (c) read right after the load event;
+- (c) reads the visible text of the main content;
+- (d) waits for 3 s of quiet (10 s limit), skips hidden elements and reads in CSS order.
+
+The boxes are accurate. Fixes for connection:
+1. No box or caption mentions robots.txt, the skill that beats the tarpit (Table 1). All four obey it by default and were set to ignore it for the tarpit runs.
+2. (b) and (c) don't say they read "right after it loads", which is why poisoning fools them (the "waiting" skill).
+3. "The page's code" in (a) and (b), where Fig. 3 and Table 1 say "HTML".
+4. The caption doesn't tie (d) to Table 1's skills.
+5. (b)'s "headless" explanation repeats what the box already says.
+
+**Claude's answer (summary):** the verdict, new box text for (a)–(c) ((d) unchanged), and a new caption.
 
 **Questions Claude asked:** none.
 
