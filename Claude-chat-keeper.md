@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J642 | 642 | (uploaded the updated poster PDF and PPTX) | Valid; data and figure references right; 6 fixes left ("fields right" ×5, the banner opener, the tests heading, 0.020 s, "test visitors", the Fig. 3 period); files committed |
 | J641 | 640–641 | (what should the Tested / How / Checked lines say, and the Fig. 4 caption; captured twice) | Lines with corrected figure numbers; Checked without the tests; list heading; Fig. 4 caption |
 | J639 | 639 | (screenshot of the rebuilt section 3) | Works; fix the How line's figure numbers, move "7 tests passed" into the list heading, 0.020 s, optional bar labels |
 | J638 | 638 | ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose | No: what's lost (accuracy numbers, verdict words, baseline column, cell values) and how the caption covers each (D172) |
@@ -24991,3 +24992,28 @@ The report keeps its full table.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 642 — 2026-12-08 17:48 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/e2adff22-WebscrapervsDefensePoster_Evenson_Joseph.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/15c2ea3a-WebscrapervsDefensePoster_Evenson_Joseph.pptx"
+
+**What Claude did:** checked Joseph's updated poster (PDF and PPTX; copied to the scratchpad as untrusted input).
+- **Validation:** `validate.py` passes; 48 × 36 in, one slide.
+- **Text and data:** extracted all the text and the chart data, and rendered the PDF. Chart data matches `results/`: bars 94.3 / 31.9 / 0 and 100s; seconds 0.014 / 0.02 / 3.04 / 5.03.
+- **Figure numbering and references:** consistent (Figs. 1–5, Tables 1–2; the How line now points to Fig. 4, Table 2 and Fig. 5). No "Protection", "scrambling" (apart from "scramble the HTML"), "simulated visitors" without "test", or "Fig. 6" remains in the visible text.
+- **Agreed changes still missing:**
+  1. "fields right" in 5 places: the main finding ×2, section 1's Success line, Fig. 1's box 4 and Fig. 3's Result line. It should be "accuracy" / "answers correct" (Turn 602).
+  2. The main finding still opens "no defense stopped every scraper", the wording Joseph worried about in Turn 619.
+  3. The tests list heading lacks "from my midterm plan (all passed) [5, 6]".
+  4. "0.02 s" should be "0.020 s".
+  5. Section 1's "visitors trapped" should be "test visitors trapped".
+  6. Optional: Fig. 3's caption still has no period.
+- **Committed:** this version as `poster/poster.pptx`, `.pdf` and the preview (60 dpi), after merging `main`, so the repository matches his current files. Opened a PR.
+
+**Claude's answer (summary):** what's correct, and the 6 remaining fixes with exact replacement text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It updates D165's files.
