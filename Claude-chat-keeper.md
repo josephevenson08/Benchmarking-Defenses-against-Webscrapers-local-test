@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J628 | 628 | ok now where is the checked sction now and my thought is should i meantion how the results were checked | Yes: one line in section 3 under Tested / How; the assembled top of section 3 |
 | J627 | 627 | ok lets get our section 5 done | Final section 5 (Checked line moved to section 3); about the same length as now; optional failed-test line |
 | J626 | 626 | should there be a section on how the results were checked? | No new section; move the Checked line into section 3 under Tested / How, expanded to say what each check means |
 | J625 | 625 | (pasted current sections 4 and 5, with references) | Section 4 done (fix line breaks); section 5 still old (5 changes); references all used and from his sources; AI-use note |
@@ -24697,6 +24698,20 @@ The recommendations became one line.
 The Checked line moves to section 3 (Turn 626). The body is about the same length as the current box (169 words, including the Checked line), so it should fit. The failed-test lesson is offered as an optional extra line, if space allows.
 
 **Claude's answer (summary):** the final section 5, its length, and the optional failed-test line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 628 — 2026-12-08 17:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now where is the checked sction now and my thought is should i meantion how the results were checked
+
+**What Claude did:** no project files changed apart from this log. Answered where the Checked line now goes: section 3, directly under the Tested / How line, before Fig. 4. Said yes, mention it: the outline's "Results and evidence" asks *how you tested it*, and the checks are what make the numbers trustworthy. Showed the top of section 3 in order (heading, Tested, How with the three measures named per Turn 602, Checked), and said what each check proves. In the report it is already in section 3.
+
+**Claude's answer (summary):** where it goes, why to keep it, and the assembled top of section 3.
 
 **Questions Claude asked:** none.
 
