@@ -1131,6 +1131,7 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J571 | 571 | (shared feedback on the poster: clear in 10 seconds, logical structure, Fig. 3 excellent, honest results; Fig. 5 "Protection (%)" confusing) | Fig. 5 fix (axis title "higher = better"), and a 2-line feedback sentence for section 4 |
 | J570 | 570 | and im putting this on the poster | Poster-length main finding (428 vs 423 characters), with bolding; re-export the poster and re-send it |
 | J569 | 569 | whats a better way to say this i think people will be confused | Main finding reworded around "hide the data" vs "catch the scraper"; three versions, one recommended |
 | J568 | 568 | what do you mean by no single degense stopped every scraper when tarpit did | Tarpit caught all four but stopped none (100% accuracy; only scrapers ignoring robots.txt enter); two clearer rewordings |
@@ -23436,3 +23437,37 @@ Table 1's evidence now uses the poster's results (100% undefended, same look, po
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 571 — 2026-12-08 15:28 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> this si the feedback i got from someone:
+>
+> The story is clear in 10 seconds
+> Your top banner does the heavy lifting: 4 defenses, 4 scrapers, 57 runs, 70 answers, plus the main finding in orange. A judge walking by gets the whole project without reading the small text.
+>
+> The structure is logical
+> 1 Problem → 2 Method → 3 Results → 4 Takeaway → 5 Surprises/Limits. That's exactly the order a reader wants.
+>
+> 3. Your key visual (Fig. 3) is excellent
+> Showing "What a visitor sees" vs "What scraper (a) reads" makes shuffling click instantly. The example — `"Name" is followed by "$89.99"` — is the best explanation on the whole poster.
+>
+> Results are honest, not oversold
+> You don't claim a winner. You show the tradeoff: shuffling/poisoning stop simple scrapers, honeypot catches link-followers, tarpit catches the adaptive one _but_ traps 15/20 visitors. That's mature science.
+>
+> Fig. 5 is a little confusing
+> Your bar chart says "Protection (%)" but for Honeypot, the (d) adaptive bar is 0%. That's correct, but a quick reader might think 0% = good. Add one line in the caption you already have: "Higher = better protection." You have that logic in the text, just make it explicit on the axis.
+> But that's what you can explain during the presentation
+
+**What Claude did:** no project files changed apart from this log. Read the feedback Joseph got and checked Fig. 5 in the committed poster: the value axis is titled "Protection (%)", the category axis "Defenses", and the caption defines protection without saying which way is better.
+
+**Claude's answer (summary):**
+- The praise matches the poster's design aims (the 10-second banner, the structure, Fig. 3, honest results).
+- The one fix is cheap: rename the axis to "Protection (%), higher = better"; optionally, add a caption sentence (0% means no protection against that scraper).
+- This counts as feedback for the report's feedback line, and Claude gave a 2-line sentence for section 4.
+- Joseph can still explain it at the presentation, but the axis change needs no extra space.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. The handout asks for feedback to be included in the report.
