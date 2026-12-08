@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J635 | 635 | get rid of the three measures sentence … and then mention the specific tests | Agreed; How line removed (its parts already in captions and section 1); new top of section 3 with the 7 tests listed |
 | J634 | 634 | id rather have the bar graph though than the table i think? can we get rid of figure 4 and then change the caption of fig 5 | Yes (D172): the graph becomes Fig. 4, with a caption linking data hidden and runs caught to accuracy and "stops"; renumbering and reference fixes |
 | J633 | 633 | does figure 4 and figure 5 play into each other or repeat information | They repeat: every Fig. 5 bar follows from a Fig. 4 cell; confirms removing Fig. 5 |
 | J632 | 632 | i dont have enough room for that, can i get rid of a figure? | Remove Fig. 5 (largest, now repeats Fig. 4, the reviewer found it confusing); renumber Fig. 6; fix references; use the space for the tests |
@@ -24836,3 +24837,22 @@ The main finding, section 1 and the How line all use "accuracy". So the bar grap
 **Questions Claude asked:** none.
 
 **Direction and fit:** D172 (Interprets).
+
+### Turn 635 — 2026-12-08 17:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> oh how about this, lets just get rid of the three measures sentence at the top and cause thats what the figures and tables are and then mention the specific tests
+
+**What Claude did:** no project files changed apart from this log. Joseph's plan: drop the "How, on three measures" line, since the figures and tables show the measures, and list the specific 7 tests instead. Agreed, and checked what the How line carried that would be lost:
+- **Measure definitions:** stay in section 1's Success line and the graph's and Table 2's captions.
+- **The trap-log and Lighthouse methods:** stay in the captions, which name LCP and the test visitors.
+- **The source of the numbers:** moved into the Tested line.
+
+Wrote the new top of section 3: Tested (with the source of the numbers), Checked (the rerun and the recount), and the numbered list of the midterm's 7 tests with plain-word checks, verified against the README's Testing table. Word counts are in the answer.
+
+**Claude's answer (summary):** the new block, what moved where, and the length.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
