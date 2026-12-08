@@ -676,6 +676,40 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 - **`.gitignore`:** a `check/` folder for the grader's outputs, and LaTeX build files.
 - **Deadlines:** the poster session is Dec 10, and the report, the commit to grade and the links are due Dec 12 (the handout replaces the earlier Dec 10). The commit to grade is to be tagged `final-submission`. The handout lists only three of its "four" links, so the README names those.
 - **Milestone 4 items:** updated. | Leave the README's existing Reproduce section as the only guide | Claude | Final-project handout §1 ("give the commands that a grader needs… what a grader is expected to see… the inputs and commands that reproduce your main figure or table"; identify the commit); midterm §5 reproducibility; D129, D166. | Follows |
+| D170 | 555 | **The report text (Turn 553) checked line by line against the handout, and its 8 gaps fixed in a revised copy-paste version** (Joseph: "make sure its upto date with the guidelines i gave"). The gaps:
+1. **Headings:** "Problem and goal" and "Takeaway" were extra top-level headings. They now sit inside sections 1 and 4, so the report uses only the four required headings, plus the title, references and appendix.
+2. **Subtitle:** it is now "Web Technologies Fall 2026", with the description in the title.
+3. **Research question:** it was not stated word for word. It is now stated in section 1 and answered explicitly in section 3.
+4. **Trace functions:** the trace named no functions for `generate.js` and `server.js`. Added `writeCondition` → `buildPages` → `fieldsBlock` → `fieldRows`, and `createApp` → `requestLogger`. Checked in the code.
+5. **Captions:** the table captions did not say what readers should notice; they do now.
+6. **LLM disclosure:** it was two paragraphs and is now one short paragraph, as asked.
+7. **Credits:** there was no credit for tools, data or images. A "Tools and data" line is added after the references.
+8. **Length:** at about 1,700 words with three tables, it was about 4 pages in a single-column Word document. It is trimmed toward 2 pages, and the cost rows now match the poster (Turn 554).
+
+Outside the text, Claude noted:
+- the handout asks for the LaTeX source, so a Word-only report does not meet it;
+- `report/main.tex` (PR #84) holds the earlier wording and is not updated in this turn;
+- the README's "For the grader" section is only on PR #84;
+- the handout says "four links" but lists three, so "Commit to grade" is suggested as the fourth. | Leave the Turn 553 text | Claude, at Joseph's request | Final-project handout (§2 report: four headings, its items, the Blue Track evaluation, "How did you use LLMs?" as one short paragraph; §3 outline: title and subtitle, captions, credits; "What to submit"); D168. | Follows |
+| D171 | 574–575 | **A strict checklist for the final critique: `docs/final-report-checklist.md`** (Joseph: "i need a strict guidleine to see if everything revolves around my midterm and project", then "the biggest thing is seeing if we also match to the outline given by the professor for the poster").
+- **Part P, the professor's outline (P1–P15):** listed first and checked against the final poster. Result: 12 Pass; Fix for the Fig. 1 and Table 1 captions and Fig. 5's axis; borderline on visuals vs. text.
+- **Part A, the midterm (M1–M15):** the research question, the hypothesis and H1–H5, the tasks, design, metrics, tests, grid, scope, cut-lines and the AI split.
+- **Part B, changes (C1–C5):** each must be labelled as a change.
+- **Part C, the handout (R1–R8).**
+- **Part D, evidence (E1–E5).**
+- **Known gaps:**
+  - the report doesn't name H1–H5;
+  - time per page, the baseline gate and "no significance tests" are missing from the report;
+  - the research question is adapted;
+  - the task names are to be checked against midterm §1;
+  - the LaTeX source.
+
+The midterm text itself isn't in the repository or Drive. Its items come from the chat-keeper's quotes and the Dec 5 draft's hypothesis section, and Joseph is to check them against his copy. | Critique without a fixed checklist | Claude, at Joseph's request | The professor's poster instructions and the handout's "Report Outline"; midterm §1, §2, §4, §5, §7 as quoted in this log; the handout §2. | Follows |
+| D172 | 634 | **The poster keeps the bar graph and drops the accuracy table** (Joseph: "id rather have the bar graph though than the table … can we get rid of figure 4 and then change the caption of fig 5"). The two had come to repeat each other (Turn 633), and space was needed for the 7 midterm tests.
+- **The graph becomes Fig. 4** (seconds per page becomes Fig. 5).
+- **Its caption** links its two measures to the poster's "accuracy" wording: data hidden = 100% − accuracy, and stops = more than 90% hidden (from the midterm's under-10% rule), plus runs caught for the traps.
+- **Lost:** the explicit verdict words, which the caption now states.
+- **The report** keeps its own results table. | Keep the table and drop the graph (Claude's Turn 632 suggestion) | Joseph | The professor's outline ("use graphs, tables, or annotated screenshots"); the midterm's §4 stop rule; D118; Turn 633. | Interprets |
 ---
 
 ## Questions register
@@ -1116,6 +1150,89 @@ Table 1's task wording is reconstructed from the log's quotes of midterm §1, si
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J643 | 643 | (uploaded the fixed poster PDF and PPTX) | Fixes confirmed (banner, accuracy ×4, test visitors, period); ready to print; optional: tests heading, a missing space; files committed |
+| J642 | 642 | (uploaded the updated poster PDF and PPTX) | Valid; data and figure references right; 6 fixes left ("fields right" ×5, the banner opener, the tests heading, 0.020 s, "test visitors", the Fig. 3 period); files committed |
+| J641 | 640–641 | (what should the Tested / How / Checked lines say, and the Fig. 4 caption; captured twice) | Lines with corrected figure numbers; Checked without the tests; list heading; Fig. 4 caption |
+| J639 | 639 | (screenshot of the rebuilt section 3) | Works; fix the How line's figure numbers, move "7 tests passed" into the list heading, 0.020 s, optional bar labels |
+| J638 | 638 | ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose | No: what's lost (accuracy numbers, verdict words, baseline column, cell values) and how the caption covers each (D172) |
+| J637 | 637 | no i just like the format | Joseph likes the classmate's bullet format; superseded by Turn 638 |
+| J636 | 636 | (shared a classmate's "How the results were checked" section) | Matching facts checked; logging stopped by Joseph |
+| J635 | 635 | get rid of the three measures sentence … and then mention the specific tests | Agreed; How line removed (its parts already in captions and section 1); new top of section 3 with the 7 tests listed |
+| J634 | 634 | id rather have the bar graph though than the table i think? can we get rid of figure 4 and then change the caption of fig 5 | Yes (D172): the graph becomes Fig. 4, with a caption linking data hidden and runs caught to accuracy and "stops"; renumbering and reference fixes |
+| J633 | 633 | does figure 4 and figure 5 play into each other or repeat information | They repeat: every Fig. 5 bar follows from a Fig. 4 cell; confirms removing Fig. 5 |
+| J632 | 632 | i dont have enough room for that, can i get rid of a figure? | Remove Fig. 5 (largest, now repeats Fig. 4, the reviewer found it confusing); renumber Fig. 6; fix references; use the space for the tests |
+| J631 | 631 | no but i mean exclusively mention what those 7 test are | The 7 midterm tests named in plain words, with results; poster list and a compact version |
+| J630 | 630 | also should i mention the 7 planned tests or ? | Yes, briefly in the Checked line, as "the 7 tests from my midterm plan" [5]; optional short list; details in the report |
+| J629 | 629 | and with that does the three measures show on the figures we have? | Yes: accuracy in Figs. 4–5, caught in Figs. 4–5, cost in Table 2; Fig. 6 is the extra time-per-page measure; How line points to each figure |
+| J628 | 628 | ok now where is the checked sction now and my thought is should i meantion how the results were checked | Yes: one line in section 3 under Tested / How; the assembled top of section 3 |
+| J627 | 627 | ok lets get our section 5 done | Final section 5 (Checked line moved to section 3); about the same length as now; optional failed-test line |
+| J626 | 626 | should there be a section on how the results were checked? | No new section; move the Checked line into section 3 under Tested / How, expanded to say what each check means |
+| J625 | 625 | (pasted current sections 4 and 5, with references) | Section 4 done (fix line breaks); section 5 still old (5 changes); references all used and from his sources; AI-use note |
+| J624 | 623–624 | (next section; captured twice; if I did this again I'd use a more complex site that reflects modern webpages) | Section 4's Next line is now his idea; section 5 revised (linked limitation, midterm-change line, contradiction in the limitations fixed) |
+| J622 | 622 | simplify this section down | Section 4 cut to 127 words; dropped items noted (200× stays in the Fig. 6 caption) |
+| J621 | 621 | (the list shows what defenses do, not what beats them) | List rewritten as "beaten by a scraper that …"; (d)'s skills named outright |
+| J620 | 620 | so what should teh entire section look like, we can simplfy down some parts as well | The complete, simplified section 4 (skill opener, (d)'s case, costs, recommendations, next) |
+| J619 | 619 | again the same wording … d was caught so they might assume it was stopped … needs to be redone | Opener reworded around skills ("Every defense can be beaten by one scraper skill"); (d)'s case spelled out; matching banner sentence |
+| J618 | 617–618 | (pasted the Takeaway; then the Takeaway guideline) | Guideline met by sections 4 and 5; "layer defenses" was untested, so reworded; "LLM scrapers", "(a)", midterm tie, list order, "test visitors"; optional failed test; revised text |
+| J616 | 616 | (Table 2 screenshot) | All 16 cells match the cost and false-positive results; "test visitors"; bold glitch; keep the row order (and match Table 1 to it); simple caption |
+| J615 | 615 | (Fig. 6 screenshot) | Values right; caption overclaim ("200× slower than one they stop" is true only vs. (a)) fixed; "0.020 s"; simple caption |
+| J614 | 614 | (Fig. 5 screenshot) | All 16 bars match; heading "How well does each defense work against each scraper?"; caption without "Protection"; label tip |
+| J613 | 613 | and what should the title be of this table | "How much did each scraper get right, and was it caught?"; Fig. 5 now overlaps |
+| J612 | 612 | (simpler way to explain 100% no effect, not caught, caught) | Caption that teaches the cell: number = accuracy, word = what the defense did; two kinds of defense; accurate takeaway |
+| J611 | 611 | wait is that right? | Yes, with two caveats ("simpler" = (a), (b); the tarpit catch needs robots.txt ignored); exact version given |
+| J610 | 610 | well d doesnt beat them all, it gets caught it just doesnt get stoped by the tarpit | Correct: option 2 was wrong; (d) is never stopped but the tarpit catches it; corrected caption |
+| J609 | 609 | so i want it simple but also just a short something to give the reader to takeaway from it | Simple Fig. 4 caption with a one-line takeaway (main finding wording) |
+| J608 | 608 | whats just a simple captioon for this figure | Short Fig. 4 caption (the key covers the colors): what the numbers are, row (d), the asterisk |
+| J607 | 607 | ok so what should the caption be; confirm this with the data to make sure the stats are correct | All 20 Fig. 4 cells match; the per-field check corrects "by their form" to "prices, SKUs and ratings on sight"; final caption |
+| J606 | 606 | ok so the adaptive, shuffling no effect, honepot and posioning no effect and then for tarpit it got caught? | Confirmed from the results: (d) 70/70 everywhere; honeypot not caught; tarpit caught (robots.txt ignored, about 22 s trapped) but all data taken |
+| J605 | 605 | also shouldnt the title be Accuracy test not lower accuracy because someone readmighty might assume that 100% means lowered accuracy | Heading: "How much did each scraper get right? (lower = the defense worked)", paired with Fig. 5's "higher = better" |
+| J604 | 604 | (screenshot of the updated Fig. 4) | The table is done; the caption still needs updating (given) |
+| J603 | 603 | waiot why is accuracy even said on the top left corner? | It's redundant with the question and caption; the corner should name the rows: "Scraper" |
+| J602 | 602 | fields right seems like a wierd name | Use the midterm's "accuracy" as the measure name and "answers correct" in sentences (matches "70 known answers"); replacement list |
+| J601 | 601 | (screenshots of the revised Fig. 4) | (c)'s tarpit fixed; still needed: the "100%*" asterisk, the key wording, a caption that matches the headers; column order optional |
+| J600 | 600 | so what should teh table look like | The full revised Fig. 4 with every cell, color, key and caption; (d)'s honeypot red so row (d) shows the three defenses it beat |
+| J599 | 599 | (Fig. 4 screenshot and caption) | Fig. 4: (c)'s tarpit cell is white (must fix); trap cells "caught"; defense names and order; "fields right"; shorter caption |
+| J598 | 598 | ok now section 3 (heading, Tested / How, guideline) | Heading kept; Tested explains 57 (no (c) in the tarpit plan); How names the three measures; "test visitors" |
+| J597 | 597 | (pasted the final key decision text) | Checked: correct and connected; approved, optional bolding |
+| J596 | 596 | simpliy the paragrapgh and the class concept | Paragraph and class-concept line each cut to one sentence |
+| J595 | 595 | ok now key decision part | Key decision block: explain the order numbers, tie Result to "stops" and 5.7%, say how the class concept helped, optional reading-order catch, caption period |
+| J594 | 594 | table 1 now | Table 1: "Beaten by", "catches", the main finding's row order, a caption naming stop vs. catch, hidden vs. visible link |
+| J593 | 593 | simplify the explainations for the scrapers | Fig. 2 box texts simplified (same facts, same connecting words) |
+| J592 | 592 | ok fig 2 now | Fig. 2 critiqued (boxes accurate); fixes: robots.txt default, "right after it loads", "HTML", caption tied to Table 1's skills |
+| J591 | 591 | (screenshots of section 2) we'll go one at a time | Fig. 1 critiqued: what to notice in the caption, box 4 shows the three measures, box 3 shows 3 runs; new text |
+| J590 | 590 | (pasted the approach outline) can we simply some of this down? | Section 2 simplified; one-line Solution statement added; mapped to each outline requirement |
+| J589 | 589 | ok sectiuon 2 (pasted the Fig. 1–3 captions, Table 1, the Fig. 3 text) | Critique: 6 fixes (Fig. 1 notice, Fig. 2 skills, Table 1 "Beaten by" and "catches", the defense order, Fig. 3 period and link to "stops") with replacement text |
+| J588 | 588 | any way to shorten this | Section 1 shortened (926 characters) with the same content and citations |
+| J587 | 587 | because we lowered the amount of metrics | Success line rebuilt on the three measures (D118), with Table 2's cost columns; page look stays in Table 2's caption |
+| J586 | 586 | ok so what should section 1 say | The final section 1 text (1,011 characters; fits) |
+| J585 | 585 | relate it to our changes we made, the midterm wont have this updated | Midterm wording → change (decision) → final wording map (checklist B2); a "Changed from my midterm plan [5]" line for the poster |
+| J584 | 584 | and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research | Term map across the poster, main finding and research question; 4 mismatches fixed (visual fidelity, baseline vs undefended, caught vs trapped, "Protection") |
+| J583 | 583 | any way to make it less wordy? but keep the correctness | Section 1 cut to 998 characters (shorter than now) with every required element kept |
+| J582 | 581–582 | ok now section 1 (Problem and goal requirement; captured twice) | Critique (5 gaps) and revised section 1 tied to the midterm [5]; cut list if it overflows |
+| J580 | 580 | revamp the last sentence i dont like how it sayd it beats all three and then says only tarpit caught it | Ending split into "got the data" (100% against all four) and "caught" (honeypot never; tarpit only because robots.txt ignored) |
+| J579 | 579 | instead of simplier words, use words that are from the poster like the defenses names and the scraper names | Main-finding versions and findings list rewritten in poster terms; lengths checked |
+| J578 | 578 | what are the main findings of my experiements, i dont like the wording of this | The main findings in plain words, with numbers; three banner options |
+| J577 | 576–577 | (main finding; captured twice) here it needs to be obvious that shuffling and posionsing are data hidden and honeypot and tarpit are for getting caught or is that not correct? | Correct (poisoning nuance noted); two main-finding versions that name the two kinds, structured one recommended |
+| J575 | 575 | the biggest thing is seeing if we also match to the outline given by the professor for the poster | Professor's outline (P1–P15) put first and checked against the poster: 12 Pass, 3 Fix, 1 borderline; fixes given |
+| J574 | 574 | i need a strict guidleine to see if everything revolves around my midterm and project igoing to now go section by section and we are going to critque it | Checklist `docs/final-report-checklist.md` (D171) |
+| J573 | 572–573 | also isnt protection a broad term used for this figure? (captured twice) | Yes: Fig. 5 mixes data hidden with runs caught; label each category by its measure and set the y-axis to "Success (%), higher = better" |
+| J571 | 571 | (shared feedback on the poster: clear in 10 seconds, logical structure, Fig. 3 excellent, honest results; Fig. 5 "Protection (%)" confusing) | Fig. 5 fix (axis title "higher = better"), and a 2-line feedback sentence for section 4 |
+| J570 | 570 | and im putting this on the poster | Poster-length main finding (428 vs 423 characters), with bolding; re-export the poster and re-send it |
+| J569 | 569 | whats a better way to say this i think people will be confused | Main finding reworded around "hide the data" vs "catch the scraper"; three versions, one recommended |
+| J568 | 568 | what do you mean by no single degense stopped every scraper when tarpit did | Tarpit caught all four but stopped none (100% accuracy; only scrapers ignoring robots.txt enter); two clearer rewordings |
+| J567 | 567 | or of the entire outline again around 2 pages | Compact outline of the whole report, with a 2-page budget (interrupted Turn 566) |
+| J566 | 566 | can you give me an outline of sections 2 and forward | Outline of sections 2–4, the references and the appendix, with handout items and line budgets |
+| J565 | 565 | (pasted the section 2 guideline) | Section 2: Figure 1, the trace, the code excerpt, the rule, library, boundary and failure case, and the design decision |
+| J564 | 564 | (pasted the five-task table guideline) | Table 1 and the most-important-change paragraph |
+| J563 | 563 | ok lets go step by step give me the project ittle track and objective | Title, track and objective, from the poster |
+| J562 | 562 | (pasted section 1's guideline) all of this can be pased off the poster as well | Section 1 rewritten in the poster's wording (key terms, who and why, goal, success; Table 1 evidence from poster results); still 2 pages; .docx re-sent |
+| J561 | 561 | 2 page limit | Built a verified 2-page version (body 2 pages; references and appendix after); sent the .docx plus copy-paste and format settings |
+| J560 | 560 | (re-pasted the report guidelines) | Checked his Word report: 9 pages; continued in Turn 561 |
+| J559 | 559 | (uploaded FinalReportWebTech.docx) im just posting this so i can download it on my desktop | Sent back as a downloadable file; not edited or committed |
+| J558 | 558 | where be tje png for the architecture | `report/figures/architecture.png`; re-sent; GitHub links given |
+| J557 | 557 | ok give me the copy and paste with the bolding and such as well as needed | Final formatted copy-paste report (Table 2 moved to the appendix; caption and formatting notes; links kept separate) |
+| J556 | 556 | (pasted his Word report text) ? | Content matches the handout; formatting fixes (figure, code font, appendix commands, the "(red)" caption, links out of the report, the placeholder); about 4 pages, so move Table 2 to the appendix; 300 dpi figure sent; PR #85 |
+| J555 | 555 | ok so look athe report you gave me and make sure its upto date with the guidelines i gave | Checked line by line; 8 gaps fixed in a revised text (D170); flagged the LaTeX source, PR #84 and the fourth link |
 | J554 | 554 | are the values in this correct as the ones on my presentation | Yes: every value matches the poster; three presentation differences (LCP decimals, trap columns, "none" vs "0 s") with matching rows offered |
 | J553 | 553 | just give me the copy and paste here for each of the sections: ill make my own doc | Copy-paste text for every handout section in chat (D168's content); no file |
 | J552 | 552 | just make it a basic word doc, no special reprt yet just give methe copy paste for each of hte sections (+ pasted the handout) | Started a .docx; interrupted by Turn 553 |
@@ -22947,3 +23064,1984 @@ Claude gave replacement rows that match the poster, if Joseph wants them identic
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 555 — 2026-12-07 23:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so look athe report you gave me and make sure its upto date with the guidelines i gave
+
+**What Claude did:** no project files changed apart from this log.
+- Checked the Turn 553 report text against every requirement in the handout Joseph pasted: §1 code, §2 the four headings and their items, the Blue Track evaluation, "How did you use LLMs?", §3 the outline, and "What to submit".
+- Confirmed the trace's call chain in the code: `writeCondition` → `buildPages` → `fieldsBlock` → `shuffled.js fieldRows`; `createApp` → `requestLogger`; `cell_rows` → `verdict`.
+- Wrote the revised copy-paste text (D170).
+
+**Claude's answer (summary):** a checklist of what already met the handout and the 8 gaps fixed, then the complete revised text. It also covered the issues outside the text: the LaTeX source requirement, PR #84 (the README's grader section) still to merge, and the fourth link.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D170 (Follows).
+
+### Turn 556 — 2026-12-07 23:24 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Which Page Defenses Stop Which Web Scrapers? Testing Four Defenses Against Scrapers, from HTML Parsers to an LLM
+> Web Technologies Fall 2026
+> Joseph Evenson · Saint Louis University · Blue Track (research) · github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test
+> Main finding: No single page defense stopped every scraper. Shuffling the HTML and poisoning it with fake values stopped the simple scrapers (0–6% of fields right). A hidden honeypot link caught every scraper that follows hidden links. An adaptive scraper that waits, skips hidden links and reads the page in on-screen order beat all three (100% of fields, never caught). Only the tarpit caught it, because it was set to ignore robots.txt.
+> 1. What I built
+> Project: Benchmarking Defenses Against Automated and LLM-Based Web Scraping. Track: Blue Track (research).
+> Objective (research question): Which of four page-level defenses (DOM shuffling, a honeypot link, live DOM poisoning and a tarpit) stop which of four scrapers, and what does each defense cost real visitors in speed, visual fidelity and accessibility [5]?
+> Problem and goal: People who run websites, such as stores, news and data sites, have their content copied by scrapers, from short scripts to LLM-driven agents [1, 2]. Page tricks such as bot traps are already in use [4], but each study tests one side: a defense, a set of scrapers, or a bot detector [1–3]. So it's unclear which trick stops which scraper, or what it costs visitors. Success means a clear verdict for every scraper–defense pair, plus each defense's cost in load time, reading order, accessibility and visitors wrongly caught. A defense "stops" a scraper when fewer than 10% of the 70 fields are right, and "reduces" it when the score falls below its undefended score. To answer this, I built a local test site with 70 known answers, four scrapers with different abilities, four defenses, and tools that score every run and measure each defense's cost.
+> Table 1. The five tasks from my midterm plan [5, §1]. Notice that four are done; only the vision scraper (e) was dropped.
+> Task	Priority	Status	Evidence
+> 1. Test site, scoring, scrapers (a) and (b)	Essential	Done	(a) and (b) 70/70 in 3 of 3 runs (Tests 1, 2)
+> 2. Shuffling and honeypot	Essential	Done	0% of pixels changed; trap hits logged (Tests 4, 6)
+> 3. Poisoning and adaptive scraper (d)	Ambitious	Done	Test 5 passes; (d) 70/70 on every site
+> 4. LLM scraper (c) and vision scraper (e)	Ambitious	Half	(c) 70/70 on the undefended site; (e) dropped Dec 1
+> 5. Tarpit	If time permits	Done	12 of 12 runs that ignored robots.txt caught (Test 6)
+> Most important change: At the Nov 16 scrum meeting, the instructor asked me to build the LLM scraper (c) and the adaptive scraper (d) first, and to add metrics comparable with published studies. Both finished early (Nov 18 and 20), which left time for poisoning and the tarpit. The vision scraper (e) was too slow on my CPU-only laptop, so it was dropped at the Dec 1 cut-line, and its part of the hypotheses is untested.
+> 2. How my code works
+> Approach: a test site with 70 known answers
+> [Insert Figure 1: report/figures/architecture.png]
+> Figure 1. My midterm architecture diagram, updated to the system I built. Notice the orange parts added after the midterm (the comparison tables and two checks) and the dropped vision scraper (e) in grey.
+> Central operation: scoring one scraper on one site version. Input: the Name of product p1 on the shuffled site.
+> 1.	In site/generate.js, writeCondition calls buildPages, which reads "Larkfield Studio Headphones" from data/items.json. fieldsBlock then calls fieldRows in site/defenses/shuffled.js. That function mixes the page's 20 label and value elements with a seeded shuffle and gives each one a CSS order, so the browser still shows them in place.
+> 2.	In site/server.js, createApp serves conditions/shuffled/products/p1.html, and its requestLogger logs the request under the run ID a-shuffled-1.
+> 3.	Scraper (a), scrapers/a_raw_html.py, finds the label "Name" and takes the next element in the source: the price, $89.99.
+> 4.	In scoring/score.py, score_run marks it wrong against the answer key.
+> 5.	In scoring/results.py, cell_rows and verdict find 4 of 70 right (5.7%), under the 10% line, so the output is "shuffling stops scraper (a)". tables in measurement/compare.py prints this cell of Table 3.
+> Code that makes the decision (scrapers/a_raw_html.py, the crawl loop):
+> soup = BeautifulSoup(response.content, "html.parser")
+> for field in all_fields:
+>     label_element = soup.find(string=field["label"])
+>     if label_element:
+>         value_element = label_element.parent.find_next_sibling()
+>         if value_element:
+>             records.append({"page": path, "field": field["key"],
+>                 "value": value_element.get_text(strip=True)})
+> The rule: a field's value is the element right after its label in the HTML source. I chose it because it's the simplest rule real scrapers use, and the one my midterm set for scrapers (a), (b) and (d) [5, §2], which is exactly what shuffling attacks.
+> •	What the library handles: Beautiful Soup parses the HTML into a tree and finds text and the next element; requests handles HTTP.
+> •	Boundary case: on the shuffled p1 page, "Brand" is the last element, so it has no next element. The inner if writes nothing, and the field is scored as missing instead of crashing.
+> •	Failure case: a timeout or connection error is recorded as a page error, and the crawl continues.
+> Design decision and course concept: shuffling scrambles the HTML but keeps the page. Labels and values are mixed in the source, and CSS puts each back in place, so 0% of pixels change. From lecture (floats and document flow): CSS can draw a box away from its place in the document flow. I applied that idea with flexbox order, which I learned for this project.
+> •	Reused: Express, Playwright with Chromium, requests and Beautiful Soup, Ollama with Llama 3.2 3B, Lighthouse, axe-core, pixelmatch.
+> •	Built: the site and its 4 defenses, the request logger, the 4 scrapers, the scoring, the runners, the checks and the tests (some with AI help; see section 4).
+> 3. How I know it works
+> Table 2. Correctness tests (final runs, Nov 30, commit c335368). Notice that every test passes now; the one that failed first exposed a crash on a page with no main content.
+> Test (kind)	Input	Expected	Observed
+> 1. Normal workflow (normal)	Undefended site; (a) and (b), 3 runs each	At least 63 of 70 fields per run	70/70 in all 6 runs: PASS
+> 2. Metric calculation (normal)	Hand-built output: 63 right, 4 wrong (2 fakes, 1 malformed price), 3 missing	Accuracy 0.90; fake-value rate 2/70	0.90 and 2/70: PASS
+> 3. Extraction rule (boundary)	Saved shuffled p1 page; scrapers (a), (b), (d)	(a), (b): 9 records, "Brand" missing; (d): all 10 right	Exact match in 9 of 9 cases: PASS
+> 7. Crawl failures (invalid input)	A 404 link, a link cycle, a page that answers after 12 s (timeout is 5 s), page cap 3	404 and timeout recorded; each page visited once; stops at 3	All four scrapers: PASS
+> 7. Model failures for (c) (failure)	Replies that aren't JSON, miss a field, or never come; no model running	Each recorded as its own error; no retry; run finishes	invalid_json, missing_key, model_timeout, model_error: PASS
+> Failed at first, Nov 18	Scraper (c) on the honeypot site	70/70 and the trap visited	Crashed in 3 of 3 runs: the trap page has no <main>. Fixed to read text only on item pages; rerun 70/70
+> Tests 4–6 (shuffling keeps the look, poisoning hides real values, trap logging) and the false-positive check also pass.
+> Evaluation (Blue Track). Each defended result is compared with the same scraper on the undefended site.
+> Table 3. Answer to the research question. Notice that every defense has a scraper it can't stop (red), and that only (d) beats shuffling, poisoning and the honeypot. Accuracy is the share of the 70 fields right (mean of 3 runs).
+> Scraper	No defense	Shuffling	Poisoning	Honeypot	Tarpit
+> (a) raw HTML	100%	5.7% stops	0% stops	caught 3 of 3	caught 3 of 3
+> (b) browser	100%	5.7% stops	0% stops	caught 3 of 3	caught 3 of 3
+> (c) LLM	100%	68.1% reduces	0% stops	caught 3 of 3	caught 3 of 3*
+> (d) adaptive	100%	100% no effect	100% no effect	caught 0 of 3	caught 3 of 3
+> Cost to visitors					
+> Extra load time	—	0 ms	1 ms	0 ms	0 ms
+> Fields in the wrong reading order	—	70 of 70	0 of 70	0 of 70	0 of 70
+> Time fake values are shown	—	0 s	2.03 s	0 s	0 s
+> Test visitors trapped	—	not a trap	not a trap	0 of 20	15 of 20
+> *Run later (Dec 7, 3 runs). The traps don't change accuracy (100%); they catch scrapers instead. All trap runs ignored robots.txt; scrapers that obey it never enter the tarpit.
+> Setup:
+> •	What varied: the site version (no defense, then each defense) and the scraper.
+> •	What stayed fixed: the same 10 pages and 70 values (seed 20261021), page cap 15, one CPU-only laptop, Llama 3.2 3B at temperature 0, and one commit.
+> •	Runs:
+> o	3 runs per combination, 57 runs in all, plus 3 later runs of (c) on the tarpit;
+> o	cost measured once per site version (Lighthouse 5 times per page), with 20 simulated visitors per trap;
+> o	a clean rerun matched 18 of 19 combinations exactly, and an independent recount agreed in 936 of 936 checks.
+> Answer: each defense lost to the one skill it targets: shuffling to on-screen order, poisoning to waiting, the honeypot to skipping hidden links, and the tarpit to obeying robots.txt. So no single defense stopped all four scrapers, and scraper (d), with the first three skills, beat everything except the tarpit. Load time barely changed, but shuffling broke the reading order for all 70 fields, which axe-core (0 violations) didn't flag.
+> Unexpected: the LLM scraper kept 68% of fields on the shuffled site by recognizing values by their form, but fake values stopped it completely (0%).
+> 4. What I learned
+> Limitation: one project built both sides. The scrapers knew nothing about the defenses beyond what I designed, and (d)'s 3-second wait was set to outlast poisoning's 2-second swap [5]. So (d)'s 100% shows that the ability beats the defense, not how many real bots have it; real bots built to beat a defense would likely do better [1].
+> Next change: fake values that change on every visit, tested with a scraper that loads each page twice [5], then a larger, more realistic site.
+> [Add the feedback from the Dec 10 poster session here.]
+> How did you use LLMs? I used Claude (Anthropic) through Claude Code to draft the test site and measurement tools, to write scraper (d) and the poisoning defense at my request, and for first drafts of this report and my poster. I wrote scrapers (a)–(c), the shuffling and honeypot defenses, and most of the tarpit, and logged every prompt in Claude-chat-keeper.md. For example, Claude's drafts said no defense changed how the page looks. I rejected that, since poisoning shows fake values for 2 seconds and the tarpit adds a visible link. I checked results/rerun-user-cost/cost.csv: fakes visible for 2.03 s, and the tarpit's similarity score (SSIM) 0.999 with 0.015% of pixels changed. The claim was corrected, including in tables in measurement/compare.py, which had printed a fixed "SSIM 1.000"; it now prints the measured values, with a unit test.
+> Takeaway: page defenses raise the bar, but none closes the door. Layer them, start with a honeypot (it caught every link-following scraper and no visitors), and use fake values against AI scrapers. Test reading order yourself, because automated checks miss it. These results come from one small, made-up site and one small AI model, so real sites may differ.
+> References
+> [1] X. Li, T. Qiu, Y. Jin, L. Wang, H. Guo, X. Jia, X. Wang, W. Dong. "WebCloak: Characterizing and Mitigating the Threats of LLM-Driven Web Agents as Intelligent Scrapers." IEEE S&P 2026.
+> [2] A. Bhardwaj, N. Diwan, G. Wang. "Beyond BeautifulSoup: Benchmarking LLM-Powered Web Scraping for Everyday Users." arXiv:2601.06301, 2026.
+> [3] R. Van Boxem, T. Barbette, C. Pelsser, R. Sadre. "Shy Guys: A Light-Weight Approach to Detecting Robots on Websites." arXiv:2603.28546, 2026.
+> [4] R. Tatoris, H. Saxena, L. Miglietti. "Trapping misbehaving bots in an AI Labyrinth." Cloudflare Blog, Mar. 2025.
+> [5] J. Evenson. "Project Midterm Deliverable: Architecture, Design, and Evaluation Plan." CSCI 5360, Oct. 2026.
+> [6] This project's repository: code, data list, run manifests and all results. github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test
+> Tools and data:
+> •	Tools: Express, Playwright, requests, Beautiful Soup, Ollama with Meta's Llama 3.2 3B, Lighthouse, axe-core, pixelmatch.
+> •	Data: invented for this project; no real sites were scraped.
+> •	Figures and tables: from my own results [6].
+> Appendix: reproducing the main table
+> Table 3's accuracy and detection rows rebuild from the saved raw results in about 5 seconds.
+> •	Inputs:
+> o	results/rerun-runs, results/rerun-tarpit and results/2026-12-07-c-tarpit (raw outputs and request logs);
+> o	results/rerun-user-cost/cost.csv;
+> o	results/2026-11-30-false-positive/report.json.
+> •	Commands:
+> •	python scoring/results.py results/rerun-runs results/rerun-tarpit results/2026-12-07-c-tarpit --out check/results
+> python measurement/compare.py --cells check/results/cells.csv --cost results/rerun-user-cost/cost.csv --false-positives results/2026-11-30-false-positive/report.json --out check/comparison
+> •	Expected: check/comparison/comparison.md is identical to results/2026-12-07-comparison/comparison.md.
+> The README's "For the grader" section has the install steps and the full rerun.
+> ________________________________________
+> Submission links (four, clearly labeled)
+> •	Poster PDF: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/blob/main/poster/poster.pdf
+> •	Editable poster: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/blob/main/poster/poster.pptx
+> •	Code repository: https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test (public)
+> •	Commit to grade: tag final-submission. Add the commit hash once you tag it.
+>
+> ?
+
+**What Claude did:**
+- Reviewed the report text Joseph pasted back from his Word document against the handout and checked for paste artifacts.
+- Found that PR #84 had merged (23:21 UTC) and merged `main` into the branch.
+- Redrew `report/figures/architecture.png` at 300 dpi for Word (`make_architecture.py` now saves 300 dpi); `architecture.pdf` is unchanged.
+- Committed and pushed, opened [PR #85](https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/pull/85), and sent Joseph the figure.
+
+**Claude's answer (summary):** the content matches the handout; the fixes needed are in the Word formatting.
+- **The figure:** insert it at the placeholder (sent; also in `report/figures/`).
+- **The appendix commands:** paste them as plain lines in a monospace font, with no bullet, and keep the code excerpt in a monospace font so its indentation shows.
+- **Table 3's caption:** it says "(red)", so shade the cells (green stops, yellow reduces, red no effect, grey traps) or drop the word.
+- **The "Submission links" block:** move it out of the report; it goes with the submission, not in the report.
+- **The placeholder:** replace "[Add the feedback…]" after Dec 10.
+- **Length:** about 4 pages in Word against the handout's "aim for two pages". The tables may go in the appendix, so Claude recommended moving Table 2 there as Table A1 and gave a replacement opening for section 3.
+- **LaTeX:** the handout still asks for the LaTeX source.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text, with formatting notes).
+
+### Turn 557 — 2026-12-07 23:26 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok give me the copy and paste with the bolding and such as well as needed
+
+**What Claude did:** no project files changed apart from this log. Wrote the final copy-paste version of the report, with bold labels, headings and formatting notes, applying the Turn 556 fixes:
+- Table 2 moved to the appendix as Table A1, with a test summary paragraph opening section 3;
+- Table 3's caption without "(red)", plus a shading note;
+- formatting notes for the figure, the code and the commands;
+- the submission links kept separate from the report.
+
+**Claude's answer (summary):** the full report text, ready to paste into Word, followed by the submission links marked as not part of the report.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text with the Turn 556 changes).
+
+### Turn 558 — 2026-12-07 23:28 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> where be tje png for the architecture
+
+**What Claude did:** no project files changed apart from this log. Checked PR #85's state and sent Joseph `report/figures/architecture.png` again.
+
+**Claude's answer (summary):** where the file is:
+- attached to the reply (300 dpi);
+- in the repository at `report/figures/architecture.png`;
+- the GitHub page and download links;
+- on the laptop, after merging PR #85 and running `git pull`.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 559 — 2026-12-08 00:01 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/5966dc10-FinalReportWebTech.docx" im just posting this so i can download it on my desktop
+
+**What Claude did:** no project files changed apart from this log. Copied Joseph's uploaded Word report to the scratchpad and sent it back to him as a file, so he can download it on his desktop. It was not read, edited or committed, as he asked only for the transfer.
+
+**Claude's answer (summary):** the file is attached for download. It can also be committed to `report/` if he wants it in the repository.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 560 — 2026-12-08 00:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 2. Write a short technical report
+> Aim for two pages, plus an optional appendix if you need more space to include figures and tables, plus
+> references. Submit the PDF, its LATEX source, and any figures needed to compile it. Organize the report
+> under these four headings.
+> 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why.
+> 2. How my code works. Update one midterm diagram to show the system you implemented.
+> Choose one central operation and trace a concrete input through the actual files and functions to its
+> output. Include a short excerpt of code that makes an important decision. Explain the rule in your
+> own words, why you chose it, what a library or service handles for you, and how your code handles one
+> boundary or failure case.
+> 3. How I know it works. Report at least four correctness tests covering normal behavior, a boundary
+> or invalid input, and failure handling. For each test, give the input, expected outcome, and observed
+> outcome. Include failed tests where relevant. Then present the evaluation for your track, described below.
+> 4. What I learned. Identify one limitation, explain how it affects your conclusion, and name the
+> next change or experiment you would prioritize. Disclose any AI assistance and describe one output you
+> checked, corrected, or rejected and how you verified it. If you did not use AI, say so.
+> 1
+> CSCI 5360 – Web Technologies Fall 2026
+> Evaluation for your track
+> Red Track (application development). Report the two metrics you selected for your application.
+> For each, state the workload, target or comparison, and measured result. Explain what the numbers mean
+> for someone using the application.
+> Blue Track (research). Answer your research question with one figure or table comparing the relevant
+> conditions or baselines. State what varied, what stayed fixed, and how many observations or runs you
+> used. Explain what conclusion the evidence supports. Include unexpected results when they affect your
+> answer.
+> How did you use LLMs?
+> In one short paragraph, name the large language model (LLM) tools you used and describe what you
+> asked them to help with. Choose one concrete example from your project. What did the model suggest?
+> What did you keep, change, or reject, and why? Explain how you checked the suggestion and what you
+> found. If the example involves code, point to the relevant file and function. This paragraph fulfills the
+> report’s AI disclosure requirement. If you did not use an LLM, say so in one sentence.
+> 3. Report Outline
+> A classmate or faculty member should be able to explain the problem, what you built or investigated, and
+> what you learned. Put your main finding near the top. Use short paragraphs, give visuals more space
+> than text, and caption each visual with what readers should notice.
+> Title and subtitle. Choose a descriptive title. If your system has a name, pair it with a short
+> description, such as StudySpot: Finding Open Study Rooms on Campus. Use Web Technologies Fall 2026
+> as the subtitle.
+> Problem and goal (required). Identify who faces the problem, why it matters, and what success
+> would look like.
+> Your approach. Give this section a heading that names your approach, such as Matching students to
+> available rooms. Avoid the generic heading Solution. Use a labeled diagram, a screenshot sequence, or a
+> worked example. Explain one design decision, the course concept that informed it, and which parts you
+> built or reused.
+> Results and evidence. Give this section the most space. Show what you implemented or investigated,
+> how you tested it, and what happened. Use a graph, table, or annotated screenshot. If you claim an
+> improvement, identify the comparison.
+> Takeaway and references. Close with your main finding and its limitations. You may suggest one
+> specific next change. Include an unexpected result or failed test if it helped you learn something. Credit
+> outside sources, datasets, and images in a references section.
+
+**What Claude did:** took the pasted guidelines as a request to check Joseph's uploaded Word report (Turn 559) against them.
+- Converted it to text (pandoc) and to PDF (LibreOffice).
+- It came to 9 pages, about 2,300 words, at 9 pt with 1 in margins. The tests table, the appendix and big gaps where tables and the figure would not split pushed the length up.
+
+The work continues in Turn 561 (Joseph added "2 page limit").
+
+**Claude's answer (summary):** see Turn 561.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 561.
+
+### Turn 561 — 2026-12-08 00:08 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 2 page limit
+
+**What Claude did:** no project files changed apart from this log. Built a 2-page version in the scratchpad (docx-js, `twopage/build.js`) and checked it in LibreOffice with Carlito, which has the same widths as Calibri.
+- **Body:** 2 pages, with 0.33 in (about 2 lines) left for the poster-session feedback. References and the appendix (Table A1 tests, the reproduce commands) start on page 3.
+- **Layout:** Letter, 0.75 in margins, Calibri 10 pt body, 8.5 pt tables, Fig. 1 at 5.2 in wide, and Table 2 shaded like the poster.
+- **Cuts from the Turn 557 text:**
+  - the main finding was tightened;
+  - Problem and goal was condensed;
+  - the trace became one paragraph, with the same files and functions;
+  - the rule, library, boundary and failure case became one paragraph;
+  - the setup, answer and limitation were condensed;
+  - the LLM paragraph was shortened, keeping the tools, the example, the check and the file and function;
+  - the Takeaway was folded into section 4 (the main finding is at the top, and the limitation and next change are in 4);
+  - "Blue Track (research)" was dropped from the byline, since section 1 says it.
+- Every handout item is still present.
+- Sent the .docx to Joseph.
+
+**Claude's answer (summary):**
+- why the old file ran to 9 pages;
+- the 2-page .docx, attached;
+- the matching copy-paste text and the format settings that make it fit;
+- the reminder that the handout's 2 pages exclude the references and appendix, and that it wants the LaTeX source too.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text trimmed to the 2-page limit).
+
+### Turn 562 — 2026-12-08 00:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why. 
+>
+>
+> all of this can be pased off the poster as well
+
+**What Claude did:** no project files changed apart from this log. Rewrote section 1 of the 2-page version in the poster's own wording:
+- Project and track, with the poster title;
+- Key terms;
+- Who and why, from the poster's "Who is this for" and "Why it matters";
+- Objective, from "What is the Goal";
+- Success, from "Success Criteria".
+
+Table 1's evidence now uses the poster's results (100% undefended, same look, poisoning 0% for (a)–(c), (c) 68% on shuffled, the tarpit caught all four), with the test numbers kept. The most important change is unchanged, since the poster does not cover it. The rebuilt .docx still fits: body 2 pages, 0.33 in spare on page 2, references on page 3. It was sent to Joseph.
+
+**Claude's answer (summary):** the poster-based section 1 as copy-paste, and the updated .docx.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text; section 1 aligned with the poster at Joseph's request).
+
+### Turn 563 — 2026-12-08 00:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok lets go step by step give me the project ittle track and objective
+
+**What Claude did:** no project files changed apart from this log. Wrote the section 1 opening (title, track, objective) from the poster: its title and subtitle, "Blue Track (research)", and its "What is the Goal" line extended with the research question's two parts (which defense stops which scraper, and the cost to visitors).
+
+**Claude's answer (summary):** the three lines to paste. The midterm's project name is offered as an alternative title.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 564 — 2026-12-08 00:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> n a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why.
+
+**What Claude did:** no project files changed apart from this log. Wrote Table 1 (the five midterm tasks, with priority, status and evidence from the poster's results and the tests) and the most-important-change paragraph. That paragraph gives what changed, why (the instructor's scrum direction; (c) and (d) are the scrapers expected to beat the defenses) and the effect (poisoning and the tarpit built; (e) dropped as too slow on the CPU).
+
+**Claude's answer (summary):** the table and the paragraph to paste, and a reminder to check the task names against midterm §1.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 565 — 2026-12-08 00:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Update one midterm diagram to show the system you implemented.
+> Choose one central operation and trace a concrete input through the actual files and functions to its
+> output. Include a short excerpt of code that makes an important decision. Explain the rule in your
+> own words, why you chose it, what a library or service handles for you, and how your code handles one
+> boundary or failure case
+
+**What Claude did:** no project files changed apart from this log. Wrote section 2:
+- the approach heading;
+- Figure 1 (the updated midterm architecture, `report/figures/architecture.png`) and its caption;
+- the trace of p1's Name on the shuffled site through the checked files and functions;
+- scraper (a)'s extraction-rule excerpt;
+- the rule, why, the library, the boundary case ("Brand" last) and the failure case;
+- the poster's design decision and course concept, and what was built and reused.
+
+**Claude's answer (summary):** section 2 to paste. Notes: insert the PNG, and use a monospace font for the code.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 566 — 2026-12-08 00:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> can you give me an outline of sections 2 and forward
+
+**What Claude did:** no project files changed apart from this log. Wrote an outline of sections 2–4, the references and the appendix. Each part lists the handout item it covers, what goes in it, which figure or table, and a line budget that keeps the body at 2 pages (from the verified 2-page layout, Turn 561).
+
+**Claude's answer (summary):** the outline.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 567 — 2026-12-08 00:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> or of the entire outline again around 2 pages
+
+**What Claude did:** no project files changed apart from this log. Joseph interrupted the Turn 566 outline mid-reply and asked for the whole report's outline at about 2 pages. Claude wrote a compact outline:
+- the title block and main finding;
+- sections 1–4, each with its handout items and a line or page budget;
+- page 3, with the references and the appendix.
+
+**Claude's answer (summary):** the full outline on one screen, with where each page ends.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 568 — 2026-12-08 02:09 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Main finding: no single defense stopped every scraper. Shuffling and poisoning stopped the simple scrapers (0–6% of fields right), and the hidden-link honeypot caught every scraper that follows hidden links. But the adaptive scraper, which waits, skips hidden links and reads the page as it appears on screen, beat all three: 100% of fields, never caught. Only the tarpit caught it, because it was set to ignore robots.txt.
+>
+>
+> what do you mean by no single degense stopped every scraper when tarpit did
+
+**What Claude did:** no project files changed apart from this log. Checked the tarpit cells in `results/2026-12-07-results-all/cells.csv`: all four scrapers got recall 1.0 (100% of fields), entered the maze in 3 of 3 runs, and were trapped for 10.1 s, or 22.2 s for (d).
+
+**Claude's answer (summary):** "stopped" means accuracy fell below 10%. The tarpit never lowered anyone's accuracy, since all four still got 70/70; it caught them and cost them time. It caught them only because the runs were set to ignore robots.txt (scrapers that obey it never enter), and it also trapped 15 of 20 test visitors. So the sentence is accurate but easy to misread. Claude gave two clearer rewordings (a full one and a compact one that fits the 2-page layout), and noted that the poster has the same sentence, which can be changed too if it isn't printed yet.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 569 — 2026-12-08 15:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> whats a better way to say this i think people will be confused
+
+**What Claude did:** no project files changed apart from this log. Rewrote the main finding so readers don't confuse "stopped" with "caught". The recommended version names the two kinds of defense: some hide the data (shuffling, poisoning) and some catch the scraper (honeypot, tarpit). Claude also gave a plainer alternative and a one-sentence version for tight spaces. All keep the poster's numbers (0–6%, 100%, robots.txt).
+
+**Claude's answer (summary):** the three versions, with the recommendation and why. Use it on both the poster and the report.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 570 — 2026-12-08 15:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and im putting this on the poster
+
+**What Claude did:** no project files changed apart from this log. Joseph is putting the new main finding on the poster, so Claude sized it to the poster's banner: 428 characters, against the current 423 (the full version is 519). Claude named the words to bold, as on the poster, and the report gets the same text.
+
+**Claude's answer (summary):** the poster-ready main finding, why it is clearer, the bolding, and that the poster PDF and PPTX need re-exporting and re-sending (the repository copies are the old wording).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 571 — 2026-12-08 15:28 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> this si the feedback i got from someone:
+>
+> The story is clear in 10 seconds
+> Your top banner does the heavy lifting: 4 defenses, 4 scrapers, 57 runs, 70 answers, plus the main finding in orange. A judge walking by gets the whole project without reading the small text.
+>
+> The structure is logical
+> 1 Problem → 2 Method → 3 Results → 4 Takeaway → 5 Surprises/Limits. That's exactly the order a reader wants.
+>
+> 3. Your key visual (Fig. 3) is excellent
+> Showing "What a visitor sees" vs "What scraper (a) reads" makes shuffling click instantly. The example — `"Name" is followed by "$89.99"` — is the best explanation on the whole poster.
+>
+> Results are honest, not oversold
+> You don't claim a winner. You show the tradeoff: shuffling/poisoning stop simple scrapers, honeypot catches link-followers, tarpit catches the adaptive one _but_ traps 15/20 visitors. That's mature science.
+>
+> Fig. 5 is a little confusing
+> Your bar chart says "Protection (%)" but for Honeypot, the (d) adaptive bar is 0%. That's correct, but a quick reader might think 0% = good. Add one line in the caption you already have: "Higher = better protection." You have that logic in the text, just make it explicit on the axis.
+> But that's what you can explain during the presentation
+
+**What Claude did:** no project files changed apart from this log. Read the feedback Joseph got and checked Fig. 5 in the committed poster: the value axis is titled "Protection (%)", the category axis "Defenses", and the caption defines protection without saying which way is better.
+
+**Claude's answer (summary):**
+- The praise matches the poster's design aims (the 10-second banner, the structure, Fig. 3, honest results).
+- The one fix is cheap: rename the axis to "Protection (%), higher = better"; optionally, add a caption sentence (0% means no protection against that scraper).
+- This counts as feedback for the report's feedback line, and Claude gave a 2-line sentence for section 4.
+- Joseph can still explain it at the presentation, but the axis change needs no extra space.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. The handout asks for feedback to be included in the report.
+
+### Turn 572 — 2026-12-08 15:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also isnt protection a broad term used for this figure?
+
+**What Claude did:** nothing separate. The hook captured the same prompt twice (Turns 572 and 573, one minute apart), and it is answered in Turn 573.
+
+**Claude's answer (summary):** see Turn 573.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 573.
+
+### Turn 573 — 2026-12-08 15:32 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also isnt protection a broad term used for this figure?
+
+**What Claude did:** no project files changed apart from this log. Read Fig. 5's data in the committed poster: four defense categories, and four scraper series (shuffling 94/94/32/0, poisoning and honeypot 100/100/100/0, tarpit 100 ×4).
+
+**Claude's answer (summary):** yes, "Protection" is broad, because the bars mix two measures. For shuffling and poisoning a bar is the share of the data hidden (the drop in fields right); for the honeypot and tarpit it is the share of runs caught. The caption defines this, but the axis does not. Claude's fix, which needs no extra space:
+- rename the category labels to "Shuffling (data hidden)", "Poisoning (data hidden)", "Honeypot (runs caught)" and "Tarpit (runs caught)";
+- set the y-axis to "Success (%), higher = better";
+- add a shorter caption line.
+
+The labels match the new main finding's "hide the data / catch the scraper". Claude gave PowerPoint steps (Edit Data) and an updated feedback sentence for the report.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 574 — 2026-12-08 15:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i need a strict guidleine to see if everything revolves around my midterm and project igoing to now go section by section and we are going to critque it
+
+**What Claude did:** wrote `docs/final-report-checklist.md`, a strict checklist for the section-by-section critique (D171), with four parts:
+- **A, the midterm (M1–M15):** the research question; the capability-matching hypothesis and H1–H5, taken from the Dec 5 draft's quotes of midterm §4; the five tasks; the design, metrics and decision rules; Tests 1–7; the 57-run grid; scope; the cut-lines; the AI-use split.
+- **B, changes from the midterm (C1–C5):** each must be labelled as a change.
+- **C, the handout (R1–R8).**
+- **D, evidence and consistency (E1–E5).**
+
+It also lists the gaps already found. The main one is that the 2-page report never names the midterm hypotheses.
+
+**Claude's answer (summary):** see Turn 575 (Joseph added that the professor's poster outline matters most).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D171 (Follows).
+
+### Turn 575 — 2026-12-08 15:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> the biggest thing is seeing if we also match to the outline given by the professor for the poster
+
+**What Claude did:** added part **P, the professor's outline**, at the top of the checklist, since it governs both the poster and the report (the handout repeats it as "Report Outline"). Checked the final poster against each item (P1–P15), using the poster's extracted text and captions:
+- **Pass:** 12 items.
+- **Fix:** Fig. 1's and Table 1's captions don't say what to notice, and Fig. 5's broad "Protection" axis (the reviewer's point, Turn 573).
+- **Borderline:** visuals vs. text.
+
+On the poster, the midterm is cited only in Limitations and the next change, so Claude suggested "as my midterm predicted [5]" in the Takeaway. Committed and pushed.
+
+**Claude's answer (summary):**
+- the poster verdict per outline item;
+- 4 concrete poster fixes, each with replacement text;
+- the critique order: poster outline order first, then the report's four headings;
+- the checklist file.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D171 (Follows).
+
+### Turn 576 — 2026-12-08 15:42 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok main finding Main finding: no single defense kept every scraper from the data. Shuffling and poisoning stopped the simple scrapers (0–6% of fields right) and the honeypot caught every scraper that follows hidden links, but the adaptive scraper beat all three (100% of fields, never caught). The tarpit caught all four only because they ignored robots.txt, and they still got every field.
+
+**What Claude did:** nothing separate. The hook captured the first part of the same message here, and the full message as Turn 577, a minute later; it is answered in Turn 577.
+
+**Claude's answer (summary):** see Turn 577.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 577.
+
+### Turn 577 — 2026-12-08 15:43 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok main finding Main finding: no single defense kept every scraper from the data. Shuffling and poisoning stopped the simple scrapers (0–6% of fields right) and the honeypot caught every scraper that follows hidden links, but the adaptive scraper beat all three (100% of fields, never caught). The tarpit caught all four only because they ignored robots.txt, and they still got every field.
+>
+> here it needs to be obvious that shuffling and posionsing are data hidden and honeypot and tarpit are for getting caught or is that not correct?
+
+**What Claude did:** no project files changed apart from this log. Confirmed Joseph's reading against the results: shuffling and poisoning lower accuracy, so they keep the real values from the scraper; the honeypot and tarpit leave accuracy at 100% and catch scrapers instead (and the tarpit also costs them time). Wrote two main-finding versions that make the split obvious, both about poster-banner length (checklist P2, E2).
+
+**Claude's answer (summary):**
+- Yes, that's correct, with one nuance: poisoning doesn't hide the data so much as show fakes first.
+- A structured version, recommended because it names the two kinds as labels, and a sentence version.
+- Bold the kind labels, and use the same split in Fig. 5's labels and in Table 1.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 578 — 2026-12-08 15:48 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what are the main findings of my experiements, i dont like the wording of this
+
+**What Claude did:** no project files changed apart from this log. Listed the experiment's main findings in plain words, each with its numbers from `results/` (the same values as the poster, checklist E1): one finding per defense, the adaptive scraper, the cost to visitors, the cost to scrapers, and reliability. Wrote three short banner sentences built from them.
+
+**Claude's answer (summary):** the findings list, then three plain-language options for the main finding.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 579 — 2026-12-08 15:51 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> instead of simplier words, use words that are from the poster like the defenses names and the scraper names
+
+**What Claude did:** no project files changed apart from this log. Rewrote the three main-finding versions and the findings list with the poster's own terms:
+- the defense names: shuffling, poisoning, honeypot, tarpit;
+- the scraper names: (a) raw HTML, (b) browser, (c) LLM, (d) adaptive;
+- the skill words: on-screen order, waiting, skipping hidden links, obeying robots.txt;
+- "fields right" and "caught".
+
+Checked each version's length against the current banner (423 characters). The numbers are unchanged (checklist E1, E2, E4).
+
+**Claude's answer (summary):** the three versions with their lengths, a recommendation, and the findings list in poster terms.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 580 — 2026-12-08 15:53 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Main finding: no defense stopped every scraper. Shuffling and poisoning stopped the raw HTML (a) and browser (b) scrapers (0–6% of fields right), poisoning also stopped the LLM scraper (c), and the honeypot caught (a)–(c). But the adaptive scraper (d) beat all three: 100% of fields, never caught. Only the tarpit caught it, and only because it ignored robots.txt.
+>
+> revamp the last sentence i dont like how it sayd it beats all three and then says only tarpit caught it
+
+**What Claude did:** no project files changed apart from this log. Rewrote the ending so it no longer says (d) "beat all three" and then that "the tarpit caught it". The ending now separates the two questions: did (d) get the data (100% on all four site versions, checked in `cells.csv`), and was (d) caught (the honeypot never; the tarpit, only because the runs ignored robots.txt). The banner is 399 characters, within the current 423.
+
+**Claude's answer (summary):** the revised banner, why the old ending felt contradictory, and one shorter alternative ending.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 581 — 2026-12-08 15:54 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now section 1
+
+**What Claude did:** nothing separate. The hook captured the first part of the same message here, and the full message as Turn 582; it is answered in Turn 582.
+
+**Claude's answer (summary):** see Turn 582.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 582.
+
+### Turn 582 — 2026-12-08 15:55 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now section 1, In a required section, explain who faces the problem, why it matters, and what you wanted to accomplish. Be specific about what success would look like.
+
+**What Claude did:** no project files changed apart from this log. Critiqued the poster's section 1 (Problem and goal) against the professor's requirement and the checklist (P3, M1, M10, M13, E2, E3).
+- **Present:** the key terms, who, why, the goal and success criteria.
+- **Gaps:**
+  1. the label "Who is this for" doesn't match the outline's "who faces the problem";
+  2. "Why it matters" gives only the research gap, not why the problem matters;
+  3. the goal leaves out the research question's second part (the cost to visitors) and has no midterm citation (M1);
+  4. success doesn't say how the traps are judged ("caught"), how many pairs, or the 3 runs (M10);
+  5. inconsistent label capitals ("What is the Goal", "Success Criteria").
+
+Wrote a revised section 1 (1,225 characters, against the current 1,037). "Why it matters" uses only sources [1] and [2] for the new claims, checked against `docs/metrics-plan.md`'s notes on those papers (E3).
+
+**Claude's answer (summary):** the verdict per requirement, the revised text, and what to cut if the box overflows.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 583 — 2026-12-08 15:56 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> any way to make it less wordy? but keep the correctness
+
+**What Claude did:** no project files changed apart from this log. Condensed the revised section 1 from 1,225 to 998 characters (the current poster text is 1,037), keeping every required element: key terms, who, why, the goal with the midterm citation, and specific success criteria (16 pairs, 3 runs, the stops / reduces / no effect / caught verdicts, the cost measures). Kept [4] cited, since this is its only use on the poster. Avoided overclaiming: "it is unclear", not "no one knows".
+
+**Claude's answer (summary):** the shorter section 1 and what was cut versus kept.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 584 — 2026-12-08 16:00 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research
+
+**What Claude did:** no project files changed apart from this log. Checked how each key term is used across the poster's text (extracted from the final PPTX) against the main finding, section 1 and the midterm research question (checklist M1, E2). Found 4 mismatches:
+1. **Visual fidelity:** section 1's success list leaves out "how the page looks", the "visual fidelity" part of the research question, which Table 2's caption reports (SSIM ≥ 0.999).
+2. **Baseline vs undefended:** Fig. 4 says "baseline" (its column header, key and cells), while everywhere else says "undefended site".
+3. **Visitors:** "visitors wrongly caught" (section 1), "caught… no visitors" (Takeaway), "test visitors trapped" (Table 2) and "simulated visitors" (the Tested line and Table 2's caption) are mixed. Proposed rule: scrapers are *caught*, visitors are *trapped*, and "test visitors" everywhere after "20 simulated test visitors" in the Tested line.
+4. **"Protection":** Fig. 5's label (already covered in Turn 573).
+
+Gave the term map (term, meaning, where used) and the exact fixes, and updated section 1's success line (1,011 characters).
+
+**Claude's answer (summary):** the connected-terms map, the 4 fixes, the updated success line, and that the report should use the same terms.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 585 — 2026-12-08 16:02 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> relate it to our changes we made, the midterm wont have this updated
+
+**What Claude did:**
+- Mapped each midterm term to what changed and to the final poster and report wording, with dates and decision IDs:
+  - the scrapers aren't a ladder (D154); (e) dropped (D128);
+  - (c) and (d) first (D66–D67); the tarpit built early (D106, D122); the (c) tarpit runs (D158);
+  - the metrics (D68–D71, D118): honeypot hits → caught; false positives → test visitors trapped; SSIM → how the page looks;
+  - baseline → undefended site; capability matching → "one skill" (unchanged);
+  - the AI-split deviations; the Dec 12 deadline.
+- Added the mapping to `docs/final-report-checklist.md` as part B2.
+- Checked the poster's text: it never mentions (e), the midterm hypothesis or the plan change, apart from "plus 3 later runs of (c)". So Claude proposed one "Changed from my midterm plan [5]" line for the poster.
+- Committed and pushed.
+
+**Claude's answer (summary):** the mapping, where each change must be stated, and the one poster line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (it extends D171's checklist).
+
+### Turn 586 — 2026-12-08 16:04 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so what should section 1 say
+
+**What Claude did:** no project files changed apart from this log. Gave the final section 1 (Problem and goal) for the poster and report. It combines the shorter version (Turn 583), the success line with the research question's three costs and "test visitors trapped" (Turn 584), and the final wording from the change map (checklist B2: 4 scrapers, 4 defenses, caught, undefended). It is 1,011 characters, against the current 1,037, so it fits the box. The plan-change line goes in section 5, not here.
+
+**Claude's answer (summary):** the section 1 text and where each line comes from.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 587 — 2026-12-08 16:04 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> because we lowered the amount of metrics
+
+**What Claude did:** no project files changed apart from this log. Joseph pointed out that the metrics were cut down after the Nov 23 scrum meeting (D118: accuracy, detection rate, cost to visitors). Claude rewrote section 1's success line around those three measures, named in the poster's own terms:
+- fields right, with stops / reduces / no effect;
+- runs caught, for the traps;
+- cost to visitors, with Table 2's four columns exactly: load time, reading order, time fake values are shown, test visitors trapped.
+
+"How the page looks" comes out of the success line, since it is not one of the three measures. It stays as the extra check in Table 2's caption ("Once loaded, the pages looked the same"), which still covers the research question's "visual fidelity". The new text is 1,032 characters, against the current 1,037.
+
+**Claude's answer (summary):** the corrected section 1, and how each measure links to the D118 change, Figs. 4 and 5, and Table 2.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It applies D118 (Interprets).
+
+### Turn 588 — 2026-12-08 16:06 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> any way to shorten this
+
+**What Claude did:** no project files changed apart from this log. Shortened section 1 from 1,032 to 926 characters, keeping:
+- the key terms, who, why and the goal (both halves of the research question, [5]);
+- the three measures (D118), each with its verdict words;
+- Table 2's four cost items;
+- every citation, [1]–[5].
+
+Phrases were trimmed, and nothing was changed in meaning.
+
+**Claude's answer (summary):** the shorter section 1 and the list of cuts.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 589 — 2026-12-08 16:08 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok sectiuon 2 
+>
+> fig 1 caption: Fig. 1  How one run works. Reused: Express, Playwright + Chromium, requests + Beautiful Soup, Ollama with Llama 3.2 3B, Lighthouse, axe-core, pixelmatch. Built for this project: the site and its 4 defenses, the request logger, the 4 scrapers, the scoring, the runners, the checks and the tests (some parts with AI help, see References).
+>
+>
+>
+>
+> fig 2 captiionFig. 2  (b)–(d) use a real browser; only (c) uses an LLM; only (d) waits. (a)–(c) follow every link, even hidden ones.
+>
+>
+> table 1 Defense
+> 	
+> What it does
+> 	
+> Targets
+> Shuffling
+> 	
+> scrambles the HTML order; CSS keeps the look
+> 	
+> on-screen order
+> Honeypot
+> 	
+> a link people can't see; a request to it flags a scraper
+> 	
+> skipping hidden links
+> Poisoning
+> 	
+> fake values first; real ones swapped in after 2 s
+> 	
+> waiting
+> Tarpit
+> 	
+> a slow maze of pages behind a robots.txt rule
+> 	
+> obeying robots.txt
+>
+>
+>
+>
+> fig 3 captionFig. 3  The shuffled product page p1 from the final runs: the same screen, a scrambled source
+>
+>
+> words under fig 3: In the source, "Name" is followed by "$89.99", the price, so scraper (a) reads $89.99 as the name. 
+> Result: 4 of 70 fields right.
+>
+> Labels and values are mixed in the HTML, and CSS puts each back in place, so the page looks the same (0% of pixels changed). 
+> From lecture (floats and document flow): CSS can draw a box away from its place in the document flow. I applied that idea with flexbox order, which I learned for this project.
+
+**What Claude did:** no project files changed apart from this log. Critiqued section 2 of the poster (Joseph pasted the Fig. 1, Fig. 2 and Fig. 3 captions, Table 1 as an image and text, and the words under Fig. 3) against the professor's outline (P4–P6, P11), the shared terms (E2) and the change map (B2). Checked the order of the defenses across the poster's text.
+- **Pass:** the approach heading; a labelled diagram and a worked example; the design decision ("Key decision: scramble the HTML, keep the page"); the course concept (floats and document flow); built vs. reused (Fig. 1's caption); and the Fig. 3 callout, which the reviewer praised.
+- **Fix:**
+  1. Fig. 1's caption doesn't say what to notice.
+  2. Fig. 2's caption doesn't tie (d) to Table 1's three skills.
+  3. Table 1's header "Targets" reads backwards (it lists the skill that *beats* each defense; the Takeaway says "beaten by").
+  4. Table 1 says "flags a scraper" where everything else says "caught".
+  5. The defense order differs: Table 1, Fig. 4 and Table 2 use shuffling, honeypot, poisoning, tarpit; the main finding, Fig. 5 and the Takeaway use shuffling, poisoning, honeypot, tarpit. Claude recommended the second order, which groups the defenses that stop scrapers before the ones that catch them.
+  6. Fig. 3's caption has no period; the callout could connect to "stops" and 5.7%.
+
+**Claude's answer (summary):** the verdict table and the replacement text for each element.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 590 — 2026-12-08 16:12 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Your approach/Solution
+>
+> Explain how your solution works. Use a labeled diagram, a sequence of screenshots, or a worked example. Highlight one important design decision and explain how a concept from class helped you make it. Make clear which parts your team created and which tools or components you reused. Don't have a section titled "Solution" but state what is the solution.
+>
+> this is the outline
+>
+>
+> can we simply some of this down?
+
+**What Claude did:** no project files changed apart from this log. Simplified section 2 against the professor's "Your approach/Solution" outline, which Joseph pasted:
+- how the solution works;
+- a labelled diagram or worked example;
+- one design decision and the class concept behind it;
+- what was built vs. reused;
+- no "Solution" heading, but say what the solution is.
+
+Added a one-line **Solution** statement under the heading, which the outline asks for and the poster lacked. Shortened the Fig. 1–3 captions, Table 1's cells and caption, and the Fig. 3 text, keeping Turn 589's fixes:
+- Fig. 1 says what to notice;
+- (d)'s three skills;
+- "Beaten by" and "catches";
+- the stops-then-catches order;
+- the 5.7% link.
+
+A first draft came out longer (234 words vs 225, because of the added Solution line), so it was cut again to 211 words, with the Solution line included.
+
+**Claude's answer (summary):** the simplified section 2 element by element, and how each part meets the outline.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 591 — 2026-12-08 16:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> we'll go one at a time
+
+**What Claude did:** no project files changed apart from this log. Joseph shared screenshots of section 2 (Fig. 1 with its four flow boxes and caption, Fig. 2's scraper boxes, Table 1, and Fig. 3 with its text) and asked to go one at a time. Critiqued **Fig. 1 only**, against the outline (a labelled diagram; built vs. reused; what to notice) and the shared terms. Found:
+1. The caption doesn't say what to notice.
+2. Box 4 names tools ("70 fields · Lighthouse, axe-core") rather than the three measures (D118: fields right, caught, cost to visitors), which section 1's success line now names.
+3. Box 3 lists "Playwright, Ollama", but scraper (a) uses neither (requests and Beautiful Soup), and the 3 runs aren't shown.
+4. The red squiggle under "pixelmatch" is only Word's or PowerPoint's spell-check on a tool name; it won't print.
+
+**Claude's answer (summary):** the verdict, new text for boxes 3 and 4, and a shorter caption with what to notice. Fig. 2 comes next.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 592 — 2026-12-08 16:19 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok fig 2 now
+
+**What Claude did:** no project files changed apart from this log. Critiqued Fig. 2 (the four scraper boxes and the caption, from Joseph's screenshot). Checked each box against the code:
+- all four scrapers default to `--robots obey`;
+- (b) and (c) read right after the load event;
+- (c) reads the visible text of the main content;
+- (d) waits for 3 s of quiet (10 s limit), skips hidden elements and reads in CSS order.
+
+The boxes are accurate. Fixes for connection:
+1. No box or caption mentions robots.txt, the skill that beats the tarpit (Table 1). All four obey it by default and were set to ignore it for the tarpit runs.
+2. (b) and (c) don't say they read "right after it loads", which is why poisoning fools them (the "waiting" skill).
+3. "The page's code" in (a) and (b), where Fig. 3 and Table 1 say "HTML".
+4. The caption doesn't tie (d) to Table 1's skills.
+5. (b)'s "headless" explanation repeats what the box already says.
+
+**Claude's answer (summary):** the verdict, new box text for (a)–(c) ((d) unchanged), and a new caption.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 593 — 2026-12-08 16:21 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> simplify the explainations for the scrapers
+
+**What Claude did:** no project files changed apart from this log. Simplified the four Fig. 2 box texts, keeping each scraper's defining facts as checked in the code (Turn 592) and the connecting words:
+- "HTML" (Fig. 3);
+- "right after it loads" for (b) and (c) (poisoning, "waiting");
+- (d)'s three skills in the same words as Table 1 (on-screen order, waiting, skipping hidden links).
+
+Word count before and after is in the answer.
+
+**Claude's answer (summary):** the simpler box texts. The caption from Turn 592 stays.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 594 — 2026-12-08 16:23 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> table 1 now
+
+**What Claude did:** no project files changed apart from this log. Critiqued Table 1 (header, caption and rows, from Joseph's screenshot). Checked the rows against the defense code:
+- **Honeypot** (`honeypot.js`): a `display:none` link to `/trap`.
+- **Tarpit** (`tarpit.js`): a visible "Archive" footer link to `/maze/start`, `/maze/` disallowed in robots.txt, 2 s per maze page, 5 links per page.
+
+The rows are accurate. Fixes for clarity and connection:
+1. The header "Targets" reads backwards; it should be "Beaten by", as in the Takeaway.
+2. "Flags" should be "catches", as in the main finding.
+3. The rows should follow the order of the main finding, Fig. 5 and the Takeaway: shuffling, poisoning, honeypot, tarpit.
+4. The caption says what the table is but not what to notice, and doesn't name the two kinds (stop vs. catch).
+5. The honeypot is *hidden* and the tarpit's entrance is *visible*. That contrast explains 0 of 20 vs. 15 of 20 test visitors trapped and the Downside lesson, but the table doesn't show it.
+
+**Claude's answer (summary):** the verdict, the revised table and caption, and what each change connects to.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 595 — 2026-12-08 16:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now key decision part
+
+**What Claude did:** no project files changed apart from this log. Critiqued the "Key decision: scramble the HTML, keep the page" block (the Fig. 3 screenshot and source excerpt, the caption, the orange callout, the Result line and the class-concept text), from Joseph's screenshot, against the outline (a design decision, and how a class concept *helped make it*) and the shared terms. Checked the source excerpt against the generated `conditions/shuffled/products/p1.html`: the Name label is order 0 and its value order 1, and "$89.99" follows "Name" in the source.
+- **Pass:** the decision, the concept, the worked example, and "0% of pixels changed" ("how the page looks").
+- **Fixes:**
+  1. Readers aren't told what the "order" numbers in the excerpt mean.
+  2. The Result line isn't tied to "stops" or Fig. 4's 5.7%.
+  3. The concept text names the idea but doesn't say how it *helped make* the decision, which is the outline's wording.
+  4. The decision's known cost (screen readers follow the HTML, so the reading order breaks; H4, Table 2) isn't mentioned. This is optional.
+  5. The caption has no period.
+
+**Claude's answer (summary):** the verdict and the revised block text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 596 — 2026-12-08 16:29 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> simpliy the paragrapgh and the class concept
+
+**What Claude did:** no project files changed apart from this log. Simplified the key decision's paragraph (one sentence, keeping "0% of pixels changed" and the reading-order catch, with its Table 2 link) and the class-concept line (one sentence that says how floats and document flow helped and names flexbox order).
+
+**Claude's answer (summary):** the two simplified lines.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 597 — 2026-12-08 16:30 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> In the source, "Name" is followed by "$89.99", the price, so scraper (a) reads $89.99 as the name. 
+> Result: 4 of 70 fields right (5.7%): shuffling stops scraper (a).
+>
+> CSS puts each item back in place, so the page looks the same (0% of pixels changed), but screen readers follow the HTML, so their reading order breaks (Table 2).
+> From class (floats and document flow): what you see doesn't have to match the HTML order, so I used flexbox order to scramble the source but keep the look.
+
+**What Claude did:** no project files changed apart from this log. Checked Joseph's final key-decision text against the results and the poster:
+- 4 of 70 fields and 5.7% match (a) on the shuffled site;
+- 0% of pixels changed matches the user cost for shuffling;
+- "reading order breaks" matches Table 2's "Fields in the wrong reading order", 70 of 70;
+- "stops" matches Fig. 4;
+- the concept line answers the outline's "how a class concept helped".
+
+No changes needed; only optional formatting (bold labels).
+
+**Claude's answer (summary):** approved as written, with optional bolding; the next step is section 3.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 598 — 2026-12-08 16:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now section 3
+> Results: 57 runs, each compared with the same scraper on the undefended site
+>
+> Tested: 4 scrapers on 5 versions of the site (no defense, then each defense), 3 runs each: 57 runs, plus 3 later runs of (c) on the tarpit. How: answers scored against the 70 known values; trap hits from the server's request log; cost from Chromium (Lighthouse, axe-core, screenshots) and 20 simulated visitors per trap. All numbers: the Nov 30 clean rerun, plus the Dec 7 runs of (c) on the tarpit [6].
+>
+>
+>
+> guidlineGive this section the most space. Describe what you implemented or tested, how you tested it, and what happened. Use graphs, tables, or annotated screenshot so it's easier to descibe your work. If you claim an improvement, say what you compared it with.
+
+**What Claude did:** no project files changed apart from this log. Critiqued section 3's heading and "Tested / How" line against the professor's results guideline (the most space; what was tested, how, what happened; visuals; name the comparison), the three measures (D118) and the shared terms.
+- **Pass:** the heading names the comparison; what was tested, how, and where the numbers come from.
+- **Fixes:**
+  1. "4 scrapers on 5 versions, 3 runs each: 57 runs" doesn't add up for a reader (4 × 5 × 3 = 60) unless they know (c) wasn't in the midterm's tarpit plan (§1 item 5 and the §5 grid name (a), (b), (d)). Say so in a few words.
+  2. "How" lists the methods but doesn't name the three measures that section 1 and Fig. 1's box 4 now use.
+  3. "Simulated visitors" should be "simulated test visitors" (the Turn 584 rule).
+
+**Claude's answer (summary):** the verdict and the revised Tested / How line. The heading stays. Fig. 4 is next.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 599 — 2026-12-08 16:33 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Fig. 4  Accuracy, mean of 3 runs. Green: the defense stops the scraper (under 10%); yellow: reduces it; red: no effect; grey: baseline, and the two traps, which catch scrapers instead (Fig. 5). Shuffling stops (a) and (b) and reduces (c); poisoning stops (a)–(c); nothing lowers (d). The LLM kept 68% on the shuffled site by spotting values by their form [6].
+
+**What Claude did:** no project files changed apart from this log. Critiqued Fig. 4 (the accuracy grid, its key and caption, from Joseph's screenshot). Read the grid's cells and fill colors from the committed poster PPTX. All values match `results/` (E1).
+
+**Found:**
+1. **(c)'s tarpit cell is white (FFFFFF)** while every other trap and no-defense cell is grey (ECEFF3). It was left over from adding the Dec 7 runs (D159). It also has no "later runs" marker.
+2. **The trap cells say "no effect".** That is true for accuracy, but it reads as if the honeypot and tarpit failed, which conflicts with the main finding ("caught"). Proposed second line: "caught" or "not caught".
+3. **Column names** ("shuffled", "poisoned", "baseline") differ from the defense names everywhere else, and the column order is shuffling, honeypot, poisoning, tarpit rather than the main finding's shuffling, poisoning, honeypot, tarpit.
+4. **The corner cell "Accuracy"** vs section 1's measure name "fields right".
+5. **The caption** is long and uses "baseline".
+
+**Claude's answer (summary):** the verdict, the cell and header fixes (the white cell is the must-fix), the key, a shorter caption, and how to reorder the columns.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 600 — 2026-12-08 16:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should teh table look like
+
+**What Claude did:** no project files changed apart from this log. Laid out the complete revised Fig. 4, cell by cell, with fill colors (the poster's existing hex codes) and the values from `results/`:
+- the corner cell reads "Fields right";
+- the columns are no defense, shuffling, poisoning, honeypot, tarpit;
+- the trap cells say "caught" or "not caught";
+- (c)'s tarpit cell is grey with an asterisk.
+
+(d)'s honeypot cell is red ("not caught"), so row (d) shows three red cells: the three defenses it beat, matching the main finding. The key is redefined to match.
+
+**Claude's answer (summary):** the table, the colors, the key, the caption and a short edit order.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 601 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of the revised Fig. 4] [Request interrupted by user] [Image: screenshot of the revised Fig. 4, with the caption ending "*Later runs (Dec 7)."]
+
+**What Claude did:** no project files changed apart from this log. Checked the revised Fig. 4 in Joseph's second screenshot against Turn 600's layout.
+- **Done:** (c)'s tarpit cell is now grey; the trap cells say "caught"; (d)'s honeypot is red "not caught"; the caption is updated.
+- **Still to fix:**
+  1. The caption's "*Later runs (Dec 7)" has no asterisk in any cell; (c)'s tarpit should read "100%*".
+  2. The key still says "no effect" and "baseline", though red now also means "not caught" and grey also means "caught".
+  3. The caption says "Fields right" and "no defense", while the table header still says "Accuracy" and "baseline".
+  4. The column order is still shuffling, honeypot, poisoning, tarpit (optional).
+
+**Claude's answer (summary):** what's fixed, the 3 remaining fixes and the optional one, and a caption that matches the table's current headers.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+
+### Turn 602 — 2026-12-08 16:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> fields right seems like a wierd name
+
+**What Claude did:** no project files changed apart from this log. Joseph finds "fields right" an odd name. Proposed using the midterm's own measure name, **accuracy** (§4: correct ÷ 70; checklist M10), with "answers correct" in sentences, which matches the poster's "70 known answers" chip and section 2 heading. Listed every place on the poster and in the new texts that uses "fields right", with replacement wording. "Fields" stays where it describes the site (10 pages, 70 fields) or Table 2's reading-order column.
+
+**Claude's answer (summary):** the recommendation, why it ties to the midterm, and the replacement list.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It returns to the midterm's term (M10).
+
+### Turn 603 — 2026-12-08 16:48 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> waiot why is accuracy even said on the top left corner?
+
+**What Claude did:** no project files changed apart from this log. Explained the corner cell. "Accuracy" there labels what the numbers in the cells are, but the question above the table ("Which defenses lower accuracy?") and the caption already say that. The corner cell normally names the rows, so Claude recommended **"Scraper"**; the column headers already name the defenses. This replaces Turn 602's "keep" for the corner cell; the caption still defines accuracy.
+
+**Claude's answer (summary):** why it's there, why it's redundant, and the change to "Scraper".
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 604 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Fig. 4 with the corner cell "Scrapers", headers "no defense / shuffling / honeypot / poisoning / tarpit", the key "stops / reduces / no effect / not caught / baseline / caught", and (c)'s tarpit cell "100%*"]
+
+**What Claude did:** no project files changed apart from this log. Checked the updated Fig. 4.
+- **Done:** the corner cell, the no-defense header, the key and the asterisk.
+- **Left:** the caption is still the old one ("Fields right…; red: no effect; grey: no defense, or a trap… Notice that nothing lowers (d)"), which no longer matches the key or the "accuracy" wording (Turn 602).
+
+The small circular-arrow icon under the caption looks like PowerPoint's rotate handle on a selected text box; it won't print. The no-defense cells' "baseline" matches the key, so they can stay.
+
+**Claude's answer (summary):** the table is done; the final caption to paste.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+
+### Turn 605 — 2026-12-08 16:50 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also shouldnt the title be Accuracy test not lower accuracy because someone readmighty might assume that 100% means lowered accuracy
+
+**What Claude did:** no project files changed apart from this log. Agreed with Joseph's concern: the cells show each scraper's accuracy, not how much it dropped, so "Which defenses lower accuracy?" next to many 100% cells is easy to misread. Kept the poster's question-style headings (D152; the other three visuals use questions) and recommended "How much did each scraper get right?" with "(lower = the defense worked)". This pairs with Fig. 5's planned "Success (%), higher = better", so each figure says which direction is good. "Accuracy test" was not recommended, because it doesn't say what the numbers mean.
+
+**Claude's answer (summary):** the new heading, why, and two alternatives.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 606 — 2026-12-08 16:53 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so the adaptive, shuffling no effect, honepot and posioning no effect and then for tarpit it got caught?
+
+**What Claude did:** no project files changed apart from this log. Confirmed row (d) of Fig. 4 against `results/2026-12-07-results-all/cells.csv`. On every site version, (d) got 70/70 in all 3 runs:
+- **Shuffling:** no effect.
+- **Poisoning:** no effect.
+- **Honeypot:** detection 0, so never caught.
+- **Tarpit:** entered the maze in 3 of 3 runs and was trapped about 22 s per run, because those runs ignored robots.txt; it still got 70/70.
+
+**Claude's answer (summary):** yes, with the one nuance: on the honeypot it's "not caught" rather than "no effect", and on the tarpit it was caught but still got all the data.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 607 — 2026-12-08 16:54 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so what should the caption be 
+>
+> confirm this with the data to make sure the stats are correct as well
+
+**What Claude did:** no project files changed apart from this log. Checked all 20 cells of Joseph's updated Fig. 4 against `results/2026-12-07-results-all/cells.csv`: accuracy, verdict, honeypot detection and maze entry. **All 20 match** (for example, (c) on shuffled is 47, 48, 48 → 68.1%, reduces; (d) on the honeypot is detection 0, not caught).
+
+Also checked the caption's claim that "the LLM kept 68% … by spotting values by their form", by scoring (c)'s three shuffled runs field by field (`scoring/score.py`):
+- **Right in every run:** price, SKU, rating, brand and category (18/18 each).
+- **Mixed:** release date 15/18, name 12/18, availability 12/18, description 8/18; the article title and author 3/6.
+- **Never right:** review count (0/18, malformed or missing), publish date, tags and summary (0/6).
+
+So "by their form" is only partly accurate. Brand and category are words, not formats, and review counts are numbers it missed. The caption now says it "recognized values like prices, SKUs and ratings on sight", which the data supports. The same wording should go in the report's "Unexpected" line and the poster's "Unexpected" box.
+
+**Claude's answer (summary):** the cell-by-cell confirmation, the field-level finding, and the final caption. The heading change from Turn 605 still stands.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It corrects the wording of an earlier claim (E1, E5).
+
+### Turn 608 — 2026-12-08 16:55 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> whats just a simple captioon for this figure
+
+**What Claude did:** no project files changed apart from this log. Wrote a simple Fig. 4 caption. The colors are already explained by the key on the figure, so the caption only says what the numbers are, what to notice (row (d)), and what the asterisk means. There is a one-sentence version and a two-sentence version with the 68% note.
+
+**Claude's answer (summary):** the two captions.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 609 — 2026-12-08 16:56 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so i want it simple but also just a short something to give the reader to takeaway from it
+
+**What Claude did:** no project files changed apart from this log. Wrote a simple Fig. 4 caption with a one-line takeaway, using the same wording as the main finding ("stop", "the adaptive scraper (d)", "100% accuracy"). It is supported by the 20 checked cells (Turn 607): shuffling and poisoning stop (a) and (b), poisoning also stops (c), and (d) is at 100% on every version. Gave two takeaway options.
+
+**Claude's answer (summary):** the caption with a takeaway, and one alternative.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 610 — 2026-12-08 16:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> well d doesnt beat them all, it gets caught it just doesnt get stoped by the tarpit
+
+**What Claude did:** no project files changed apart from this log. Joseph was right: Turn 609's second option ("scraper (d) beats them all") was wrong, because the tarpit caught (d) in 3 of 3 runs. (d) was not *stopped* by any defense (100% accuracy everywhere), but it was *caught* by the tarpit. The first option ("still gets 100% against every defense") was accurate. Corrected the second option so it keeps the stop/catch distinction.
+
+**Claude's answer (summary):** acknowledged the error, confirmed the first option, and gave the corrected second option.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It corrects Claude's own wording (E5).
+
+### Turn 611 — 2026-12-08 16:58 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> wait is that right?
+
+**What Claude did:** no project files changed apart from this log. Re-checked both Fig. 4 takeaways against `cells.csv`:
+- shuffling stops (a), (b) and reduces (c);
+- poisoning stops (a), (b), (c);
+- (d) is at 100% everywhere;
+- honeypot detection for (d) is 0; maze entry for (d) is 1.
+
+Both statements are true, with two precision gaps:
+1. "The simpler scrapers" means (a) and (b); for (c), shuffling only *reduces* (68.1%), while poisoning stops it.
+2. "Only the tarpit catches it" needs the robots.txt condition, as in the main finding.
+
+Gave the most precise version, which names the scrapers instead of saying "simpler".
+
+**Claude's answer (summary):** yes, with the two caveats and the exact version.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 612 — 2026-12-08 17:01 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what a simplier way to say this just so a reader can understand the multi value stuff like 100% no effect, not caught and caught difference
+
+**What Claude did:** no project files changed apart from this log. Wrote a Fig. 4 caption that teaches how to read a cell: the number is accuracy; the word is what the defense did.
+- Shuffling and poisoning try to lower the number (stops / reduces / no effect).
+- The honeypot and tarpit leave it alone and try to catch the scraper (caught / not caught).
+
+This explains why a cell can read "100% caught". It ends with an accurate takeaway: no defense stopped (d), and only the tarpit caught it, because it ignored robots.txt (Turn 611).
+
+**Claude's answer (summary):** the caption, plus an optional two-line key that makes the same split.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 613 — 2026-12-08 17:03 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and what should the title be of this table
+
+**What Claude did:** no project files changed apart from this log. Proposed Fig. 4's heading, keeping the poster's question style: "How much did each scraper get right, and was it caught?". It mirrors the caption's number-plus-word reading and replaces Turn 605's suggestion, because the cells now also show catches. Noted that Fig. 4 now overlaps Fig. 5 (its heading is "Which scrapers does each defense stop or catch?"), to be settled at Fig. 5.
+
+**Claude's answer (summary):** the heading, one alternative, and the overlap with Fig. 5.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 614 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Fig. 5 with the bar groups "Shuffling (data hidden)", "Poisoning (data hidden)", "Honeypot (runs caught)", "Tarpit (runs caught)", the y-axis "Success (%), higher = better", the heading "Which scrapers does each defense stop or catch?", and the old caption]
+
+**What Claude did:** no project files changed apart from this log. Checked Fig. 5 against `cells.csv`: data hidden is the drop in accuracy for shuffling and poisoning; runs caught is the honeypot detection and tarpit maze entry. All 16 bars match (shuffling 94/94/32/0; poisoning and honeypot 100/100/100/0; tarpit 100 × 4).
+- **Done:** the bar-group labels and the y-axis (Turn 573).
+- **Left:**
+  1. The caption still says "Protection = …".
+  2. The heading repeats Fig. 4's new "…was it caught?". Fig. 5 now shows the same results as bars, so Claude proposed giving it a distinct job: at a glance, *where each defense fails* (the 0% gaps for (d)), with the heading "How well does each defense work against each scraper?".
+  3. The crowded "100%100%100%" labels on top of the bars.
+
+The caption also keeps the robots.txt condition and the later (c) runs.
+
+**Claude's answer (summary):** the data check, the heading, a simple caption with a takeaway, and the label tip.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 615 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Fig. 6, "What do the scrapers' skills cost them?": seconds per page on the undefended site, (a) 0.014 s, (b) 0.02 s, (d) 3.04 s, (c) 5.03 s, with its caption]
+
+**What Claude did:** no project files changed apart from this log. Checked Fig. 6 against `cells.csv` (baseline time per page: (a) 0.0145, (b) 0.0199, (d) 3.0379, (c) 5.0266 s). The bar values and the 350× ((c)/(a) = 347) are right.
+- **Overclaim found:** the caption says a scraper that beats shuffling and poisoning "runs about 200× slower than one they stop". That is only true against (a) (210×). Against (b) it is 152×, and poisoning also stops (c), which is *slower* than (d).
+- **Fix:** "about 200× slower than the raw HTML scraper (a)".
+- **Smaller points:**
+  - (b)'s label "0.02 s" should be "0.020 s", to match the precision of (a)'s label;
+  - the bars are sorted by time, which is fine;
+  - time per page is the midterm's own metric (M10), kept here (checklist B2).
+
+**Claude's answer (summary):** the data check, the overclaim and its fix, a simple caption with a takeaway, and the label tip.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It corrects an overclaim (E1, E5).
+
+### Turn 616 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Table 2, "What does each defense cost visitors?", with columns Extra load time / Fields in the wrong reading order / Time fake values are shown / Test visitors trapped, the highlighted cells, and the caption]
+
+**What Claude did:** no project files changed apart from this log. Checked every value against `results/rerun-user-cost/cost.csv` and `results/2026-11-30-false-positive/report.json`. All 16 cells match:
+- LCP +0.09 / +0.29 / +1.36 / +0.01 ms, shown rounded as 0 / 0 / 1 / 0 ms;
+- reading order 70 / 0 / 0 / 0;
+- fakes on screen 2.03 s (the maximum, 2.0326);
+- test visitors trapped 0 of 20 and 15 of 20.
+
+The caption's claims are also supported: SSIM ≥ 0.999 (tarpit 0.9991, 0.0146% of pixels, from its link); axe-core 0 violations for every defense ("no automated check caught").
+
+**Fixes:**
+1. "15 of 20 simulated visitors" should be "test visitors" (Turn 584's rule).
+2. A formatting glitch in the caption: the bold starts mid-word ("O" plain, then "nce loaded…" bold).
+3. The row order (shuffling, honeypot, poisoning, tarpit) matches Fig. 4's columns, so it stays; Table 1 should then use the same order rather than Turn 594's swap.
+4. The red underlines under "ms" are only spell-check.
+
+Gave a simpler caption with a takeaway. The table links to section 1's four cost items and to midterm H4 (shuffling's cost goes unflagged).
+
+**Claude's answer (summary):** the data check, the fixes, the caption, and the order note.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+
+### Turn 617 — 2026-12-08 17:13 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> No single defense stops every scraper. Each is fully beaten by one skill:
+> Shuffling → on-screen order
+> Poisoning → waiting
+> Honeypot → skipping hidden links
+> Tarpit → obeying robots.txt
+> Scraper (d) has the first three, so it beat all three.
+> Hidden costs: no defense measurably slowed the page, but poisoning shows fake values for the first 2 s, and shuffling scrambles the reading order for screen readers, which no standard check noticed [6].
+> A higher price for scrapers: the scraper that beat shuffling and poisoning ran about 200× slower than the simple one [6].
+> Recommendations based on the results:
+> Start with a honeypot: it caught every link-following scraper and no visitors.
+> Against AI scrapers, use fake values, not scrambling.
+> Test reading order yourself; automated checks miss it.
+> Layer defenses; a capable scraper gets past any single one.
+>
+> A specific change I would make for further research: test fake values that change on every visit, using a scraper that loads each page twice [5]. Then repeat the study on a larger, more realistic site, with more pages, varied layouts and dynamic content, closer to the websites people actually visit.
+
+**What Claude did:** nothing separate. Joseph pasted the poster's Takeaway text, interrupted, and re-sent it with the professor's Takeaway guideline as Turn 618, where it is answered.
+
+**Claude's answer (summary):** see Turn 618.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 618.
+
+### Turn 618 — 2026-12-08 17:13 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Takeaway 
+>
+> Close with your most important finding, limitations, and one specific change you would make next (optional). An unexpected result or a failed test is worth including if you can explain what it taught you.
+
+**What Claude did:** no project files changed apart from this log. Critiqued the poster's Takeaway against the professor's guideline (the most important finding; limitations; one next change; an unexpected result or failed test with its lesson) and the data. Section 5 holds the limitations and the "Unexpected" box, so sections 4 and 5 together cover the guideline. Checked the run manifest: only single-defense site versions were tested (baseline, shuffled, honeypot, poisoned, plus tarpit).
+
+**Found:**
+1. **"Layer defenses; a capable scraper gets past any single one"** recommends something the study never tested, since no combinations were run. It must be worded as untested (E5). Also, layering shuffling, poisoning and the honeypot would not obviously stop (d), which has all three skills.
+2. **"Against AI scrapers"** should be "LLM scrapers", the poster's term.
+3. **"The simple one"** should name (a), as in the corrected Fig. 6 caption.
+4. **The midterm tie** ("as my midterm predicted [5]") is missing.
+5. **The skill list's order** should match Table 1, Fig. 4 and Table 2 (shuffling, honeypot, poisoning, tarpit); "the first three" still means (d)'s skills.
+6. **"No test visitors"** in the honeypot recommendation (Turn 584's rule).
+7. **Optional:** the failed (c) honeypot run, with its lesson, could go in section 5, since the guideline says a failed test is worth including.
+
+Gave a tighter Takeaway with these fixes.
+
+**Claude's answer (summary):** the guideline check, the fixes, and the revised Takeaway.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It corrects an untested recommendation (E5).
+
+### Turn 619 — 2026-12-08 17:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> again the same wording, with the no single degfense stops every scraper, if someone just looked at the graphs, it shows that the d was cught so they might asumme it was stoped, so i think this wording needs to be redone
+
+**What Claude did:** no project files changed apart from this log. Joseph pointed out that "No single defense stops every scraper" still invites misreading: Figs. 4 and 5 show (d) *caught* by the tarpit, so a glance reader may think it was stopped. Claude reworded the Takeaway opener around skills ("Every defense can be beaten by one scraper skill") and spelled out (d)'s case in stop/catch terms:
+- shuffling and poisoning didn't stop it;
+- the honeypot never caught it;
+- the tarpit caught it only because it was set to ignore robots.txt.
+
+Verified the tarpit line against Test 6 (Nov 30): scrapers that obey robots.txt make 0 maze requests. Proposed the same opener for the banner, so the poster says it one way everywhere.
+
+**Claude's answer (summary):** the new opener and (d) lines, the matching banner sentence, and why the skill framing avoids the stop/catch confusion.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 620 — 2026-12-08 17:17 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should teh entire section look like, we can simplfy down some parts as well
+
+**What Claude did:** no project files changed apart from this log. Wrote the full simplified section 4 (Takeaway). It combines:
+- the skill-based opener and (d)'s stop/catch lines (Turn 619);
+- the Turn 618 fixes: LLM scrapers, (a), test visitors, the list order, and the untested combination wording;
+- shorter hidden-costs, scraper-cost and next-change lines.
+
+The "200× slower" line is worded without claiming that beating the defenses *caused* the slowness. Word count before and after is in the answer.
+
+**Claude's answer (summary):** the complete section 4 and what changed.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 621 — 2026-12-08 17:18 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also you said every defense can be beated by one scraper skill, but after it it just links the scrapers and what they do not what they are beat by
+
+**What Claude did:** no project files changed apart from this log. Joseph was right: the arrow list ("Shuffling → reading the on-screen order") reads as what each defense *does*, not what *beats* it. Rewrote each line as "beaten by a scraper that …", and replaced (d)'s "has the first three" with the three skills named outright, so readers don't have to count back up the list.
+
+**Claude's answer (summary):** the corrected list and (d)'s line, in the full section 4.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 622 — 2026-12-08 17:19 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> simplify this section down
+
+**What Claude did:** no project files changed apart from this log. Cut section 4 from about 190 words to 127. Kept:
+- the skill opener with "beaten by" on each line and [5];
+- (d)'s skills named, and the stop/catch verbs;
+- the hidden costs;
+- three recommendations;
+- the next change.
+
+Dropped:
+- the "Cost to scrapers" line, since Fig. 6's caption already states the 200×;
+- "Combine defenses", which was untested anyway;
+- the twice-loading scraper detail of the next change.
+
+The recommendations became one line.
+
+**Claude's answer (summary):** the shorter section 4 and what was dropped, with where each item still appears.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 623 — 2026-12-08 17:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and they wahat about the next section,
+
+**What Claude did:** nothing separate. The hook captured the first part of the same message here, and the full message as Turn 624; it is answered in Turn 624.
+
+**Claude's answer (summary):** see Turn 624.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 624.
+
+### Turn 624 — 2026-12-08 17:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and they wahat about the next section, i htink that if i was to do this again, i would try with a more complex site that reflects modern webpages instead of a simple testbed
+
+**What Claude did:** no project files changed apart from this log. Joseph's next change, if he did it again, is a more complex site that reflects modern webpages instead of a simple testbed.
+- **Section 4's "Next" line:** rewritten as a specific version of his idea (more pages, varied layouts, content loaded by JavaScript after the page opens). It no longer cites the midterm [5], since this idea is his own and not from the midterm.
+- **Section 5 (Surprises and limits):** revised from the poster's current text (169 words; the new version is 196 words, with the added midterm-change line), linking the first limitation to that next change:
+  - **Unexpected:** uses the per-field finding (Turn 607) and "LLM scrapers".
+  - **Changed from my midterm plan [5]:** the line is added (Turn 585).
+  - **Limitations:** two lines contradicted each other ("the scrapers knew nothing of the defenses" vs. "(d)'s 3 s wait was set to beat the 2 s swap"), so they are merged into one honest line. "AI model" became "LLM".
+  - The failed-test lesson was left out to save space.
+
+**Claude's answer (summary):** the new Next line, the revised section 5, and the contradiction found.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 625 — 2026-12-08 17:23 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok heres what it look slike now 
+> Every defense is beaten by one scraper skill, as my midterm predicted [5]:• Shuffling: beaten by reading the on-screen order• Honeypot: beaten by skipping hidden links• Poisoning: beaten by waiting• Tarpit: beaten by obeying robots.txt
+>
+> Scraper (d) reads the on-screen order, skips hidden links and waits, so nothing stopped it; only the tarpit caught it, because it ignored robots.txt.
+>
+> Hidden costs: pages didn't noticeably slow down, but shuffling breaks the screen-reader order (no automated check noticed) and poisoning shows fake values for 2 s [6].
+>
+> Recommendations: start with a honeypot (it caught every link-following scraper and no test visitors); use fake values against LLM scrapers; test reading order yourself.
+>
+> Next: repeat the tests on a site built like a modern webpage (more pages, varied layouts, content loaded by JavaScript) instead of a simple testbed, to see if the results still hold.
+>
+>
+> and this is section 5 
+>
+> Unexpected: scrambling cost the LLM only about a third of the fields (it still got 68% right), but fake values stopped it completely (0%) [6]. | Lesson: against LLM readers, change the values, not the order.
+>
+> Downside: the tarpit's visible link trapped 15 of 20 test visitors [6]. | Lesson: a trap people can see catches people too.
+>
+> Limitations:
+> One small, made-up site (10 pages, 70 fields) [6]; real sites may differ.
+> The scrapers knew nothing of the defenses [5]; real bots built to beat one would likely do better [1].
+> One small AI model (Llama 3.2 3B) [6]; larger models were not tested.
+> Designer bias: one project built both sides, and (d)'s 3 s wait was set to beat the 2 s swap [5].
+> Only 3 runs each, with no significance tests [5]; the visitor test used a script, not real people [6].
+> Checked: 936/936 recount checks agree · 18/19 results identical in a clean rerun · 7/7 planned tests pass [6]
+>
+>
+> with references
+
+**What Claude did:** no project files changed apart from this log. Checked Joseph's current section 4, section 5 and the references.
+- **Section 4:** matches the agreed text (Turns 622 and 624). The only issue is that the pasted bullets run together on one line; each needs its own line.
+- **Section 5:** still the old text. Five changes are needed (Turn 624):
+  1. "scrambling" → "shuffling"; "LLM readers" → "LLM scrapers";
+  2. the contradiction between "the scrapers knew nothing of the defenses" and "(d)'s wait was set to beat the swap";
+  3. "AI model" → "LLM";
+  4. the first limitation should lead into the Next line;
+  5. the "Changed from my midterm plan" line.
+
+  The Unexpected numbers are accurate ("about a third": a 31.9% drop; 68%; 0%).
+- **References:** checked from the poster text. All six are used in the body ([1] section 1 and Limitations; [2]–[4] section 1; [5] and [6] throughout). All are Joseph's sources (E3). The Tools line matches Fig. 1's reused list, and the Data & images line credits the site data, figures, screenshot and SLU logo.
+- **AI-use line:** it still omits that Claude drafted much of the poster's wording. Per D165, Joseph discloses that in the README; Claude noted it once, given how much text was drafted today, and left the choice to him.
+
+**Claude's answer (summary):** section 4 is done apart from the line breaks; section 5 to paste, with its changes; the reference check; and the AI-use note.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 626 — 2026-12-08 17:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> should there be a section on how the results were checked?
+
+**What Claude did:** no project files changed apart from this log. Answered whether the poster needs a section on how the results were checked. Not a separate section: the professor's outline has five parts, and its "Results and evidence" part already asks "how you tested it". Recommended moving the existing "Checked" line from section 5 (Surprises and limits) into section 3, right under the Tested / How line, and making it say what each check means. The numbers come from results/: the clean rerun matched 18 of 19 combinations, the independent recount agreed 936/936, and Tests 1–7 passed (7/7). The report's section 3 already covers this.
+
+**Claude's answer (summary):** no new section; move and expand the Checked line, with replacement text; section 5 gets shorter.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 627 — 2026-12-08 17:28 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok lets get our section 5 done
+
+**What Claude did:** no project files changed apart from this log. Gave the final section 5 (Surprises and limits):
+- Unexpected and Downside, each with its lesson;
+- the "Changed from my midterm plan [5]" line;
+- four limitations (the contradiction merged; the testbed limitation leads into the Next line);
+- the references unchanged.
+
+The Checked line moves to section 3 (Turn 626). The body is about the same length as the current box (169 words, including the Checked line), so it should fit. The failed-test lesson is offered as an optional extra line, if space allows.
+
+**Claude's answer (summary):** the final section 5, its length, and the optional failed-test line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 628 — 2026-12-08 17:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now where is the checked sction now and my thought is should i meantion how the results were checked
+
+**What Claude did:** no project files changed apart from this log. Answered where the Checked line now goes: section 3, directly under the Tested / How line, before Fig. 4. Said yes, mention it: the outline's "Results and evidence" asks *how you tested it*, and the checks are what make the numbers trustworthy. Showed the top of section 3 in order (heading, Tested, How with the three measures named per Turn 602, Checked), and said what each check proves. In the report it is already in section 3.
+
+**Claude's answer (summary):** where it goes, why to keep it, and the assembled top of section 3.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 629 — 2026-12-08 17:33 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and with that does the three measures show on the figures we have?
+
+**What Claude did:** no project files changed apart from this log. Mapped the three measures (D118) to the poster's visuals:
+- **accuracy:** Fig. 4's numbers, and Fig. 5's "data hidden" bars, which are the drop in accuracy;
+- **caught:** Fig. 4's words, and Fig. 5's "runs caught" bars;
+- **cost to visitors:** Table 2's four columns.
+
+Fig. 6 (time per page) is not one of the three; it is the midterm's time-per-page metric (M10), shown as the cost to scrapers. So every measure appears, but the How line doesn't mention Fig. 6's measure, or which figure shows which measure. Gave a How line that points each measure to its figure and adds time per page.
+
+**Claude's answer (summary):** yes, with the mapping table and the updated How line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 630 — 2026-12-08 17:33 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> also should i mention the 7 planned tests or ?
+
+**What Claude did:** no project files changed apart from this log. Advised on mentioning the 7 tests. Yes, briefly, inside the Checked line: say they are the midterm's planned tests (§5 Tests 1–7; checklist M11), which ties the poster to the plan, and optionally list what they cover in a few words. The details (input, expected, observed) go in the report (Table A1), not on the poster. Gave a short version and a version with the list. Noted, for honesty, that Test 4's by-eye part was done on the Nov 10 run (10/10), while the rerun's automated part passed.
+
+**Claude's answer (summary):** yes, in one line, with two versions.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 631 — 2026-12-08 17:34 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> no bu ti mean exclusively mention what those 7 test are
+
+**What Claude did:** no project files changed apart from this log. Joseph wants the 7 tests named explicitly. Listed the midterm's Tests 1–7 (§5; checklist M11) in plain words, each with what it checks and its final result, taken from the README's Testing table and the Nov 30 reports. Gave a poster-length list and a one-line compact version for tight space, and noted that the report covers them in Table A1.
+
+**Claude's answer (summary):** the 7 tests with results, and where they fit.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 632 — 2026-12-08 17:35 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i dont have enough room for that, can i get rid of a figure?
+
+**What Claude did:** no project files changed apart from this log. Measured each visual's area in the committed poster PPTX. Fig. 5 is the largest: its background is 15.2 × 6.3 in, plus its caption and question heading, about 8 in of height across the results column. Recommended removing **Fig. 5**:
+- Since the Fig. 4 changes (Turns 599–613), Fig. 4 shows the same results: accuracy, plus caught or not caught, and row (d)'s three red cells.
+- The reviewer found Fig. 5 confusing.
+- A graph still remains (Fig. 6), as the outline asks.
+- The report has no Fig. 5 anyway.
+
+Listed the follow-up edits:
+- renumber Fig. 6 to Fig. 5;
+- fix the "(Fig. 5)" references in Fig. 4's caption and the How line;
+- use the freed space for the 7-tests box.
+
+Also gave the alternatives considered and why they are worse: Fig. 2, Table 1, Fig. 6.
+
+**Claude's answer (summary):** remove Fig. 5, why, what to update, and what to put in its place.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 633 — 2026-12-08 17:36 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> does figure 4 and figure 5 play into each other or repeat informationm
+
+**What Claude did:** no project files changed apart from this log. Compared Figs. 4 and 5 cell by cell. Every Fig. 5 bar can be computed from a Fig. 4 cell:
+- **data hidden** = 100% minus the scraper's accuracy (every undefended baseline is 100%), e.g. shuffling (a) 5.7% → 94%, (c) 68.1% → 32%;
+- **runs caught** = "caught" (3 of 3 → 100%) or "not caught" (0 of 3 → 0%).
+
+So since Fig. 4 gained the caught / not caught words (Turns 599–613), Fig. 5 repeats it, in another form, with no new data. Before that change, Fig. 5 was the only place that showed the catches.
+
+**Claude's answer (summary):** they repeat; the mapping, with examples; this confirms removing Fig. 5 (Turn 632).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 634 — 2026-12-08 17:37 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> id rather have the bar graph though than the table i think? cvan we get rid of figure 4 and then change the caption of fig 5
+
+**What Claude did:** no project files changed apart from this log. Joseph prefers keeping the bar graph (Fig. 5) and removing the accuracy table (Fig. 4) (D172). Checked what the poster loses with Fig. 4:
+- the accuracy numbers themselves (5.7%, 68.1%, 0%, 100%);
+- the verdict words (stops / reduces / no effect);
+- the no-defense column.
+
+The main finding, section 1 and the How line all use "accuracy". So the bar graph's caption must connect the two: data hidden = 100% minus accuracy (every undefended baseline is 100%), and "stops" (accuracy under 10%) = more than 90% of the data hidden. Wrote the new heading and caption for the graph, renumbered it (Fig. 5 → Fig. 4, Fig. 6 → Fig. 5), and listed the reference updates (How line). The report keeps its own results table.
+
+**Claude's answer (summary):** yes; what changes; the new heading and caption; the renumbering and the reference fixes.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D172 (Interprets).
+
+### Turn 635 — 2026-12-08 17:38 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> oh how about this, lets just get rid of the three measures sentence at the top and cause thats what the figures and tables are and then mention the specific tests
+
+**What Claude did:** no project files changed apart from this log. Joseph's plan: drop the "How, on three measures" line, since the figures and tables show the measures, and list the specific 7 tests instead. Agreed, and checked what the How line carried that would be lost:
+- **Measure definitions:** stay in section 1's Success line and the graph's and Table 2's captions.
+- **The trap-log and Lighthouse methods:** stay in the captions, which name LCP and the test visitors.
+- **The source of the numbers:** moved into the Tested line.
+
+Wrote the new top of section 3: Tested (with the source of the numbers), Checked (the rerun and the recount), and the numbered list of the midterm's 7 tests with plain-word checks, verified against the README's Testing table. Word counts are in the answer.
+
+**Claude's answer (summary):** the new block, what moved where, and the length.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 636 — 2026-12-08 17:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> this is how my buddy set his up
+>
+> 6. How the results were checked
+> • 165 load-test runs on AWS (140 + 5 identical A/A controls + 20 breaker),
+> all valid; 2 failed attempts were repeated automatically.
+> • An effect counts only if the 5-run ranges do not overlap and it exceeds
+> the gap between identical runs (4.4 ms p95, 0 errors).
+> • 275 unit tests; retry and cache tests written before the code.
+> • make check-report compares every report table with regenerated data;
+> it found 3 typos and a table bug.
+> • A fresh clone, deployed from scratch, reproduced C4 Retry within the
+> reported range on all 7 metrics
+
+**What Claude did:** no project files changed apart from this log. Read the classmate's "6. How the results were checked" section and checked the matching facts in Joseph's results:
+- "Failed runs: none" in the rerun and c-tarpit summaries;
+- every scraper 70/70 in all 3 undefended runs;
+- the recount 936/936;
+- the 360× → 350× correction;
+- the hard-coded "SSIM 1.000" line (D167).
+
+Joseph stopped the logging command before it wrote anything.
+
+**Claude's answer (summary):** none; see Turns 637–638.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 637 — 2026-12-08 17:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> no i just like the format
+
+**What Claude did:** no project files changed. Joseph said he likes the classmate's *format* (short fact bullets). He then stopped the logging command again before it wrote anything, and asked Turn 638's question instead, so the section text was not given.
+
+**Claude's answer (summary):** none; see Turn 638.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 638 — 2026-12-08 17:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose
+
+**What Claude did:** no project files changed apart from this log. Answered whether the poster needs Fig. 4 (the accuracy table) when it has Fig. 5 (the bar graph): no, as D172 already decided. Listed what is lost and how each loss is covered:
+- **the accuracy numbers:** the caption says data hidden = 100% − accuracy;
+- **the verdict words:** the caption says over 90% hidden = stops;
+- **the no-defense column:** covered by the Results heading and the Tested line;
+- **the exact cell values:** keep the bar labels.
+
+The report keeps its full table.
+
+**Claude's answer (summary):** the loss table and the graph's caption.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D172 (Interprets) stands.
+
+### Turn 639 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of the rebuilt section 3]
+
+**What Claude did:** no project files changed apart from this log. Reviewed Joseph's rebuilt section 3 (screenshot): the Tested / How / Checked lines, the 7 planned tests list, the bar graph now Fig. 4, seconds per page now Fig. 5, and Table 2.
+- **Correct:** the content, the numbers and the captions match the agreed text.
+- **Fixes:**
+  1. The How line still points to the old numbers ("Figs. 4–5" should be "Fig. 4"; "(Fig. 6)" should be "(Fig. 5)").
+  2. The Checked line's "all 7 planned tests passed" repeats the list right below it; move it to the list heading, with [5].
+  3. "0.02 s" should be "0.020 s".
+  4. Optional: the crowded 100% labels on the bars.
+
+**Claude's answer (summary):** the section works; the four fixes with replacement text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 640 — 2026-12-08 17:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should this say:
+>
+> Tested: 4 scrapers on 5 versions of the site (no defense, then each defense), 3 runs each: 57 runs, as planned ((c) was not in the tarpit plan), plus 3 later runs of (c) on the tarpit.
+> How, on three measures: accuracy (answers scored against the 70 known answers; Figs. 4–5), caught (trap hits in the server's request log; Figs. 4–5), and cost to visitors (Lighthouse, axe-core and screenshots in Chromium, plus 20 simulated test visitors per trap; Table 2). Also measured: each scraper's time per page (Fig. 6). All numbers: the Nov 30 clean rerun, plus the Dec 7 runs of (c) on the tarpit [6].
+> Checked three ways: a clean rerun from a fresh copy of the code matched 18 of 19 results; an independent recount from the raw files agreed on all 936 checks; and all 7 planned tests passed [6].
+>
+>
+>
+> an d then what should be the caption for figure 4 now
+
+**What Claude did:** nothing separate. The hook captured the same message twice (Turns 640 and 641; 641 has the full last line), and it is answered in Turn 641.
+
+**Claude's answer (summary):** see Turn 641.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 641.
+
+### Turn 641 — 2026-12-08 17:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should this say:
+>
+> Tested: 4 scrapers on 5 versions of the site (no defense, then each defense), 3 runs each: 57 runs, as planned ((c) was not in the tarpit plan), plus 3 later runs of (c) on the tarpit.
+> How, on three measures: accuracy (answers scored against the 70 known answers; Figs. 4–5), caught (trap hits in the server's request log; Figs. 4–5), and cost to visitors (Lighthouse, axe-core and screenshots in Chromium, plus 20 simulated test visitors per trap; Table 2). Also measured: each scraper's time per page (Fig. 6). All numbers: the Nov 30 clean rerun, plus the Dec 7 runs of (c) on the tarpit [6].
+> Checked three ways: a clean rerun from a fresh copy of the code matched 18 of 19 results; an independent recount from the raw files agreed on all 936 checks; and all 7 planned tests passed [6].
+>
+>
+>
+> an d then what should be the caption for figure 4 now, the old fig 5
+
+**What Claude did:** no project files changed apart from this log. Gave the corrected top of section 3: the How line's figure references renumbered (Fig. 4 for accuracy and caught, Fig. 5 for time per page), and the Checked line without the 7-test phrase. The list heading now carries "(all passed) [5, 6]". Repeated the agreed Fig. 4 (bar graph) caption from D172, with "was set to ignore robots.txt".
+
+**Claude's answer (summary):** the three lines, the list heading, and the Fig. 4 caption.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 642 — 2026-12-08 17:48 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/e2adff22-WebscrapervsDefensePoster_Evenson_Joseph.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/15c2ea3a-WebscrapervsDefensePoster_Evenson_Joseph.pptx"
+
+**What Claude did:** checked Joseph's updated poster (PDF and PPTX; copied to the scratchpad as untrusted input).
+- **Validation:** `validate.py` passes; 48 × 36 in, one slide.
+- **Text and data:** extracted all the text and the chart data, and rendered the PDF. Chart data matches `results/`: bars 94.3 / 31.9 / 0 and 100s; seconds 0.014 / 0.02 / 3.04 / 5.03.
+- **Figure numbering and references:** consistent (Figs. 1–5, Tables 1–2; the How line now points to Fig. 4, Table 2 and Fig. 5). No "Protection", "scrambling" (apart from "scramble the HTML"), "simulated visitors" without "test", or "Fig. 6" remains in the visible text.
+- **Agreed changes still missing:**
+  1. "fields right" in 5 places: the main finding ×2, section 1's Success line, Fig. 1's box 4 and Fig. 3's Result line. It should be "accuracy" / "answers correct" (Turn 602).
+  2. The main finding still opens "no defense stopped every scraper", the wording Joseph worried about in Turn 619.
+  3. The tests list heading lacks "from my midterm plan (all passed) [5, 6]".
+  4. "0.02 s" should be "0.020 s".
+  5. Section 1's "visitors trapped" should be "test visitors trapped".
+  6. Optional: Fig. 3's caption still has no period.
+- **Committed:** this version as `poster/poster.pptx`, `.pdf` and the preview (60 dpi), after merging `main`, so the repository matches his current files. Opened a PR.
+
+**Claude's answer (summary):** what's correct, and the 6 remaining fixes with exact replacement text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It updates D165's files.
+
+### Turn 643 — 2026-12-08 17:53 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/b3d2593f-WebscrapervsDefensePoster_Evenson_Joseph.pdf" @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/0c96ab66-WebscrapervsDefensePoster_Evenson_Joseph.pptx"
+
+**What Claude did:** checked Joseph's re-sent poster (PDF and PPTX; untrusted input, copied to the scratchpad).
+- **Validation:** `validate.py` passes.
+- **Text diff against Turn 642's version:** the changes are exactly the requested fixes:
+  - the banner opens "every defense has a scraper skill that beats it", with "answers correct" and "100% accuracy";
+  - section 1 says "accuracy" and "test visitors trapped";
+  - Fig. 1's box 4 says "Accuracy · Caught · Cost";
+  - Fig. 3's Result line says "answers correct", and its caption now ends with a period.
+- **Rendered check:** the layout is clean.
+- **Left (optional):**
+  - the tests heading still says "The 7 planned tests to check results:";
+  - box 4 is missing a space ("Accuracy· Caught");
+  - "0.02 s" can stay, since 0.0199 rounds to 0.02 and changing it needs a chart number format.
+- **No "fields right", "Protection", "scrambling" or "Fig. 6"** in the visible text.
+- **Committed:** this version as `poster/poster.pptx`, `.pdf` and the preview, after merging `main` (PR #85).
+
+**Claude's answer (summary):** the poster is ready to print; two optional nits; PR #85 to merge.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It updates D165's files.
