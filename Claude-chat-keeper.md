@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J615 | 615 | (Fig. 6 screenshot) | Values right; caption overclaim ("200× slower than one they stop" is true only vs. (a)) fixed; "0.020 s"; simple caption |
 | J614 | 614 | (Fig. 5 screenshot) | All 16 bars match; heading "How well does each defense work against each scraper?"; caption without "Protection"; label tip |
 | J613 | 613 | and what should the title be of this table | "How much did each scraper get right, and was it caught?"; Fig. 5 now overlaps |
 | J612 | 612 | (simpler way to explain 100% no effect, not caught, caught) | Caption that teaches the cell: number = accuracy, word = what the defense did; two kinds of defense; accurate takeaway |
@@ -24388,4 +24389,24 @@ The caption also keeps the robots.txt condition and the later (c) runs.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 615 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Fig. 6, "What do the scrapers' skills cost them?": seconds per page on the undefended site, (a) 0.014 s, (b) 0.02 s, (d) 3.04 s, (c) 5.03 s, with its caption]
+
+**What Claude did:** no project files changed apart from this log. Checked Fig. 6 against `cells.csv` (baseline time per page: (a) 0.0145, (b) 0.0199, (d) 3.0379, (c) 5.0266 s). The bar values and the 350× ((c)/(a) = 347) are right.
+- **Overclaim found:** the caption says a scraper that beats shuffling and poisoning "runs about 200× slower than one they stop". That is only true against (a) (210×). Against (b) it is 152×, and poisoning also stops (c), which is *slower* than (d).
+- **Fix:** "about 200× slower than the raw HTML scraper (a)".
+- **Smaller points:**
+  - (b)'s label "0.02 s" should be "0.020 s", to match the precision of (a)'s label;
+  - the bars are sorted by time, which is fine;
+  - time per page is the midterm's own metric (M10), kept here (checklist B2).
+
+**Claude's answer (summary):** the data check, the overclaim and its fix, a simple caption with a takeaway, and the label tip.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It corrects an overclaim (E1, E5).
 
