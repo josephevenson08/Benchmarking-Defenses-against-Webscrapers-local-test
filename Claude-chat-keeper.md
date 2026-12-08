@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J640 | 640 | (what should the Tested / How / Checked lines say, and the Fig. 4 caption) | Lines with corrected figure numbers; Checked without the tests; list heading; Fig. 4 caption |
 | J639 | 639 | (screenshot of the rebuilt section 3) | Works; fix the How line's figure numbers, move "7 tests passed" into the list heading, 0.020 s, optional bar labels |
 | J638 | 638 | ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose | No: what's lost (accuracy numbers, verdict words, baseline column, cell values) and how the caption covers each (D172) |
 | J637 | 637 | no i just like the format | Joseph likes the classmate's bullet format; superseded by Turn 638 |
@@ -24942,6 +24943,44 @@ The report keeps its full table.
   4. Optional: the crowded 100% labels on the bars.
 
 **Claude's answer (summary):** the section works; the four fixes with replacement text.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 640 — 2026-12-08 17:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should this say:
+>
+> Tested: 4 scrapers on 5 versions of the site (no defense, then each defense), 3 runs each: 57 runs, as planned ((c) was not in the tarpit plan), plus 3 later runs of (c) on the tarpit.
+> How, on three measures: accuracy (answers scored against the 70 known answers; Figs. 4–5), caught (trap hits in the server's request log; Figs. 4–5), and cost to visitors (Lighthouse, axe-core and screenshots in Chromium, plus 20 simulated test visitors per trap; Table 2). Also measured: each scraper's time per page (Fig. 6). All numbers: the Nov 30 clean rerun, plus the Dec 7 runs of (c) on the tarpit [6].
+> Checked three ways: a clean rerun from a fresh copy of the code matched 18 of 19 results; an independent recount from the raw files agreed on all 936 checks; and all 7 planned tests passed [6].
+>
+>
+>
+> an d then what should be the caption for figure 4 now
+
+<!-- chat-keeper:pending -->
+
+### Turn 641 — 2026-12-08 17:46 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so what should this say:
+>
+> Tested: 4 scrapers on 5 versions of the site (no defense, then each defense), 3 runs each: 57 runs, as planned ((c) was not in the tarpit plan), plus 3 later runs of (c) on the tarpit.
+> How, on three measures: accuracy (answers scored against the 70 known answers; Figs. 4–5), caught (trap hits in the server's request log; Figs. 4–5), and cost to visitors (Lighthouse, axe-core and screenshots in Chromium, plus 20 simulated test visitors per trap; Table 2). Also measured: each scraper's time per page (Fig. 6). All numbers: the Nov 30 clean rerun, plus the Dec 7 runs of (c) on the tarpit [6].
+> Checked three ways: a clean rerun from a fresh copy of the code matched 18 of 19 results; an independent recount from the raw files agreed on all 936 checks; and all 7 planned tests passed [6].
+>
+>
+>
+> an d then what should be the caption for figure 4 now, the old fig 5
+
+**What Claude did:** no project files changed apart from this log. Gave the corrected top of section 3: the How line's figure references renumbered (Fig. 4 for accuracy and caught, Fig. 5 for time per page), and the Checked line without the 7-test phrase. The list heading now carries "(all passed) [5, 6]". Repeated the agreed Fig. 4 (bar graph) caption from D172, with "was set to ignore robots.txt".
+
+**Claude's answer (summary):** the three lines, the list heading, and the Fig. 4 caption.
 
 **Questions Claude asked:** none.
 
