@@ -705,6 +705,11 @@ Outside the text, Claude noted:
   - the LaTeX source.
 
 The midterm text itself isn't in the repository or Drive. Its items come from the chat-keeper's quotes and the Dec 5 draft's hypothesis section, and Joseph is to check them against his copy. | Critique without a fixed checklist | Claude, at Joseph's request | The professor's poster instructions and the handout's "Report Outline"; midterm §1, §2, §4, §5, §7 as quoted in this log; the handout §2. | Follows |
+| D172 | 634 | **The poster keeps the bar graph and drops the accuracy table** (Joseph: "id rather have the bar graph though than the table … can we get rid of figure 4 and then change the caption of fig 5"). The two had come to repeat each other (Turn 633), and space was needed for the 7 midterm tests.
+- **The graph becomes Fig. 4** (seconds per page becomes Fig. 5).
+- **Its caption** links its two measures to the poster's "accuracy" wording: data hidden = 100% − accuracy, and stops = more than 90% hidden (from the midterm's under-10% rule), plus runs caught for the traps.
+- **Lost:** the explicit verdict words, which the caption now states.
+- **The report** keeps its own results table. | Keep the table and drop the graph (Claude's Turn 632 suggestion) | Joseph | The professor's outline ("use graphs, tables, or annotated screenshots"); the midterm's §4 stop rule; D118; Turn 633. | Interprets |
 ---
 
 ## Questions register
@@ -1145,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J634 | 634 | id rather have the bar graph though than the table i think? can we get rid of figure 4 and then change the caption of fig 5 | Yes (D172): the graph becomes Fig. 4, with a caption linking data hidden and runs caught to accuracy and "stops"; renumbering and reference fixes |
 | J633 | 633 | does figure 4 and figure 5 play into each other or repeat information | They repeat: every Fig. 5 bar follows from a Fig. 4 cell; confirms removing Fig. 5 |
 | J632 | 632 | i dont have enough room for that, can i get rid of a figure? | Remove Fig. 5 (largest, now repeats Fig. 4, the reviewer found it confusing); renumber Fig. 6; fix references; use the space for the tests |
 | J631 | 631 | no but i mean exclusively mention what those 7 test are | The 7 midterm tests named in plain words, with results; poster list and a compact version |
@@ -24811,3 +24817,22 @@ So since Fig. 4 gained the caught / not caught words (Turns 599–613), Fig. 5 r
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 634 — 2026-12-08 17:37 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> id rather have the bar graph though than the table i think? cvan we get rid of figure 4 and then change the caption of fig 5
+
+**What Claude did:** no project files changed apart from this log. Joseph prefers keeping the bar graph (Fig. 5) and removing the accuracy table (Fig. 4) (D172). Checked what the poster loses with Fig. 4:
+- the accuracy numbers themselves (5.7%, 68.1%, 0%, 100%);
+- the verdict words (stops / reduces / no effect);
+- the no-defense column.
+
+The main finding, section 1 and the How line all use "accuracy". So the bar graph's caption must connect the two: data hidden = 100% minus accuracy (every undefended baseline is 100%), and "stops" (accuracy under 10%) = more than 90% of the data hidden. Wrote the new heading and caption for the graph, renumbered it (Fig. 5 → Fig. 4, Fig. 6 → Fig. 5), and listed the reference updates (How line). The report keeps its own results table.
+
+**Claude's answer (summary):** yes; what changes; the new heading and caption; the renumbering and the reference fixes.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D172 (Interprets).
