@@ -1150,6 +1150,9 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J638 | 638 | ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose | No: what's lost (accuracy numbers, verdict words, baseline column, cell values) and how the caption covers each (D172) |
+| J637 | 637 | no i just like the format | Joseph likes the classmate's bullet format; superseded by Turn 638 |
+| J636 | 636 | (shared a classmate's "How the results were checked" section) | Matching facts checked; logging stopped by Joseph |
 | J635 | 635 | get rid of the three measures sentence … and then mention the specific tests | Agreed; How line removed (its parts already in captions and section 1); new top of section 3 with the 7 tests listed |
 | J634 | 634 | id rather have the bar graph though than the table i think? can we get rid of figure 4 and then change the caption of fig 5 | Yes (D172): the graph becomes Fig. 4, with a caption linking data hidden and runs caught to accuracy and "stops"; renumbering and reference fixes |
 | J633 | 633 | does figure 4 and figure 5 play into each other or repeat information | They repeat: every Fig. 5 bar follows from a Fig. 4 cell; confirms removing Fig. 5 |
@@ -24856,3 +24859,69 @@ Wrote the new top of section 3: Tested (with the source of the numbers), Checked
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 636 — 2026-12-08 17:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> this is how my buddy set his up
+>
+> 6. How the results were checked
+> • 165 load-test runs on AWS (140 + 5 identical A/A controls + 20 breaker),
+> all valid; 2 failed attempts were repeated automatically.
+> • An effect counts only if the 5-run ranges do not overlap and it exceeds
+> the gap between identical runs (4.4 ms p95, 0 errors).
+> • 275 unit tests; retry and cache tests written before the code.
+> • make check-report compares every report table with regenerated data;
+> it found 3 typos and a table bug.
+> • A fresh clone, deployed from scratch, reproduced C4 Retry within the
+> reported range on all 7 metrics
+
+**What Claude did:** no project files changed apart from this log. Read the classmate's "6. How the results were checked" section and checked the matching facts in Joseph's results:
+- "Failed runs: none" in the rerun and c-tarpit summaries;
+- every scraper 70/70 in all 3 undefended runs;
+- the recount 936/936;
+- the 360× → 350× correction;
+- the hard-coded "SSIM 1.000" line (D167).
+
+Joseph stopped the logging command before it wrote anything.
+
+**Claude's answer (summary):** none; see Turns 637–638.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 637 — 2026-12-08 17:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> no i just like the format
+
+**What Claude did:** no project files changed. Joseph said he likes the classmate's *format* (short fact bullets). He then stopped the logging command again before it wrote anything, and asked Turn 638's question instead, so the section text was not given.
+
+**Claude's answer (summary):** none; see Turn 638.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 638 — 2026-12-08 17:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok honestly, do i need to have fig 4 if i have fig 5? what edo i lose
+
+**What Claude did:** no project files changed apart from this log. Answered whether the poster needs Fig. 4 (the accuracy table) when it has Fig. 5 (the bar graph): no, as D172 already decided. Listed what is lost and how each loss is covered:
+- **the accuracy numbers:** the caption says data hidden = 100% − accuracy;
+- **the verdict words:** the caption says over 90% hidden = stops;
+- **the no-defense column:** covered by the Results heading and the Tested line;
+- **the exact cell values:** keep the bar labels.
+
+The report keeps its full table.
+
+**Claude's answer (summary):** the loss table and the graph's caption.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D172 (Interprets) stands.
