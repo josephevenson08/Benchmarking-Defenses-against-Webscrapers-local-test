@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J612 | 612 | (simpler way to explain 100% no effect, not caught, caught) | Caption that teaches the cell: number = accuracy, word = what the defense did; two kinds of defense; accurate takeaway |
 | J611 | 611 | wait is that right? | Yes, with two caveats ("simpler" = (a), (b); the tarpit catch needs robots.txt ignored); exact version given |
 | J610 | 610 | well d doesnt beat them all, it gets caught it just doesnt get stoped by the tarpit | Correct: option 2 was wrong; (d) is never stopped but the tarpit catches it; corrected caption |
 | J609 | 609 | so i want it simple but also just a short something to give the reader to takeaway from it | Simple Fig. 4 caption with a one-line takeaway (main finding wording) |
@@ -24328,6 +24329,24 @@ Both statements are true, with two precision gaps:
 Gave the most precise version, which names the scrapers instead of saying "simpler".
 
 **Claude's answer (summary):** yes, with the two caveats and the exact version.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 612 — 2026-12-08 17:01 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what a simplier way to say this just so a reader can understand the multi value stuff like 100% no effect, not caught and caught difference
+
+**What Claude did:** no project files changed apart from this log. Wrote a Fig. 4 caption that teaches how to read a cell: the number is accuracy; the word is what the defense did.
+- Shuffling and poisoning try to lower the number (stops / reduces / no effect).
+- The honeypot and tarpit leave it alone and try to catch the scraper (caught / not caught).
+
+This explains why a cell can read "100% caught". It ends with an accurate takeaway: no defense stopped (d), and only the tarpit caught it, because it ignored robots.txt (Turn 611).
+
+**Claude's answer (summary):** the caption, plus an optional two-line key that makes the same split.
 
 **Questions Claude asked:** none.
 
