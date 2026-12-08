@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J595 | 595 | ok now key decision part | Key decision block: explain the order numbers, tie Result to "stops" and 5.7%, say how the class concept helped, optional reading-order catch, caption period |
 | J594 | 594 | table 1 now | Table 1: "Beaten by", "catches", the main finding's row order, a caption naming stop vs. catch, hidden vs. visible link |
 | J593 | 593 | simplify the explainations for the scrapers | Fig. 2 box texts simplified (same facts, same connecting words) |
 | J592 | 592 | ok fig 2 now | Fig. 2 critiqued (boxes accurate); fixes: robots.txt default, "right after it loads", "HTML", caption tied to Table 1's skills |
@@ -23995,6 +23996,27 @@ The rows are accurate. Fixes for clarity and connection:
 5. The honeypot is *hidden* and the tarpit's entrance is *visible*. That contrast explains 0 of 20 vs. 15 of 20 test visitors trapped and the Downside lesson, but the table doesn't show it.
 
 **Claude's answer (summary):** the verdict, the revised table and caption, and what each change connects to.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 595 — 2026-12-08 16:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok now key decision part
+
+**What Claude did:** no project files changed apart from this log. Critiqued the "Key decision: scramble the HTML, keep the page" block (the Fig. 3 screenshot and source excerpt, the caption, the orange callout, the Result line and the class-concept text), from Joseph's screenshot, against the outline (a design decision, and how a class concept *helped make it*) and the shared terms. Checked the source excerpt against the generated `conditions/shuffled/products/p1.html`: the Name label is order 0 and its value order 1, and "$89.99" follows "Name" in the source.
+- **Pass:** the decision, the concept, the worked example, and "0% of pixels changed" ("how the page looks").
+- **Fixes:**
+  1. Readers aren't told what the "order" numbers in the excerpt mean.
+  2. The Result line isn't tied to "stops" or Fig. 4's 5.7%.
+  3. The concept text names the idea but doesn't say how it *helped make* the decision, which is the outline's wording.
+  4. The decision's known cost (screen readers follow the HTML, so the reading order breaks; H4, Table 2) isn't mentioned. This is optional.
+  5. The caption has no period.
+
+**Claude's answer (summary):** the verdict and the revised block text.
 
 **Questions Claude asked:** none.
 
