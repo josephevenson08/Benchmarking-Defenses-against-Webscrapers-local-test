@@ -691,6 +691,20 @@ Outside the text, Claude noted:
 - `report/main.tex` (PR #84) holds the earlier wording and is not updated in this turn;
 - the README's "For the grader" section is only on PR #84;
 - the handout says "four links" but lists three, so "Commit to grade" is suggested as the fourth. | Leave the Turn 553 text | Claude, at Joseph's request | Final-project handout (§2 report: four headings, its items, the Blue Track evaluation, "How did you use LLMs?" as one short paragraph; §3 outline: title and subtitle, captions, credits; "What to submit"); D168. | Follows |
+| D171 | 574–575 | **A strict checklist for the final critique: `docs/final-report-checklist.md`** (Joseph: "i need a strict guidleine to see if everything revolves around my midterm and project", then "the biggest thing is seeing if we also match to the outline given by the professor for the poster").
+- **Part P, the professor's outline (P1–P15):** listed first and checked against the final poster. Result: 12 Pass; Fix for the Fig. 1 and Table 1 captions and Fig. 5's axis; borderline on visuals vs. text.
+- **Part A, the midterm (M1–M15):** the research question, the hypothesis and H1–H5, the tasks, design, metrics, tests, grid, scope, cut-lines and the AI split.
+- **Part B, changes (C1–C5):** each must be labelled as a change.
+- **Part C, the handout (R1–R8).**
+- **Part D, evidence (E1–E5).**
+- **Known gaps:**
+  - the report doesn't name H1–H5;
+  - time per page, the baseline gate and "no significance tests" are missing from the report;
+  - the research question is adapted;
+  - the task names are to be checked against midterm §1;
+  - the LaTeX source.
+
+The midterm text itself isn't in the repository or Drive. Its items come from the chat-keeper's quotes and the Dec 5 draft's hypothesis section, and Joseph is to check them against his copy. | Critique without a fixed checklist | Claude, at Joseph's request | The professor's poster instructions and the handout's "Report Outline"; midterm §1, §2, §4, §5, §7 as quoted in this log; the handout §2. | Follows |
 ---
 
 ## Questions register
@@ -1131,6 +1145,8 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J575 | 575 | the biggest thing is seeing if we also match to the outline given by the professor for the poster | Professor's outline (P1–P15) put first and checked against the poster: 12 Pass, 3 Fix, 1 borderline; fixes given |
+| J574 | 574 | i need a strict guidleine to see if everything revolves around my midterm and project igoing to now go section by section and we are going to critque it | Checklist `docs/final-report-checklist.md` (D171) |
 | J573 | 572–573 | also isnt protection a broad term used for this figure? (captured twice) | Yes: Fig. 5 mixes data hidden with runs caught; label each category by its measure and set the y-axis to "Success (%), higher = better" |
 | J571 | 571 | (shared feedback on the poster: clear in 10 seconds, logical structure, Fig. 3 excellent, honest results; Fig. 5 "Protection (%)" confusing) | Fig. 5 fix (axis title "higher = better"), and a 2-line feedback sentence for section 4 |
 | J570 | 570 | and im putting this on the poster | Poster-length main finding (428 vs 423 characters), with bolding; re-export the poster and re-send it |
@@ -23505,3 +23521,46 @@ The labels match the new main finding's "hide the data / catch the scraper". Cla
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 574 — 2026-12-08 15:39 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i need a strict guidleine to see if everything revolves around my midterm and project igoing to now go section by section and we are going to critque it
+
+**What Claude did:** wrote `docs/final-report-checklist.md`, a strict checklist for the section-by-section critique (D171), with four parts:
+- **A, the midterm (M1–M15):** the research question; the capability-matching hypothesis and H1–H5, taken from the Dec 5 draft's quotes of midterm §4; the five tasks; the design, metrics and decision rules; Tests 1–7; the 57-run grid; scope; the cut-lines; the AI-use split.
+- **B, changes from the midterm (C1–C5):** each must be labelled as a change.
+- **C, the handout (R1–R8).**
+- **D, evidence and consistency (E1–E5).**
+
+It also lists the gaps already found. The main one is that the 2-page report never names the midterm hypotheses.
+
+**Claude's answer (summary):** see Turn 575 (Joseph added that the professor's poster outline matters most).
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D171 (Follows).
+
+### Turn 575 — 2026-12-08 15:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> the biggest thing is seeing if we also match to the outline given by the professor for the poster
+
+**What Claude did:** added part **P, the professor's outline**, at the top of the checklist, since it governs both the poster and the report (the handout repeats it as "Report Outline"). Checked the final poster against each item (P1–P15), using the poster's extracted text and captions:
+- **Pass:** 12 items.
+- **Fix:** Fig. 1's and Table 1's captions don't say what to notice, and Fig. 5's broad "Protection" axis (the reviewer's point, Turn 573).
+- **Borderline:** visuals vs. text.
+
+On the poster, the midterm is cited only in Limitations and the next change, so Claude suggested "as my midterm predicted [5]" in the Takeaway. Committed and pushed.
+
+**Claude's answer (summary):**
+- the poster verdict per outline item;
+- 4 concrete poster fixes, each with replacement text;
+- the critique order: poster outline order first, then the report's four headings;
+- the checklist file.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D171 (Follows).
