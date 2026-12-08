@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J602 | 602 | fields right seems like a wierd name | Use the midterm's "accuracy" as the measure name and "answers correct" in sentences (matches "70 known answers"); replacement list |
 | J601 | 601 | (screenshots of the revised Fig. 4) | (c)'s tarpit fixed; still needed: the "100%*" asterisk, the key wording, a caption that matches the headers; column order optional |
 | J600 | 600 | so what should teh table look like | The full revised Fig. 4 with every cell, color, key and caption; (d)'s honeypot red so row (d) shows the three defenses it beat |
 | J599 | 599 | (Fig. 4 screenshot and caption) | Fig. 4: (c)'s tarpit cell is white (must fix); trap cells "caught"; defense names and order; "fields right"; shorter caption |
@@ -24154,3 +24155,17 @@ No changes needed; only optional formatting (bold labels).
 
 **Direction and fit:** no new decision.
 
+
+### Turn 602 — 2026-12-08 16:47 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> fields right seems like a wierd name
+
+**What Claude did:** no project files changed apart from this log. Joseph finds "fields right" an odd name. Proposed using the midterm's own measure name, **accuracy** (§4: correct ÷ 70; checklist M10), with "answers correct" in sentences, which matches the poster's "70 known answers" chip and section 2 heading. Listed every place on the poster and in the new texts that uses "fields right", with replacement wording. "Fields" stays where it describes the site (10 pages, 70 fields) or Table 2's reading-order column.
+
+**Claude's answer (summary):** the recommendation, why it ties to the midterm, and the replacement list.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It returns to the midterm's term (M10).
