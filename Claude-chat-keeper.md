@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J606 | 606 | ok so the adaptive, shuffling no effect, honepot and posioning no effect and then for tarpit it got caught? | Confirmed from the results: (d) 70/70 everywhere; honeypot not caught; tarpit caught (robots.txt ignored, about 22 s trapped) but all data taken |
 | J605 | 605 | also shouldnt the title be Accuracy test not lower accuracy because someone readmighty might assume that 100% means lowered accuracy | Heading: "How much did each scraper get right? (lower = the defense worked)", paired with Fig. 5's "higher = better" |
 | J604 | 604 | (screenshot of the updated Fig. 4) | The table is done; the caption still needs updating (given) |
 | J603 | 603 | waiot why is accuracy even said on the top left corner? | It's redundant with the question and caption; the corner should name the rows: "Scraper" |
@@ -24215,6 +24216,24 @@ The small circular-arrow icon under the caption looks like PowerPoint's rotate h
 **What Claude did:** no project files changed apart from this log. Agreed with Joseph's concern: the cells show each scraper's accuracy, not how much it dropped, so "Which defenses lower accuracy?" next to many 100% cells is easy to misread. Kept the poster's question-style headings (D152; the other three visuals use questions) and recommended "How much did each scraper get right?" with "(lower = the defense worked)". This pairs with Fig. 5's planned "Success (%), higher = better", so each figure says which direction is good. "Accuracy test" was not recommended, because it doesn't say what the numbers mean.
 
 **Claude's answer (summary):** the new heading, why, and two alternatives.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 606 — 2026-12-08 16:53 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok so the adaptive, shuffling no effect, honepot and posioning no effect and then for tarpit it got caught?
+
+**What Claude did:** no project files changed apart from this log. Confirmed row (d) of Fig. 4 against `results/2026-12-07-results-all/cells.csv`. On every site version, (d) got 70/70 in all 3 runs:
+- **Shuffling:** no effect.
+- **Poisoning:** no effect.
+- **Honeypot:** detection 0, so never caught.
+- **Tarpit:** entered the maze in 3 of 3 runs and was trapped about 22 s per run, because those runs ignored robots.txt; it still got 70/70.
+
+**Claude's answer (summary):** yes, with the one nuance: on the honeypot it's "not caught" rather than "no effect", and on the tarpit it was caught but still got all the data.
 
 **Questions Claude asked:** none.
 
