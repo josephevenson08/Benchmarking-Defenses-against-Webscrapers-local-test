@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J587 | 587 | because we lowered the amount of metrics | Success line rebuilt on the three measures (D118), with Table 2's cost columns; page look stays in Table 2's caption |
 | J586 | 586 | ok so what should section 1 say | The final section 1 text (1,011 characters; fits) |
 | J585 | 585 | relate it to our changes we made, the midterm wont have this updated | Midterm wording → change (decision) → final wording map (checklist B2); a "Changed from my midterm plan [5]" line for the poster |
 | J584 | 584 | and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research | Term map across the poster, main finding and research question; 4 mismatches fixed (visual fidelity, baseline vs undefended, caught vs trapped, "Protection") |
@@ -23764,3 +23765,22 @@ Gave the term map (term, meaning, where used) and the exact fixes, and updated s
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 587 — 2026-12-08 16:04 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> because we lowered the amount of metrics
+
+**What Claude did:** no project files changed apart from this log. Joseph pointed out that the metrics were cut down after the Nov 23 scrum meeting (D118: accuracy, detection rate, cost to visitors). Claude rewrote section 1's success line around those three measures, named in the poster's own terms:
+- fields right, with stops / reduces / no effect;
+- runs caught, for the traps;
+- cost to visitors, with Table 2's four columns exactly: load time, reading order, time fake values are shown, test visitors trapped.
+
+"How the page looks" comes out of the success line, since it is not one of the three measures. It stays as the extra check in Table 2's caption ("Once loaded, the pages looked the same"), which still covers the research question's "visual fidelity". The new text is 1,029 characters, against the current 1,037.
+
+**Claude's answer (summary):** the corrected section 1, and how each measure links to the D118 change, Figs. 4 and 5, and Table 2.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision. It applies D118 (Interprets).
