@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J629 | 629 | and with that does the three measures show on the figures we have? | Yes: accuracy in Figs. 4–5, caught in Figs. 4–5, cost in Table 2; Fig. 6 is the extra time-per-page measure; How line points to each figure |
 | J628 | 628 | ok now where is the checked sction now and my thought is should i meantion how the results were checked | Yes: one line in section 3 under Tested / How; the assembled top of section 3 |
 | J627 | 627 | ok lets get our section 5 done | Final section 5 (Checked line moved to section 3); about the same length as now; optional failed-test line |
 | J626 | 626 | should there be a section on how the results were checked? | No new section; move the Checked line into section 3 under Tested / How, expanded to say what each check means |
@@ -24712,6 +24713,25 @@ The Checked line moves to section 3 (Turn 626). The body is about the same lengt
 **What Claude did:** no project files changed apart from this log. Answered where the Checked line now goes: section 3, directly under the Tested / How line, before Fig. 4. Said yes, mention it: the outline's "Results and evidence" asks *how you tested it*, and the checks are what make the numbers trustworthy. Showed the top of section 3 in order (heading, Tested, How with the three measures named per Turn 602, Checked), and said what each check proves. In the report it is already in section 3.
 
 **Claude's answer (summary):** where it goes, why to keep it, and the assembled top of section 3.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 629 — 2026-12-08 17:33 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and with that does the three measures show on the figures we have?
+
+**What Claude did:** no project files changed apart from this log. Mapped the three measures (D118) to the poster's visuals:
+- **accuracy:** Fig. 4's numbers, and Fig. 5's "data hidden" bars, which are the drop in accuracy;
+- **caught:** Fig. 4's words, and Fig. 5's "runs caught" bars;
+- **cost to visitors:** Table 2's four columns.
+
+Fig. 6 (time per page) is not one of the three; it is the midterm's time-per-page metric (M10), shown as the cost to scrapers. So every measure appears, but the How line doesn't mention Fig. 6's measure, or which figure shows which measure. Gave a How line that points each measure to its figure and adds time per page.
+
+**Claude's answer (summary):** yes, with the mapping table and the updated How line.
 
 **Questions Claude asked:** none.
 
