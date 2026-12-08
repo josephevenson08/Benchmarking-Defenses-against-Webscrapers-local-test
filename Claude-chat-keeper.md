@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J616 | 616 | (Table 2 screenshot) | All 16 cells match the cost and false-positive results; "test visitors"; bold glitch; keep the row order (and match Table 1 to it); simple caption |
 | J615 | 615 | (Fig. 6 screenshot) | Values right; caption overclaim ("200× slower than one they stop" is true only vs. (a)) fixed; "0.020 s"; simple caption |
 | J614 | 614 | (Fig. 5 screenshot) | All 16 bars match; heading "How well does each defense work against each scraper?"; caption without "Protection"; label tip |
 | J613 | 613 | and what should the title be of this table | "How much did each scraper get right, and was it caught?"; Fig. 5 now overlaps |
@@ -24409,4 +24410,32 @@ The caption also keeps the robots.txt condition and the later (c) runs.
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision. It corrects an overclaim (E1, E5).
+
+### Turn 616 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of Table 2, "What does each defense cost visitors?", with columns Extra load time / Fields in the wrong reading order / Time fake values are shown / Test visitors trapped, the highlighted cells, and the caption]
+
+**What Claude did:** no project files changed apart from this log. Checked every value against `results/rerun-user-cost/cost.csv` and `results/2026-11-30-false-positive/report.json`. All 16 cells match:
+- LCP +0.09 / +0.29 / +1.36 / +0.01 ms, shown rounded as 0 / 0 / 1 / 0 ms;
+- reading order 70 / 0 / 0 / 0;
+- fakes on screen 2.03 s (the maximum, 2.0326);
+- test visitors trapped 0 of 20 and 15 of 20.
+
+The caption's claims are also supported: SSIM ≥ 0.999 (tarpit 0.9991, 0.0146% of pixels, from its link); axe-core 0 violations for every defense ("no automated check caught").
+
+**Fixes:**
+1. "15 of 20 simulated visitors" should be "test visitors" (Turn 584's rule).
+2. A formatting glitch in the caption: the bold starts mid-word ("O" plain, then "nce loaded…" bold).
+3. The row order (shuffling, honeypot, poisoning, tarpit) matches Fig. 4's columns, so it stays; Table 1 should then use the same order rather than Turn 594's swap.
+4. The red underlines under "ms" are only spell-check.
+
+Gave a simpler caption with a takeaway. The table links to section 1's four cost items and to midterm H4 (shuffling's cost goes unflagged).
+
+**Claude's answer (summary):** the data check, the fixes, the caption, and the order note.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
 
