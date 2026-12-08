@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J645 | 645 | and this can be printed on a 36x48 without changes? | Yes: the PDF is 48 × 36 in, fonts embedded, images fine; print at 100% |
 | J644 | 644 | ok im going to print this out now | QR code checked; printing checklist; PR #85 to merge |
 | J643 | 643 | (uploaded the fixed poster PDF and PPTX) | Fixes confirmed (banner, accuracy ×4, test visitors, period); ready to print; optional: tests heading, a missing space; files committed |
 | J642 | 642 | (uploaded the updated poster PDF and PPTX) | Valid; data and figure references right; 6 fixes left ("fields right" ×5, the banner opener, the tests heading, 0.020 s, "test visitors", the Fig. 3 period); files committed |
@@ -25056,6 +25057,24 @@ The report keeps its full table.
 **What Claude did:** no project files changed apart from this log. Before printing, decoded the poster's QR code from the committed PDF (zxing-cpp) to confirm it opens the repository. Gave printing tips: print the PDF, not the PPTX; 48 × 36 in landscape at 100% / actual size; the SLU library or FedEx; scan the QR on the proof.
 
 **Claude's answer (summary):** the QR check result, the printing checklist, and that PR #85 is still to merge.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 645 — 2026-12-08 17:57 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> and this can be printed on a 36x48 without changes?
+
+**What Claude did:** no project files changed apart from this log. Checked the final PDF for printing:
+- **Page size:** 3455.4 × 2590.92 pt = 47.99 × 35.98 in, i.e. 48 × 36 landscape. The 0.01–0.02 in difference is rounding in PowerPoint's units.
+- **Fonts:** all 7 are embedded (Arial, Calibri, Courier New).
+- **Images:** the SLU logo at 200 ppi, the QR code at 284 ppi (1-bit, sharp), and the Fig. 3 screenshot at 105 ppi (fine at viewing distance, slightly soft up close).
+- **Charts:** native vectors.
+
+**Claude's answer (summary):** yes, it prints at 36 × 48 in as is, with what to tell the print shop.
 
 **Questions Claude asked:** none.
 
