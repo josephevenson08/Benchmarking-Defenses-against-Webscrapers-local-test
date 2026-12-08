@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J599 | 599 | (Fig. 4 screenshot and caption) | Fig. 4: (c)'s tarpit cell is white (must fix); trap cells "caught"; defense names and order; "fields right"; shorter caption |
 | J598 | 598 | ok now section 3 (heading, Tested / How, guideline) | Heading kept; Tested explains 57 (no (c) in the tarpit plan); How names the three measures; "test visitors" |
 | J597 | 597 | (pasted the final key decision text) | Checked: correct and connected; approved, optional bolding |
 | J596 | 596 | simpliy the paragrapgh and the class concept | Paragraph and class-concept line each cut to one sentence |
@@ -24085,6 +24086,27 @@ No changes needed; only optional formatting (bold labels).
   3. "Simulated visitors" should be "simulated test visitors" (the Turn 584 rule).
 
 **Claude's answer (summary):** the verdict and the revised Tested / How line. The heading stays. Fig. 4 is next.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 599 — 2026-12-08 16:33 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> Fig. 4  Accuracy, mean of 3 runs. Green: the defense stops the scraper (under 10%); yellow: reduces it; red: no effect; grey: baseline, and the two traps, which catch scrapers instead (Fig. 5). Shuffling stops (a) and (b) and reduces (c); poisoning stops (a)–(c); nothing lowers (d). The LLM kept 68% on the shuffled site by spotting values by their form [6].
+
+**What Claude did:** no project files changed apart from this log. Critiqued Fig. 4 (the accuracy grid, its key and caption, from Joseph's screenshot). Read the grid's cells and fill colors from the committed poster PPTX. All values match `results/` (E1).
+
+**Found:**
+1. **(c)'s tarpit cell is white (FFFFFF)** while every other trap and no-defense cell is grey (ECEFF3). It was left over from adding the Dec 7 runs (D159). It also has no "later runs" marker.
+2. **The trap cells say "no effect".** That is true for accuracy, but it reads as if the honeypot and tarpit failed, which conflicts with the main finding ("caught"). Proposed second line: "caught" or "not caught".
+3. **Column names** ("shuffled", "poisoned", "baseline") differ from the defense names everywhere else, and the column order is shuffling, honeypot, poisoning, tarpit rather than the main finding's shuffling, poisoning, honeypot, tarpit.
+4. **The corner cell "Accuracy"** vs section 1's measure name "fields right".
+5. **The caption** is long and uses "baseline".
+
+**Claude's answer (summary):** the verdict, the cell and header fixes (the white cell is the must-fix), the key, a shorter caption, and how to reorder the columns.
 
 **Questions Claude asked:** none.
 
