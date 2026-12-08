@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J591 | 591 | (screenshots of section 2) we'll go one at a time | Fig. 1 critiqued: what to notice in the caption, box 4 shows the three measures, box 3 shows 3 runs; new text |
 | J590 | 590 | (pasted the approach outline) can we simply some of this down? | Section 2 simplified; one-line Solution statement added; mapped to each outline requirement |
 | J589 | 589 | ok sectiuon 2 (pasted the Fig. 1–3 captions, Table 1, the Fig. 3 text) | Critique: 6 fixes (Fig. 1 notice, Fig. 2 skills, Table 1 "Beaten by" and "catches", the defense order, Fig. 3 period and link to "stops") with replacement text |
 | J588 | 588 | any way to shorten this | Section 1 shortened (926 characters) with the same content and citations |
@@ -23906,6 +23907,24 @@ Added a one-line **Solution** statement under the heading, which the outline ask
 A first draft came out longer (234 words vs 225, because of the added Solution line), so it was cut again to 211 words, with the Solution line included.
 
 **Claude's answer (summary):** the simplified section 2 element by element, and how each part meets the outline.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 591 — 2026-12-08 16:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> we'll go one at a time
+
+**What Claude did:** no project files changed apart from this log. Joseph shared screenshots of section 2 (Fig. 1 with its four flow boxes and caption, Fig. 2's scraper boxes, Table 1, and Fig. 3 with its text) and asked to go one at a time. Critiqued **Fig. 1 only**, against the outline (a labelled diagram; built vs. reused; what to notice) and the shared terms. Found:
+1. The caption doesn't say what to notice.
+2. Box 4 names tools ("70 fields · Lighthouse, axe-core") rather than the three measures (D118: fields right, caught, cost to visitors), which section 1's success line now names.
+3. Box 3 lists "Playwright, Ollama", but scraper (a) uses neither (requests and Beautiful Soup), and the 3 runs aren't shown.
+4. The red squiggle under "pixelmatch" is only Word's or PowerPoint's spell-check on a tool name; it won't print.
+
+**Claude's answer (summary):** the verdict, new text for boxes 3 and 4, and a shorter caption with what to notice. Fig. 2 comes next.
 
 **Questions Claude asked:** none.
 
