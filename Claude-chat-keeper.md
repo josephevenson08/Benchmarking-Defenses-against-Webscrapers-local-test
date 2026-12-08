@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J601 | 601 | (screenshots of the revised Fig. 4) | (c)'s tarpit fixed; still needed: the "100%*" asterisk, the key wording, a caption that matches the headers; column order optional |
 | J600 | 600 | so what should teh table look like | The full revised Fig. 4 with every cell, color, key and caption; (d)'s honeypot red so row (d) shows the three defenses it beat |
 | J599 | 599 | (Fig. 4 screenshot and caption) | Fig. 4: (c)'s tarpit cell is white (must fix); trap cells "caught"; defense names and order; "fields right"; shorter caption |
 | J598 | 598 | ok now section 3 (heading, Tested / How, guideline) | Heading kept; Tested explains 57 (no (c) in the tarpit plan); How names the three measures; "test visitors" |
@@ -24132,3 +24133,24 @@ No changes needed; only optional formatting (bold labels).
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 601 — 2026-12-08 (added by Claude; the hook did not capture this message)
+
+**Joseph's prompt (verbatim):**
+
+> [Image: screenshot of the revised Fig. 4] [Request interrupted by user] [Image: screenshot of the revised Fig. 4, with the caption ending "*Later runs (Dec 7)."]
+
+**What Claude did:** no project files changed apart from this log. Checked the revised Fig. 4 in Joseph's second screenshot against Turn 600's layout.
+- **Done:** (c)'s tarpit cell is now grey; the trap cells say "caught"; (d)'s honeypot is red "not caught"; the caption is updated.
+- **Still to fix:**
+  1. The caption's "*Later runs (Dec 7)" has no asterisk in any cell; (c)'s tarpit should read "100%*".
+  2. The key still says "no effect" and "baseline", though red now also means "not caught" and grey also means "caught".
+  3. The caption says "Fields right" and "no defense", while the table header still says "Accuracy" and "baseline".
+  4. The column order is still shuffling, honeypot, poisoning, tarpit (optional).
+
+**Claude's answer (summary):** what's fixed, the 3 remaining fixes and the optional one, and a caption that matches the table's current headers.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
