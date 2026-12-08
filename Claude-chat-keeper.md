@@ -23644,7 +23644,7 @@ Checked each version's length against the current banner (423 characters). The n
 >
 > revamp the last sentence i dont like how it sayd it beats all three and then says only tarpit caught it
 
-**What Claude did:** no project files changed apart from this log. Rewrote the ending so it no longer says (d) "beat all three" and then that "the tarpit caught it". The ending now separates the two questions: did (d) get the data (100% on all four site versions, checked in `cells.csv`), and was (d) caught (the honeypot never; the tarpit, only because the runs ignored robots.txt). The banner is 395 characters, within the current 423.
+**What Claude did:** no project files changed apart from this log. Rewrote the ending so it no longer says (d) "beat all three" and then that "the tarpit caught it". The ending now separates the two questions: did (d) get the data (100% on all four site versions, checked in `cells.csv`), and was (d) caught (the honeypot never; the tarpit, only because the runs ignored robots.txt). The banner is 399 characters, within the current 423.
 
 **Claude's answer (summary):** the revised banner, why the old ending felt contradictory, and one shorter alternative ending.
 
