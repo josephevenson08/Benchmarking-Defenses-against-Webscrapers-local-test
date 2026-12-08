@@ -61,6 +61,31 @@ This outline came with the poster instructions, and it appears again in the fina
 | C4 | Scraper (e) dropped (D128) | "Dropped at the Dec 1 cut-line; its parts of H1 and H2 are untested" |
 | C5 | The supplementary (c) tarpit runs (D158) | "Run later (Dec 7)", outside the 57 |
 
+### B2. Wording: what the midterm said, what changed, and what the poster and report now say
+
+The midterm keeps its original wording. The poster and report use the final wording, and **say once that it changed**, so that a reader holding the midterm isn't confused.
+
+| Midterm wording | What changed (when, decision, why) | Final wording (poster and report) |
+|---|---|---|
+| "four scrapers **of increasing capability**" | Each scraper has abilities the others lack; they are not a ladder (Dec 7, D154) | "4 scrapers", each with the **skills** it has |
+| Five scrapers, (a)–(e) | Vision scraper (e) dropped at the **Dec 1 cut-line**: too slow on the CPU-only laptop (D128) | "4 scrapers"; (e) appears only as **dropped** (Table 1 task 4 "Half"; Fig. 1 in grey) |
+| Ambitious order: poisoning and (d), then (c) and (e) | Nov 16 scrum: build **(c) and (d) first** (D66, D67) | "Most important change" (report section 1) |
+| "an **optional** tarpit" (If time permits, gated) | Started early by choice (D106); done Nov 25 (D122) | "4 defenses"; tarpit task "Done" |
+| Tarpit runs for (a), (b), (d) | (c) added later, Dec 7 (D158) | "57 runs, **plus 3 later runs of (c)** on the tarpit"; "*Run later (Dec 7)" |
+| Metrics: accuracy, fake-value rate, **honeypot hits**, time per page, user cost | Nov 16: standard metrics added (D68–D71); Nov 23: the report leads with **three measures** (D118) | **fields right** (accuracy); **caught, x of 3 runs** (honeypot hits → detection rate); **cost to visitors**; time per page stays as Fig. 6 ("skills cost time") |
+| (no false-positive check) | Added after the scrum (D68, D123) | "**test visitors trapped**" (0 of 20; 15 of 20) |
+| User cost: pixel difference, Lighthouse, axe-core, reading order | SSIM added (D71); seconds of fakes on screen measured (D114) | "**how the page looks**" (0% of pixels changed, SSIM ≥ 0.999); "fake values shown 2.03 s" |
+| "baseline" | Same thing, but plainer for the poster | "**undefended site**"; where "baseline" stays (Fig. 4), define it once: "baseline (the undefended site)" |
+| Hypothesis: "**capability matching**" | Unchanged | "each defense is beaten by **one skill**". Say once that this is the midterm's hypothesis [5] |
+| H5: "no single defense stops every scraper" | Unchanged | The main finding |
+| "stops" (under 10%), "reduces" | Unchanged; "**caught**" added for the traps (D118) | stops / reduces / no effect; caught |
+| Midterm AI split: Joseph writes (d) and the defenses | Claude wrote (d) (D99) and `poisoned.js` (D110), and drafted the report and poster (D132, D135) | AI-use line (poster), "How did you use LLMs?" (report), README |
+| Due Dec 10; tag by Dec 8 | Handout: poster session Dec 10; the rest due **Dec 12** | README, Milestone 4 |
+
+**Where each change is stated, so readers can connect it to the midterm:**
+- **Report:** section 1's "most important change" (the reorder, (e) dropped, poisoning and the tarpit built); Table 1's status column; Fig. 1's orange and grey parts.
+- **Poster:** "plus 3 later runs of (c)". Nothing else says what changed, so **add one line**: *"Changed from my midterm plan [5]: (c) and (d) were built first after instructor feedback, and the vision scraper (e) was dropped (too slow on a CPU)."*
+
 ## C. The handout's requirements (report)
 
 | ID | Requirement |

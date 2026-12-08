@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J585 | 585 | relate it to our changes we made, the midterm wont have this updated | Midterm wording → change (decision) → final wording map (checklist B2); a "Changed from my midterm plan [5]" line for the poster |
 | J584 | 584 | and this relates beack to main finding, my goal is just make sure thewording is connected to everywhere else including my research | Term map across the poster, main finding and research question; 4 mismatches fixed (visual fidelity, baseline vs undefended, caught vs trapped, "Protection") |
 | J583 | 583 | any way to make it less wordy? but keep the correctness | Section 1 cut to 998 characters (shorter than now) with every required element kept |
 | J582 | 581–582 | ok now section 1 (Problem and goal requirement; captured twice) | Critique (5 gaps) and revised section 1 tied to the midterm [5]; cut list if it overflows |
@@ -23725,3 +23726,26 @@ Gave the term map (term, meaning, where used) and the exact fixes, and updated s
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 585 — 2026-12-08 16:02 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> relate it to our changes we made, the midterm wont have this updated
+
+**What Claude did:**
+- Mapped each midterm term to what changed and to the final poster and report wording, with dates and decision IDs:
+  - the scrapers aren't a ladder (D154); (e) dropped (D128);
+  - (c) and (d) first (D66–D67); the tarpit built early (D106, D122); the (c) tarpit runs (D158);
+  - the metrics (D68–D71, D118): honeypot hits → caught; false positives → test visitors trapped; SSIM → how the page looks;
+  - baseline → undefended site; capability matching → "one skill" (unchanged);
+  - the AI-split deviations; the Dec 12 deadline.
+- Added the mapping to `docs/final-report-checklist.md` as part B2.
+- Checked the poster's text: it never mentions (e), the midterm hypothesis or the plan change, apart from "plus 3 later runs of (c)". So Claude proposed one "Changed from my midterm plan [5]" line for the poster.
+- Committed and pushed.
+
+**Claude's answer (summary):** the mapping, where each change must be stated, and the one poster line.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (it extends D171's checklist).
