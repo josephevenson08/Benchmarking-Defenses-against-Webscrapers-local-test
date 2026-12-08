@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J627 | 627 | ok lets get our section 5 done | Final section 5 (Checked line moved to section 3); about the same length as now; optional failed-test line |
 | J626 | 626 | should there be a section on how the results were checked? | No new section; move the Checked line into section 3 under Tested / How, expanded to say what each check means |
 | J625 | 625 | (pasted current sections 4 and 5, with references) | Section 4 done (fix line breaks); section 5 still old (5 changes); references all used and from his sources; AI-use note |
 | J624 | 623–624 | (next section; captured twice; if I did this again I'd use a more complex site that reflects modern webpages) | Section 4's Next line is now his idea; section 5 revised (linked limitation, midterm-change line, contradiction in the limitations fixed) |
@@ -24676,6 +24677,26 @@ The recommendations became one line.
 **What Claude did:** no project files changed apart from this log. Answered whether the poster needs a section on how the results were checked. Not a separate section: the professor's outline has five parts, and its "Results and evidence" part already asks "how you tested it". Recommended moving the existing "Checked" line from section 5 (Surprises and limits) into section 3, right under the Tested / How line, and making it say what each check means. The numbers come from results/: the clean rerun matched 18 of 19 combinations, the independent recount agreed 936/936, and Tests 1–7 passed (7/7). The report's section 3 already covers this.
 
 **Claude's answer (summary):** no new section; move and expand the Checked line, with replacement text; section 5 gets shorter.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 627 — 2026-12-08 17:28 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok lets get our section 5 done
+
+**What Claude did:** no project files changed apart from this log. Gave the final section 5 (Surprises and limits):
+- Unexpected and Downside, each with its lesson;
+- the "Changed from my midterm plan [5]" line;
+- four limitations (the contradiction merged; the testbed limitation leads into the Next line);
+- the references unchanged.
+
+The Checked line moves to section 3 (Turn 626). The body is about the same length as the current box (169 words, including the Checked line), so it should fit. The failed-test lesson is offered as an optional extra line, if space allows.
+
+**Claude's answer (summary):** the final section 5, its length, and the optional failed-test line.
 
 **Questions Claude asked:** none.
 
