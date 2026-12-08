@@ -1145,6 +1145,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J625 | 625 | (pasted current sections 4 and 5, with references) | Section 4 done (fix line breaks); section 5 still old (5 changes); references all used and from his sources; AI-use note |
 | J624 | 623–624 | (next section; captured twice; if I did this again I'd use a more complex site that reflects modern webpages) | Section 4's Next line is now his idea; section 5 revised (linked limitation, midterm-change line, contradiction in the limitations fixed) |
 | J622 | 622 | simplify this section down | Section 4 cut to 127 words; dropped items noted (200× stays in the Fig. 6 caption) |
 | J621 | 621 | (the list shows what defenses do, not what beats them) | List rewritten as "beaten by a scraper that …"; (d)'s skills named outright |
@@ -24608,6 +24609,58 @@ The recommendations became one line.
   - The failed-test lesson was left out to save space.
 
 **Claude's answer (summary):** the new Next line, the revised section 5, and the contradiction found.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 625 — 2026-12-08 17:23 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok heres what it look slike now 
+> Every defense is beaten by one scraper skill, as my midterm predicted [5]:• Shuffling: beaten by reading the on-screen order• Honeypot: beaten by skipping hidden links• Poisoning: beaten by waiting• Tarpit: beaten by obeying robots.txt
+>
+> Scraper (d) reads the on-screen order, skips hidden links and waits, so nothing stopped it; only the tarpit caught it, because it ignored robots.txt.
+>
+> Hidden costs: pages didn't noticeably slow down, but shuffling breaks the screen-reader order (no automated check noticed) and poisoning shows fake values for 2 s [6].
+>
+> Recommendations: start with a honeypot (it caught every link-following scraper and no test visitors); use fake values against LLM scrapers; test reading order yourself.
+>
+> Next: repeat the tests on a site built like a modern webpage (more pages, varied layouts, content loaded by JavaScript) instead of a simple testbed, to see if the results still hold.
+>
+>
+> and this is section 5 
+>
+> Unexpected: scrambling cost the LLM only about a third of the fields (it still got 68% right), but fake values stopped it completely (0%) [6]. | Lesson: against LLM readers, change the values, not the order.
+>
+> Downside: the tarpit's visible link trapped 15 of 20 test visitors [6]. | Lesson: a trap people can see catches people too.
+>
+> Limitations:
+> One small, made-up site (10 pages, 70 fields) [6]; real sites may differ.
+> The scrapers knew nothing of the defenses [5]; real bots built to beat one would likely do better [1].
+> One small AI model (Llama 3.2 3B) [6]; larger models were not tested.
+> Designer bias: one project built both sides, and (d)'s 3 s wait was set to beat the 2 s swap [5].
+> Only 3 runs each, with no significance tests [5]; the visitor test used a script, not real people [6].
+> Checked: 936/936 recount checks agree · 18/19 results identical in a clean rerun · 7/7 planned tests pass [6]
+>
+>
+> with references
+
+**What Claude did:** no project files changed apart from this log. Checked Joseph's current section 4, section 5 and the references.
+- **Section 4:** matches the agreed text (Turns 622 and 624). The only issue is that the pasted bullets run together on one line; each needs its own line.
+- **Section 5:** still the old text. Five changes are needed (Turn 624):
+  1. "scrambling" → "shuffling"; "LLM readers" → "LLM scrapers";
+  2. the contradiction between "the scrapers knew nothing of the defenses" and "(d)'s wait was set to beat the swap";
+  3. "AI model" → "LLM";
+  4. the first limitation should lead into the Next line;
+  5. the "Changed from my midterm plan" line.
+
+  The Unexpected numbers are accurate ("about a third": a 31.9% drop; 68%; 0%).
+- **References:** checked from the poster text. All six are used in the body ([1] section 1 and Limitations; [2]–[4] section 1; [5] and [6] throughout). All are Joseph's sources (E3). The Tools line matches Fig. 1's reused list, and the Data & images line credits the site data, figures, screenshot and SLU logo.
+- **AI-use line:** it still omits that Claude drafted much of the poster's wording. Per D165, Joseph discloses that in the README; Claude noted it once, given how much text was drafted today, and left the choice to him.
+
+**Claude's answer (summary):** section 4 is done apart from the line breaks; section 5 to paste, with its changes; the reference check; and the AI-use note.
 
 **Questions Claude asked:** none.
 
