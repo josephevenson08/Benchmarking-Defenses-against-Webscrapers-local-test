@@ -1131,6 +1131,8 @@ Outside the text, Claude noted:
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J561 | 561 | 2 page limit | Built a verified 2-page version (body 2 pages; references and appendix after); sent the .docx plus copy-paste and format settings |
+| J560 | 560 | (re-pasted the report guidelines) | Checked his Word report: 9 pages; continued in Turn 561 |
 | J559 | 559 | (uploaded FinalReportWebTech.docx) im just posting this so i can download it on my desktop | Sent back as a downloadable file; not edited or committed |
 | J558 | 558 | where be tje png for the architecture | `report/figures/architecture.png`; re-sent; GitHub links given |
 | J557 | 557 | ok give me the copy and paste with the bolding and such as well as needed | Final formatted copy-paste report (Table 2 moved to the appendix; caption and formatting notes; links kept separate) |
@@ -23168,3 +23170,104 @@ Claude gave replacement rows that match the poster, if Joseph wants them identic
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 560 — 2026-12-08 00:07 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 2. Write a short technical report
+> Aim for two pages, plus an optional appendix if you need more space to include figures and tables, plus
+> references. Submit the PDF, its LATEX source, and any figures needed to compile it. Organize the report
+> under these four headings.
+> 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why.
+> 2. How my code works. Update one midterm diagram to show the system you implemented.
+> Choose one central operation and trace a concrete input through the actual files and functions to its
+> output. Include a short excerpt of code that makes an important decision. Explain the rule in your
+> own words, why you chose it, what a library or service handles for you, and how your code handles one
+> boundary or failure case.
+> 3. How I know it works. Report at least four correctness tests covering normal behavior, a boundary
+> or invalid input, and failure handling. For each test, give the input, expected outcome, and observed
+> outcome. Include failed tests where relevant. Then present the evaluation for your track, described below.
+> 4. What I learned. Identify one limitation, explain how it affects your conclusion, and name the
+> next change or experiment you would prioritize. Disclose any AI assistance and describe one output you
+> checked, corrected, or rejected and how you verified it. If you did not use AI, say so.
+> 1
+> CSCI 5360 – Web Technologies Fall 2026
+> Evaluation for your track
+> Red Track (application development). Report the two metrics you selected for your application.
+> For each, state the workload, target or comparison, and measured result. Explain what the numbers mean
+> for someone using the application.
+> Blue Track (research). Answer your research question with one figure or table comparing the relevant
+> conditions or baselines. State what varied, what stayed fixed, and how many observations or runs you
+> used. Explain what conclusion the evidence supports. Include unexpected results when they affect your
+> answer.
+> How did you use LLMs?
+> In one short paragraph, name the large language model (LLM) tools you used and describe what you
+> asked them to help with. Choose one concrete example from your project. What did the model suggest?
+> What did you keep, change, or reject, and why? Explain how you checked the suggestion and what you
+> found. If the example involves code, point to the relevant file and function. This paragraph fulfills the
+> report’s AI disclosure requirement. If you did not use an LLM, say so in one sentence.
+> 3. Report Outline
+> A classmate or faculty member should be able to explain the problem, what you built or investigated, and
+> what you learned. Put your main finding near the top. Use short paragraphs, give visuals more space
+> than text, and caption each visual with what readers should notice.
+> Title and subtitle. Choose a descriptive title. If your system has a name, pair it with a short
+> description, such as StudySpot: Finding Open Study Rooms on Campus. Use Web Technologies Fall 2026
+> as the subtitle.
+> Problem and goal (required). Identify who faces the problem, why it matters, and what success
+> would look like.
+> Your approach. Give this section a heading that names your approach, such as Matching students to
+> available rooms. Avoid the generic heading Solution. Use a labeled diagram, a screenshot sequence, or a
+> worked example. Explain one design decision, the course concept that informed it, and which parts you
+> built or reused.
+> Results and evidence. Give this section the most space. Show what you implemented or investigated,
+> how you tested it, and what happened. Use a graph, table, or annotated screenshot. If you claim an
+> improvement, identify the comparison.
+> Takeaway and references. Close with your main finding and its limitations. You may suggest one
+> specific next change. Include an unexpected result or failed test if it helped you learn something. Credit
+> outside sources, datasets, and images in a references section.
+
+**What Claude did:** took the pasted guidelines as a request to check Joseph's uploaded Word report (Turn 559) against them.
+- Converted it to text (pandoc) and to PDF (LibreOffice).
+- It came to 9 pages, about 2,300 words, at 9 pt with 1 in margins. The tests table, the appendix and big gaps where tables and the figure would not split pushed the length up.
+
+The work continues in Turn 561 (Joseph added "2 page limit").
+
+**Claude's answer (summary):** see Turn 561.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** see Turn 561.
+
+### Turn 561 — 2026-12-08 00:08 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 2 page limit
+
+**What Claude did:** no project files changed apart from this log. Built a 2-page version in the scratchpad (docx-js, `twopage/build.js`) and checked it in LibreOffice with Carlito, which has the same widths as Calibri.
+- **Body:** 2 pages, with 0.33 in (about 2 lines) left for the poster-session feedback. References and the appendix (Table A1 tests, the reproduce commands) start on page 3.
+- **Layout:** Letter, 0.75 in margins, Calibri 10 pt body, 8.5 pt tables, Fig. 1 at 5.2 in wide, and Table 2 shaded like the poster.
+- **Cuts from the Turn 557 text:**
+  - the main finding was tightened;
+  - Problem and goal was condensed;
+  - the trace became one paragraph, with the same files and functions;
+  - the rule, library, boundary and failure case became one paragraph;
+  - the setup, answer and limitation were condensed;
+  - the LLM paragraph was shortened, keeping the tools, the example, the check and the file and function;
+  - the Takeaway was folded into section 4 (the main finding is at the top, and the limitation and next change are in 4);
+  - "Blue Track (research)" was dropped from the byline, since section 1 says it.
+- Every handout item is still present.
+- Sent the .docx to Joseph.
+
+**Claude's answer (summary):**
+- why the old file ran to 9 pages;
+- the 2-page .docx, attached;
+- the matching copy-paste text and the format settings that make it fit;
+- the reminder that the handout's 2 pages exclude the references and appendix, and that it wants the LaTeX source too.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's text trimmed to the 2-page limit).
