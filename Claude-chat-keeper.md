@@ -23903,7 +23903,7 @@ Added a one-line **Solution** statement under the heading, which the outline ask
 - the stops-then-catches order;
 - the 5.7% link.
 
-Word count before and after was measured (shown in the answer).
+A first draft came out longer (234 words vs 225, because of the added Solution line), so it was cut again to 200 words.
 
 **Claude's answer (summary):** the simplified section 2 element by element, and how each part meets the outline.
 
