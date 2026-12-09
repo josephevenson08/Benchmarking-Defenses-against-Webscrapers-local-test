@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J651 | 651 | so practically … tarpit caught all runs of (d) but only 15 of 20 visitors | Yes: scrapers crawl every visible link (always reach Archive; 5 maze pages each), visitors make 6 random clicks (5 never picked it); 0 if robots.txt is obeyed |
 | J650 | 649–650 | so how does that relate to the 100% of runs caught by scraper d in tarpit (captured twice) | Detection vs false positives: the tarpit catches anyone who follows its visible link (scrapers 100%, visitors 75%); the honeypot separates them (0 of 20) |
 | J648 | 648 | how did i do the test visitors | The false-positive check explained (scripted visitor, visible links only, 20 × 6 clicks, results, why, caveats) |
 | J647 | 647 | so reading fig 4, with the 90% cut off, shuffling was successful against a and b and not c and d | Yes: (a), (b) stopped (94%); (c) reduced (32%), not stopped; (d) no effect; the 90% rule only applies to data-hidden bars |
@@ -25172,6 +25173,23 @@ Claude also gave the honest caveats: random clicking overstates how often a pers
 - **Takeaway:** the tarpit catches whoever follows its link, scraper or person. It cannot tell them apart. Only scrapers that obey robots.txt are safe from it, which is the opposite of what a trap is for.
 
 **Claude's answer (summary):** the comparison table and the one-line explanation for the poster session.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 651 — 2026-12-09 22:29 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so practically in my runs with scraper d tarpit caught all runs but with the visitor test it only caught 15 of 20
+
+**What Claude did:** no project files changed apart from this log. Confirmed Joseph's reading: (d) and every other scraper set to ignore robots.txt was caught in 3 of 3 tarpit runs, and the test visitors in 15 of 20 sessions. Explained why they differ:
+- **Scrapers crawl every visible link** until the page cap of 15. The "Archive" link is in every page's footer, so each run reached it: 10 site pages plus 5 maze pages per run (`cells.csv`).
+- **A visitor makes only 6 random clicks** among several visible links per page, so 5 of 20 sessions never picked "Archive".
+- **Default behavior:** with robots.txt obeyed (the scrapers' default), the tarpit caught 0 runs (Test 6).
+
+**Claude's answer (summary):** yes, with why the numbers differ and what they mean together.
 
 **Questions Claude asked:** none.
 
