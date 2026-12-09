@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J647 | 647 | so reading fig 4, with the 90% cut off, shuffling was successful against a and b and not c and d | Yes: (a), (b) stopped (94%); (c) reduced (32%), not stopped; (d) no effect; the 90% rule only applies to data-hidden bars |
 | J646 | 646 | how did i use each reference and how did i come up with the metrics to show | Per-reference use on the poster; the metrics' history (midterm → standard metrics D68–D71 → three measures D118); source of each visual |
 | J645 | 645 | and this can be printed on a 36x48 without changes? | Yes: the PDF is 48 × 36 in, fonts embedded, images fine; print at 100% |
 | J644 | 644 | ok im going to print this out now | QR code checked; printing checklist; PR #85 to merge |
@@ -25095,6 +25096,25 @@ The report keeps its full table.
 Then mapped each poster visual's metric to its source.
 
 **Claude's answer (summary):** a per-reference table, the three-step story of the metrics, and a figure-by-figure source map.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 647 — 2026-12-09 22:17 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so reading fig 4, with the 90% cut off for success, shuffling was successful against a and b and not c and d
+
+**What Claude did:** no project files changed apart from this log. Confirmed Joseph's reading of Fig. 4's shuffling bars against `cells.csv`:
+- (a) and (b) 94.3% hidden (accuracy 5.7%, under 10%), so *stops*;
+- (c) 31.9% hidden (accuracy 68.1%), so *reduces*, a partial effect rather than none;
+- (d) 0%, so *no effect*.
+
+Noted that the over-90% rule applies only to the data-hidden bars (shuffling, poisoning); the trap bars are runs caught.
+
+**Claude's answer (summary):** yes, with the (c) nuance, and the same reading for poisoning.
 
 **Questions Claude asked:** none.
 
