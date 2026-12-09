@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J646 | 646 | how did i use each reference and how did i come up with the metrics to show | Per-reference use on the poster; the metrics' history (midterm → standard metrics D68–D71 → three measures D118); source of each visual |
 | J645 | 645 | and this can be printed on a 36x48 without changes? | Yes: the PDF is 48 × 36 in, fonts embedded, images fine; print at 100% |
 | J644 | 644 | ok im going to print this out now | QR code checked; printing checklist; PR #85 to merge |
 | J643 | 643 | (uploaded the fixed poster PDF and PPTX) | Fixes confirmed (banner, accuracy ×4, test visitors, period); ready to print; optional: tests heading, a missing space; files committed |
@@ -25075,6 +25076,25 @@ The report keeps its full table.
 - **Charts:** native vectors.
 
 **Claude's answer (summary):** yes, it prints at 36 × 48 in as is, with what to tell the print shop.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 646 — 2026-12-09 22:12 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> how did i use each reference and how did i come up witht eh metrics to show
+
+**What Claude did:** no project files changed apart from this log. Explained, for the poster defense, how each poster reference [1]–[6] is used: where it is cited on the poster and what it contributed, from `docs/metrics-plan.md`'s notes on the papers and the poster text. Also explained how the metrics came about, in three steps:
+1. **The midterm's own metrics and rules** (§4).
+2. **The Nov 16 scrum:** "4/70 says little on its own", so standard, comparable metrics were added from the papers (D68–D71).
+3. **The Nov 23 scrum:** cut to three measures, comparing scrapers and defenses with each other first (D118).
+
+Then mapped each poster visual's metric to its source.
+
+**Claude's answer (summary):** a per-reference table, the three-step story of the metrics, and a figure-by-figure source map.
 
 **Questions Claude asked:** none.
 
