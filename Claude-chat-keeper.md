@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J649 | 649 | so how does that relate to the 100% of runs caught by scraper d in tarpit | Detection vs false positives: the tarpit catches anyone who follows its visible link (scrapers 100%, visitors 75%); the honeypot separates them (0 of 20) |
 | J648 | 648 | how did i do the test visitors | The false-positive check explained (scripted visitor, visible links only, 20 × 6 clicks, results, why, caveats) |
 | J647 | 647 | so reading fig 4, with the 90% cut off, shuffling was successful against a and b and not c and d | Yes: (a), (b) stopped (94%); (c) reduced (32%), not stopped; (d) no effect; the 90% rule only applies to data-hidden bars |
 | J646 | 646 | how did i use each reference and how did i come up with the metrics to show | Per-reference use on the poster; the metrics' history (midterm → standard metrics D68–D71 → three measures D118); source of each visual |
@@ -25140,6 +25141,31 @@ Noted that the over-90% rule applies only to the data-hidden bars (shuffling, po
 Claude also gave the honest caveats: random clicking overstates how often a person would click "Archive", and it is a script, not real people (as the poster's Limitations say). The tool was written by Claude, which the AI-use line covers ("measurement tools").
 
 **Claude's answer (summary):** how the visitor works, what counts as caught, the results, why it was added, and its caveats.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 649 — 2026-12-09 22:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so how does that relate to the 100% of runs caught by the scrapers d
+
+<!-- chat-keeper:pending -->
+
+### Turn 650 — 2026-12-09 22:27 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> so how does that relate to the 100% of runs caught by the scrapers d in trapit
+
+**What Claude did:** no project files changed apart from this log. Related the tarpit's 100% runs caught for (d) (and for (a)–(c)) to the test visitors' 15 of 20. They are the two halves of judging a trap: detection rate vs false-positive rate (D68; Shy Guys [3]).
+- **Why the tarpit catches both:** its entrance is a visible link. (d) skips only *hidden* links, and the runs were set to ignore robots.txt, so it went in (3 of 3; 22.2 s per run). People can see the link and don't read robots.txt, so 15 of 20 went in too (10.1 s on average).
+- **Why the honeypot separates them:** it is hidden. It caught (a)–(c) 3 of 3 and visitors 0 of 20, though it missed (d).
+- **Takeaway:** the tarpit catches whoever follows its link, scraper or person. It cannot tell them apart. Only scrapers that obey robots.txt are safe from it, which is the opposite of what a trap is for.
+
+**Claude's answer (summary):** the comparison table and the one-line explanation for the poster session.
 
 **Questions Claude asked:** none.
 
