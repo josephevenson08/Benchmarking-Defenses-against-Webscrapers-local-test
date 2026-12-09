@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J654 | 654 | honeypot = hidden link that flags a scraper; tarpit = a real link that wastes the scraper's time? | Yes: honeypot detects; tarpit wastes time (an endless maze, 2 s per page) and also logs; neither hides data; the visible link catches people |
 | J653 | 653 | so the honeypot didnt catch the scraper d | Confirmed from the request log: (d) 0 trap hits in 3 runs (it skips hidden links), (a) 1 each; (d) still 70/70 |
 | J652 | 652 | what didnt match for the rerun of the fresh copy since 18 of 19 | (c) on shuffled: 48, 49, 49 → 47, 48, 48 (publish date ×1, review count ×2); LLM variability; same verdict |
 | J651 | 651 | so practically … tarpit caught all runs of (d) but only 15 of 20 visitors | Yes: scrapers crawl every visible link (always reach Archive; 5 maze pages each), visitors make 6 random clicks (5 never picked it); 0 if robots.txt is obeyed |
@@ -25224,6 +25225,26 @@ Claude also gave the honest caveats: random clicking overstates how often a pers
 - **Why:** the honeypot link is `display:none`, and (d) skips anything hidden. It still got 70/70 in every run.
 
 **Claude's answer (summary):** yes, with the request-log numbers, why, and how it links to the main finding and Table 1.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 654 — 2026-12-09 22:49 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> So honeypotting has a hidden link on the page, and if a scraper hits it, then we know it's a scraper. But with tar pitting, it's an actual link, and that link practically just wastes the time of the scraper, question mark.
+
+**What Claude did:** no project files changed apart from this log. Confirmed Joseph's summary against the defense code. **Honeypot** (`honeypot.js`): a `display:none` link to `/trap`; any request to it is logged as a hit, so it is a detector. **Tarpit** (`tarpit.js`): a visible footer link "Archive" to `/maze/start`; `/maze/` is disallowed in robots.txt; each maze page answers after 2 s and links to 5 new maze pages, so it never ends.
+
+Added the nuances:
+- the tarpit also identifies scrapers, since every maze request is logged;
+- it wasted 10.1 s per run for (a)–(c) and 22.2 s for (d), only because the 15-page cap limited them to 5 maze pages (a crawler without a cap could be held much longer);
+- neither trap hides the data, since all the scrapers still got 100%;
+- the visible link is why people get caught too.
+
+**Claude's answer (summary):** yes, with the comparison and those nuances.
 
 **Questions Claude asked:** none.
 
