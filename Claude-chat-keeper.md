@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J652 | 652 | what didnt match for the rerun of the fresh copy since 18 of 19 | (c) on shuffled: 48, 49, 49 → 47, 48, 48 (publish date ×1, review count ×2); LLM variability; same verdict |
 | J651 | 651 | so practically … tarpit caught all runs of (d) but only 15 of 20 visitors | Yes: scrapers crawl every visible link (always reach Archive; 5 maze pages each), visitors make 6 random clicks (5 never picked it); 0 if robots.txt is obeyed |
 | J650 | 649–650 | so how does that relate to the 100% of runs caught by scraper d in tarpit (captured twice) | Detection vs false positives: the tarpit catches anyone who follows its visible link (scrapers 100%, visitors 75%); the honeypot separates them (0 of 20) |
 | J648 | 648 | how did i do the test visitors | The false-positive check explained (scripted visitor, visible links only, 20 × 6 clicks, results, why, caveats) |
@@ -25190,6 +25191,23 @@ Claude also gave the honest caveats: random clicking overstates how often a pers
 - **Default behavior:** with robots.txt obeyed (the scrapers' default), the tarpit caught 0 runs (Test 6).
 
 **Claude's answer (summary):** yes, with why the numbers differ and what they mean together.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 652 — 2026-12-09 22:44 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> what didnt match for the rerun of the fresh copy since 18 of 19
+
+**What Claude did:** no project files changed apart from this log. Compared the original 57-run results (`results/2026-11-25-results-all/cells.csv`) with the clean rerun (`results/rerun-results/cells.csv`): 19 combinations, and only one differs.
+- **(c) on the shuffled site:** 48, 49, 49 originally vs 47, 48, 48 in the rerun (69.5% vs 68.1%), with the same verdict (reduces).
+- **Field by field** (`scoring/score.py` on both sets of runs): the original runs got the article publish date right once and the review count twice; the rerun got neither, which is 1 field per run.
+- **Explanation:** the LLM's answers vary slightly between runs even at temperature 0. The README notes the original Nov 18 runs themselves gave 48 or 49 on the same code. Every other combination matched run for run.
+
+**Claude's answer (summary):** which result differed, by how much, which fields, why, and why it doesn't change the conclusion.
 
 **Questions Claude asked:** none.
 
