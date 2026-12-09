@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J655 | 655 | main difference: a honeypot hit means scraper; a tarpit wastes time, visible link | Yes; caveat: a tarpit hit doesn't prove a scraper (15 of 20 visitors) |
 | J654 | 654 | honeypot = hidden link that flags a scraper; tarpit = a real link that wastes the scraper's time? | Yes: honeypot detects; tarpit wastes time (an endless maze, 2 s per page) and also logs; neither hides data; the visible link catches people |
 | J653 | 653 | so the honeypot didnt catch the scraper d | Confirmed from the request log: (d) 0 trap hits in 3 runs (it skips hidden links), (a) 1 each; (d) still 70/70 |
 | J652 | 652 | what didnt match for the rerun of the fresh copy since 18 of 19 | (c) on shuffled: 48, 49, 49 → 47, 48, 48 (publish date ×1, review count ×2); LLM variability; same verdict |
@@ -25245,6 +25246,20 @@ Added the nuances:
 - the visible link is why people get caught too.
 
 **Claude's answer (summary):** yes, with the comparison and those nuances.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 655 — 2026-12-09 22:52 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> So the main difference is if something hits a honeypot link, we know it's a scraper. The job of a tar pit is to waste the time, and it's a visible link.
+
+**What Claude did:** no project files changed apart from this log. Confirmed Joseph's one-line summary: the honeypot is a hidden link, and a hit means a scraper; the tarpit is a visible link whose job is to waste time. Added the one caveat: a tarpit hit does *not* prove a scraper, since people can click the visible link too (15 of 20 test visitors).
+
+**Claude's answer (summary):** yes, plus the caveat, and a one-sentence version to say at the poster.
 
 **Questions Claude asked:** none.
 
