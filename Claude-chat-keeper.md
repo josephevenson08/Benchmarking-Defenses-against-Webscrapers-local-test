@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J648 | 648 | how did i do the test visitors | The false-positive check explained (scripted visitor, visible links only, 20 × 6 clicks, results, why, caveats) |
 | J647 | 647 | so reading fig 4, with the 90% cut off, shuffling was successful against a and b and not c and d | Yes: (a), (b) stopped (94%); (c) reduced (32%), not stopped; (d) no effect; the 90% rule only applies to data-hidden bars |
 | J646 | 646 | how did i use each reference and how did i come up with the metrics to show | Per-reference use on the poster; the metrics' history (midterm → standard metrics D68–D71 → three measures D118); source of each visual |
 | J645 | 645 | and this can be printed on a 36x48 without changes? | Yes: the PDF is 48 × 36 in, fonts embedded, images fine; print at 100% |
@@ -25115,6 +25116,30 @@ Then mapped each poster visual's metric to its source.
 Noted that the over-90% rule applies only to the data-hidden bars (shuffling, poisoning); the trap bars are runs caught.
 
 **Claude's answer (summary):** yes, with the (c) nuance, and the same reading for poisoning.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 648 — 2026-12-09 22:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> how did i do the test visitors
+
+**What Claude did:** no project files changed apart from this log. Explained the test-visitor (false-positive) check from `measurement/false_positive.py` (Claude's measurement tooling, D123) and `results/2026-11-30-false-positive/report.md`:
+- **The visitor:** headless Chromium starting at the home page, making 6 clicks per session with a 0.5 s pause before each.
+- **What it clicks:** each click picks at random one link a person could see. "Visible" means on screen with a size, and not hidden by CSS (display, visibility or opacity).
+- **What it never does:** read robots.txt or follow hidden links.
+- **Repeatable:** each session has its own seeded random choices, so a rerun repeats the same walks.
+- **Size:** 20 sessions per trap site, on its own server and log.
+- **What counts as caught:** a request for `/trap` (honeypot) or for any `/maze/` page (tarpit).
+- **Results (Nov 30, commit `c335368`):** honeypot 0 of 20; tarpit 15 of 20, which loaded 4.1 maze pages and spent 10.1 s on average. The first cloud run was on Nov 27.
+- **Why it exists:** the Nov 16 scrum (D68). A detection rate means little without a false-positive rate (Shy Guys reports 67.6% at 3%).
+
+Claude also gave the honest caveats: random clicking overstates how often a person would click "Archive", and it is a script, not real people (as the poster's Limitations say). The tool was written by Claude, which the AI-use line covers ("measurement tools").
+
+**Claude's answer (summary):** how the visitor works, what counts as caught, the results, why it was added, and its caveats.
 
 **Questions Claude asked:** none.
 
