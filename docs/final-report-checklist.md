@@ -7,6 +7,8 @@ Sources:
 - **The handout:** the final-project handout.
 - **The results:** `results/rerun-*` (Nov 30) and `results/2026-12-07-*`.
 
+> **Status (Dec 11):** the report is final (D174): the author's full Word text, with its LaTeX source in `report/main.tex`. Gap 5 below (the LaTeX source) is resolved. The author finalized the report with gaps 1–4 as they stand, and chose the full length over the handout's "about 2 pages" (R1).
+
 ## P. The professor's outline (poster and report): checked first
 
 This outline came with the poster instructions, and it appears again in the final handout as "Report Outline", so it applies to both. Below, each item is checked against the final poster (the Dec 7 PPTX, typo fixed).
