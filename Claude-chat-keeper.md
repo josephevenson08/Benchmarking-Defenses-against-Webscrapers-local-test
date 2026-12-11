@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J664 | 664 | (pasted the report outline) | Missing outline pieces given: title and main finding, problem and goal, design decision, course concept and built vs. reused, takeaway, references |
 | J663 | 663 | ("How did you use LLMs?" guideline) | The one-paragraph disclosure, with the SSIM example and its file and function |
 | J662 | 661–662 | (captured twice) professor wanted to see how my work relates to my references and what my project adds | Feedback paragraph relating [1]–[4] with their reported numbers (Cloudflare post read), 4 contributions, optional appendix table |
 | J660 | 660 | (report section 4 guideline) | Section 4 only: limitation and its effect, next change, feedback, the LLM paragraph |
@@ -25447,6 +25448,45 @@ Citations stay within [1]–[6] (E3). The one inference (a hidden entrance would
 - **The example:** the rejected "no defense changed how the page looks" claim, checked in `results/rerun-user-cost/cost.csv` (2.03 s; SSIM 0.999; 0.015% of pixels) and fixed in `measurement/compare.py` `tables` (D163, D167).
 
 **Claude's answer (summary):** the paragraph.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 664 — 2026-12-11 16:41 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 3. Report Outline
+> A classmate or faculty member should be able to explain the problem, what you built or investigated, and
+> what you learned. Put your main finding near the top. Use short paragraphs, give visuals more space
+> than text, and caption each visual with what readers should notice.
+> Title and subtitle. Choose a descriptive title. If your system has a name, pair it with a short
+> description, such as StudySpot: Finding Open Study Rooms on Campus. Use Web Technologies Fall 2026
+> as the subtitle.
+> Problem and goal (required). Identify who faces the problem, why it matters, and what success
+> would look like.
+> Your approach. Give this section a heading that names your approach, such as Matching students to
+> available rooms. Avoid the generic heading Solution. Use a labeled diagram, a screenshot sequence, or a
+> worked example. Explain one design decision, the course concept that informed it, and which parts you
+> built or reused.
+> Results and evidence. Give this section the most space. Show what you implemented or investigated,
+> how you tested it, and what happened. Use a graph, table, or annotated screenshot. If you claim an
+> improvement, identify the comparison.
+> Takeaway and references. Close with your main finding and its limitations. You may suggest one
+> specific next change. Include an unexpected result or failed test if it helped you learn something. Credit
+> outside sources, datasets, and images in a references section.
+
+**What Claude did:** no project files changed apart from this log. Checked the handout's "Report Outline" against the section answers Joseph has so far (Turns 657–663). Missing were:
+- the main finding and title block at the top;
+- the problem-and-goal paragraph, dropped from the section 1-only answer;
+- section 2's design decision, course concept and built vs. reused;
+- a closing takeaway;
+- the references with the tools and data credits.
+
+Gave each missing piece, saying where it goes. Results and evidence are already covered by section 3 (Tables 2–3, captions saying what to notice, and the comparison with the undefended site).
+
+**Claude's answer (summary):** the missing outline pieces, ready to paste, with their places.
 
 **Questions Claude asked:** none.
 
