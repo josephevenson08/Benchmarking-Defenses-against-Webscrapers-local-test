@@ -5,9 +5,10 @@
 - **Author:** Joseph Evenson
 - **Track:** Blue Track (Research)
 - **Course:** CSCI 5360 Web Technologies, Saint Louis University, Fall 2026
-- **Status (Dec 7):**
-  - **Done:** experiments complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) were measured: 57 scraper runs, plus 3 supplementary runs of (c) on the tarpit (Dec 7, D158). User cost, Tests 1–7 and the false-positive check pass. Scraper (e) was dropped at Cut-line 2 (D128). The report was drafted Dec 5 (D132); the poster was finalized Dec 7 (D165).
-  - **Left:** the in-class poster session (Dec 10); then, by **Dec 12**, the technical report (PDF and LaTeX source), the commit to grade and the submission links.
+- **Status (Dec 11): complete.**
+  - **Experiments:** complete and reproduced (clean rerun Nov 30, D130). All four defenses and scrapers (a)–(d) were measured: 57 scraper runs, plus 3 supplementary runs of (c) on the tarpit (Dec 7, D158). User cost, Tests 1–7 and the false-positive check pass. Scraper (e) was dropped at Cut-line 2 (D128).
+  - **Deliverables:** the poster was presented in class on Dec 10 (D165). The final report is [`report/main.pdf`](report/main.pdf) with its LaTeX source (Dec 11, D174). The commit to grade is tagged `final-submission`.
+  - **Left:** submitting the report and the links by **Dec 12**.
 - **Results:** see [Results at a glance](#results-at-a-glance). **Grading:** see [For the grader](#for-the-grader). To reproduce everything, see [Reproduce the results](#reproduce-the-results).
 
 This project builds a small local test site and four scrapers, from a plain HTML parser to an LLM and an adaptive browser scraper, adds simple versions of four page-level defenses, and measures which defenses stop which scrapers and what each defense costs real users in speed, visual fidelity, and accessibility.
@@ -47,7 +48,7 @@ As stated in the midterm: which of four page-level defenses (DOM shuffling, hone
 
 From the clean rerun (Nov 30, commit `c335368`, 57 runs) plus the supplementary runs of (c) on the tarpit (Dec 7, 3 runs). Each cell is the mean of 3 runs.
 
-**Accuracy:** the share of the 70 fields each scraper got right. *Stops* means accuracy fell below 10%; *reduces* means a smaller drop; no label means no effect.
+**Accuracy:** the share of the 70 answers each scraper got right. *Stops* means accuracy fell below 10%; *reduces* means a smaller drop; no label means no effect.
 
 | Scraper | No defense | Shuffling | Honeypot | Poisoning | Tarpit |
 |---|---|---|---|---|---|
@@ -76,7 +77,7 @@ From the clean rerun (Nov 30, commit `c335368`, 57 runs) plus the supplementary 
 
 **Speed:** time per page on the undefended site was 0.014 s for (a), 0.020 s for (b), 3.04 s for (d) and 5.03 s for (c). So (d) is about 200× slower than (a), and (c) about 350×.
 
-**Main finding:** no single defense stopped every scraper. Each one is fully beaten by one skill:
+**Main finding:** every defense has a scraper skill that beats it:
 
 | Defense | Beaten by |
 |---|---|
@@ -85,7 +86,7 @@ From the clean rerun (Nov 30, commit `c335368`, 57 runs) plus the supplementary 
 | Honeypot | Skipping hidden links |
 | Tarpit | Obeying robots.txt |
 
-The adaptive scraper (d) has the first three skills, so it beat shuffling, poisoning and the honeypot. Only the tarpit caught it, because it was set to ignore robots.txt. The capability-matching prediction held in all 15 cells it covered, in the report's cell-by-cell check.
+Shuffling and poisoning stopped the raw HTML (a) and browser (b) scrapers, poisoning also stopped the LLM scraper (c), and the honeypot caught (a)–(c). But the adaptive scraper (d) has the first three skills, so it still got 100% accuracy against all four defenses. The honeypot never caught it; the tarpit did, but only because it was set to ignore robots.txt. The capability-matching prediction held in all 15 cells it covered (the cell-by-cell check in the Dec 5 report draft, D132).
 
 **Checks:**
 - The independent recount agrees in 936 of 936 checks for the rerun, and 856 of 856 with the (c) tarpit runs.
@@ -106,7 +107,7 @@ From the course's final-project handout: the poster session is in class (Dec 10)
 | Deliverable | Where |
 |---|---|
 | Code and instructions | This repository: [For the grader](#for-the-grader), [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
-| Commit to grade | The tag `final-submission`, created at submission |
+| Commit to grade | The tag [`final-submission`](https://github.com/josephevenson08/Benchmarking-Defenses-against-Webscrapers-local-test/tree/final-submission) |
 | Technical report | [`report/main.pdf`](report/main.pdf) with its LaTeX source [`report/main.tex`](report/main.tex) and figure (`report/figures/`): the author's final report under the handout's four headings, plus references and an appendix, including the poster-session feedback (D173, D174) |
 | Poster PDF | [`poster/poster.pdf`](poster/poster.pdf), the author's final file (D165). Its QR code links here |
 | Editable poster | [`poster/poster.pptx`](poster/poster.pptx) |
@@ -661,9 +662,10 @@ Re-planned Nov 16 after the scrum meeting: the LLM scraper (c), then the adaptiv
 - [x] Reproducibility manifest and final README: "Reproduce the results" (Nov 27, D129)
 - [x] ⭐ Clean rerun from the README (Nov 30, D130): a fresh clone in `C:\dev` at commit `c335368`. Every check passes; the 57 runs match the originals run for run except (c) on shuffled (47, 48, 48 against 48, 49, 49; the same verdict); cross-check 936/936; user cost the same, with Lighthouse within ±30 ms (`results/rerun-*`, `results/2026-11-30-*`)
 - [x] Supplementary check (Dec 7, D158, D164): scraper (c) on the tarpit, robots.txt ignored, 3 runs on the laptop at commit `6533dd7` (no code change since the rerun). 70/70 in every run; it entered the maze in 3 of 3 runs, 5 maze pages and 10.1 s each, like (a) and (b). Recount 856/856 with the rerun's runs (`results/2026-12-07-*`). Reported as a supplementary check; the 57-run grid stays the headline
-- [ ] Technical report, due Dec 12 (the handout: about 2 pages under four headings, plus an appendix and references; PDF, LaTeX source and figures). Rebuilt Dec 7 as LaTeX in `report/` (D168), from the Dec 5 draft (D132); revised by the author with the poster-session feedback; on Dec 11 `report/main.tex` was set to his final Word text word for word (D174). Left: submit the PDF, the LaTeX source and figures
-- [ ] Poster session in class on Dec 10 (the poster replaces the slide presentation). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by Joseph: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165); left to do: print at 36 × 48 in and submit both
-- [ ] Tag the commit to grade as `final-submission` and submit the handout's links (poster PDF, editable poster, repository with the commit to grade) with the report by Dec 12
+- [x] Poster session in class on Dec 10 (the poster replaces the slide presentation). Poster drafted Dec 7 by Claude (D135), revised section by section, then finalized by the author: `poster/poster.pptx` and `poster/poster.pdf` are his final files (D165), printed at 36 × 48 in
+- [x] Technical report (the handout: four headings, plus an appendix and references; PDF, LaTeX source and figures). Drafted Dec 5 (D132), rebuilt as LaTeX Dec 7 (D168), revised by the author with the poster-session feedback (D170, D173); final Dec 11: `report/main.tex` is the author's final text word for word, compiled to `report/main.pdf` (D174). The author kept the full version, which is longer than the handout's "about 2 pages"
+- [x] Commit to grade tagged `final-submission` (Dec 11)
+- [ ] Submit the report and the handout's links (poster PDF, editable poster, repository with the commit to grade) by Dec 12
 
 **Cut-lines:** if (a), (b), shuffling, and the honeypot aren't working on Nov 17, no Ambitious work starts. Any Ambitious item that isn't running on Dec 1 is dropped and reported as not done.
 
@@ -685,7 +687,7 @@ The day-by-day plan is in [`SCHEDULE.md`](SCHEDULE.md).
 
 ## AI assistance
 
-This project uses AI assistance (Claude). The test site and the measurement tooling were drafted with AI assistance; the setup of scraper (e) was also planned as AI-assisted, but (e) was dropped before it was built (D128). The shuffling and honeypot defenses, the tarpit route, and scrapers (a)–(c), including (c)'s prompt, parsing and failure rules, were written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). Some lines of the tarpit's maze function also came from Claude (D119). The final report was first drafted by Claude from this repository and the midterm, at the author's request (Dec 5, D132), and is being revised by the author; its references come from the midterm and from papers the author read, not from AI. The class poster (`poster/`) was also first drafted by Claude at the author's request (Dec 7, D135–D162), and then revised and finalized by the author; the poster's own AI-use line lists the code Claude wrote, and this section and the chat-keeper record the rest. This README and the other project documents (`SCHEDULE.md`, `docs/`, `results/README.md`) were drafted and kept up to date by Claude and reviewed by the author. All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
+This project uses AI assistance (Claude). The test site and the measurement tooling were drafted with AI assistance; the setup of scraper (e) was also planned as AI-assisted, but (e) was dropped before it was built (D128). The shuffling and honeypot defenses, the tarpit route, and scrapers (a)–(c), including (c)'s prompt, parsing and failure rules, were written by the author. Scraper (d) was written by Claude at the author's request on Nov 20, a change from the midterm's plan; its first part already used lines Claude supplied (chat-keeper D98, D99). The poisoning defense (`site/defenses/poisoned.js`) was also written by Claude at the author's request, on Nov 23, around the author's own price case; this too is a change from the midterm's plan (D110). Some lines of the tarpit's maze function also came from Claude (D119). The final report was first drafted by Claude from this repository and the midterm, at the author's request (Dec 5, D132), then revised section by section and finalized by the author (D170, D173); Claude typeset the LaTeX source from his final text (D174). Its references come from the midterm and from papers the author read, not from AI. The class poster (`poster/`) was also first drafted by Claude at the author's request (Dec 7, D135–D162), and then revised and finalized by the author; the poster's own AI-use line lists the code Claude wrote, and this section and the chat-keeper record the rest. This README and the other project documents (`SCHEDULE.md`, `docs/`, `results/README.md`) were drafted and kept up to date by Claude and reviewed by the author. All AI-assisted code is reviewed, tested against the cases above, and explainable by the author.
 
 Every prompt, question, and design decision made with AI assistance is logged in [`Claude-chat-keeper.md`](Claude-chat-keeper.md), with each decision checked against the midterm plan.
 

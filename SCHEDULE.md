@@ -1,6 +1,6 @@
 # Schedule
 
-Day-by-day plan from **Mon Oct 26** to the **Dec 10** deadline. It is built from the midterm's milestone table (§7) and Gantt chart (Figure 3). Who does each task follows the midterm's AI-assistance split (§2, §7), which `CLAUDE.md` restates.
+Day-by-day plan from **Mon Oct 26** to the end of the course: the poster session on **Dec 10** and the final deadline on **Dec 12** (the final-project handout moved the deadline from the midterm's Dec 10). It is built from the midterm's milestone table (§7) and Gantt chart (Figure 3). Who does each task follows the midterm's AI-assistance split (§2, §7), which `CLAUDE.md` restates.
 
 **Who**
 
@@ -19,10 +19,11 @@ Day-by-day plan from **Mon Oct 26** to the **Dec 10** deadline. It is built from
 | (A) | Ambitious work. Only happens if the Nov 17 cut-line passes. |
 | ✅ | Done. |
 
-*Last updated: Mon Dec 7 (Turn 545 of the chat-keeper): the rows from Nov 24 on are marked with what happened (the clean rerun D130, the report draft D132, the poster D135–D165, the supplementary (c) tarpit run D158). Earlier: Wed Nov 18 (Turn 293): scraper (c) ran on all three conditions, ten days early (D88). Turn 289: (c) passed its baseline check four days early (D84). Earlier: Mon Nov 16 (Turn 250), Milestones 3 and 4 checked against the scrum feedback and decisions D66–D71, with time limits and fallbacks added.*
+*Last updated: Fri Dec 11 (Turn 675 of the chat-keeper): Milestone 4 is marked done through Dec 11 (the poster session, the final report D174 and the tag). Earlier: Mon Dec 7 (Turn 545): the rows from Nov 24 on are marked with what happened (the clean rerun D130, the report draft D132, the poster D135–D165, the supplementary (c) tarpit run D158). Earlier: Wed Nov 18 (Turn 293): scraper (c) ran on all three conditions, ten days early (D88). Turn 289: (c) passed its baseline check four days early (D84). Earlier: Mon Nov 16 (Turn 250), Milestones 3 and 4 checked against the scrum feedback and decisions D66–D71, with time limits and fallbacks added.*
 
-> **▶ Where things stand (Mon Dec 7):** all experiments are done and reproduced (clean rerun Nov 30, D130). All four defenses ran against (a)–(d); (e) was dropped at Cut-line 2 (D128). The report draft is done (D132), and the poster is final (D165).
-> - **Left for Joseph:** revise the report in his own words and export the PDF; print the poster at 36 × 48 in and submit the PDF and PPTX; prepare the demo; tag the submission commit (Tue Dec 8).
+> **▶ Where things stand (Fri Dec 11):** the project is complete. All experiments are done and reproduced (clean rerun Nov 30, D130). All four defenses ran against (a)–(d); (e) was dropped at Cut-line 2 (D128). The poster was presented on Dec 10 (D165). The final report is `report/main.pdf` with its LaTeX source (D174), and the commit to grade is tagged `final-submission`.
+> - **Left for Joseph:** submit the report and the links (poster PDF, editable poster, repository with the commit to grade) by Sat Dec 12.
+> - **Earlier note (Mon Dec 7):** the report draft was done (D132) and the poster final (D165); left were the report revision, printing the poster, the demo and the tag.
 > - **Earlier note (Mon Nov 16 evening):** the plan followed the scrum feedback: (c) first, then (d) (D66, D67); metrics comparable with published work (D68, D70, D71). Poisoning, (e) and the tarpit were to start only if (c) and (d) finished early. They did, so poisoning and the tarpit were built (D112, D122).
 
 ---
@@ -137,9 +138,9 @@ Re-planned on Mon Nov 16 after the scrum meeting (D66–D71). The instructor ask
 
 ---
 
-## Milestone 4 · Dec 2 – Dec 10 · Final runs, analysis and packaging
+## Milestone 4 · Dec 2 – Dec 12 · Final runs, analysis and packaging
 
-⭐ **Done when** (§7): a clean rerun from the README reproduces the results table (✅ Nov 30, D130), the report PDF is final (in progress), and the submission commit is tagged by **Dec 8** (to do).
+⭐ **Done when** (§7): a clean rerun from the README reproduces the results table (✅ Nov 30, D130), the report PDF is final (✅ Dec 11, D174), and the submission commit is tagged (✅ Dec 11, `final-submission`; the handout moved the deadline to Dec 12).
 
 | Day | Tasks | Who |
 |---|---|---|
@@ -151,6 +152,8 @@ Re-planned on Mon Nov 16 after the scrum meeting (D66–D71). The instructor ask
 | | ✅ Report writing: results with the standard metrics, the related-work comparison, and a scope-change section (instructor feedback; D66–D69; what was not done and which hypothesis that leaves untested). The whole draft was written by Claude at Joseph's request (D132–D134); Joseph revises it in his own words. | J |
 | **Sun Dec 6** | Report writing. | J |
 | **Mon Dec 7** | ✅ (done early, Mon Nov 30, D130) Clean rerun from the README on a fresh clone; confirm it reproduces the results table. Final report draft (Joseph revising). Also done today: the poster finalized (D135–D165) and the supplementary (c) tarpit run (D158, D164). | J + C |
-| **Tue Dec 8** | Final report PDF. **Tag the submission commit.** | J |
+| **Tue Dec 8** | Final report PDF. **Tag the submission commit.** (Moved: the handout's deadline is Dec 12; both done Dec 11.) | J |
 | **Wed Dec 9** | Buffer. | — |
-| **Thu Dec 10** | **Final submission deadline.** | J |
+| **Thu Dec 10** | ✅ Poster session in class (the handout's date; the final deadline moved to Dec 12). | J |
+| **Fri Dec 11** | ✅ Final report: the author's text, with its LaTeX source (D174). ✅ Submission commit tagged `final-submission`. | J + C |
+| **Sat Dec 12** | **Final submission deadline:** the report and the links (poster PDF, editable poster, repository with the commit to grade). | J |
