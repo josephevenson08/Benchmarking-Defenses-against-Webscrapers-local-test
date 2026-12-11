@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J663 | 663 | ("How did you use LLMs?" guideline) | The one-paragraph disclosure, with the SSIM example and its file and function |
 | J662 | 661–662 | (captured twice) professor wanted to see how my work relates to my references and what my project adds | Feedback paragraph relating [1]–[4] with their reported numbers (Cloudflare post read), 4 contributions, optional appendix table |
 | J660 | 660 | (report section 4 guideline) | Section 4 only: limitation and its effect, next change, feedback, the LLM paragraph |
 | J659 | 659 | (report section 3 guideline) | Section 3 only: tests table, results table, setup, checks, answer, unexpected results |
@@ -25427,3 +25428,26 @@ Citations stay within [1]–[6] (E3). The one inference (a hidden entrance would
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision. It answers the professor's feedback, as the handout asks.
+
+### Turn 663 — 2026-12-11 16:40 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> How did you use LLMs?
+> In one short paragraph, name the large language model (LLM) tools you used and describe what you
+> asked them to help with. Choose one concrete example from your project. What did the model suggest?
+> What did you keep, change, or reject, and why? Explain how you checked the suggestion and what you
+> found. If the example involves code, point to the relevant file and function. This paragraph fulfills the
+> report’s AI disclosure requirement. If you did not use an LLM, say so in one sentence.
+
+**What Claude did:** no project files changed apart from this log. Gave the report's "How did you use LLMs?" paragraph, in one short paragraph as the handout asks:
+- **The tool:** Claude through Claude Code.
+- **What it was asked for, and what Joseph wrote:** as in the AI-use split, including the deviations D99 and D110 and the drafting D132 and D135.
+- **Llama:** noted as part of the experiment, not an assistant.
+- **The example:** the rejected "no defense changed how the page looks" claim, checked in `results/rerun-user-cost/cost.csv` (2.03 s; SSIM 0.999; 0.015% of pixels) and fixed in `measurement/compare.py` `tables` (D163, D167).
+
+**Claude's answer (summary):** the paragraph.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
