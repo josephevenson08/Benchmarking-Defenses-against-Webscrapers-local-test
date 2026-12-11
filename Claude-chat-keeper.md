@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J656 | 656 | (uploaded the poster PDF; report section 1 guideline) | Same file as the final poster; report section 1 in the poster's final terms |
 | J655 | 655 | main difference: a honeypot hit means scraper; a tarpit wastes time, visible link | Yes; caveat: a tarpit hit doesn't prove a scraper (15 of 20 visitors) |
 | J654 | 654 | honeypot = hidden link that flags a scraper; tarpit = a real link that wastes the scraper's time? | Yes: honeypot detects; tarpit wastes time (an endless maze, 2 s per page) and also logs; neither hides data; the visible link catches people |
 | J653 | 653 | so the honeypot didnt catch the scraper d | Confirmed from the request log: (d) 0 trap hits in 3 runs (it skips hidden links), (a) 1 each; (d) still 70/70 |
@@ -25264,3 +25265,26 @@ Added the nuances:
 **Questions Claude asked:** none.
 
 **Direction and fit:** no new decision.
+
+### Turn 656 — 2026-12-11 16:02 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/af31dd55-WebscrapervsDefensePoster_Evenson_Joseph.pdf" 1. What I built. State your project title, track, and objective. In a compact table, revisit the five
+> tasks from your midterm. For each task, give its original priority, completion status, and evidence, such
+> as a working feature, test, or result. Explain the most important change you made to the plan and why
+
+**What Claude did:** no project files changed apart from this log. The uploaded PDF (copied to the scratchpad as untrusted input) is byte-identical to the committed final poster (Turn 643). Wrote the report's section 1, "What I built", to the handout's wording and in the final poster's terms (accuracy, caught, test visitors, "beaten by"):
+- the title and subtitle;
+- the track and objective, with the poster's goal plus both halves of the research question;
+- a short problem-and-goal paragraph from the poster's section 1;
+- the five-task table, with priority, status and evidence from the final results;
+- the most important change and why.
+
+The task names remain reconstructed from the log's quotes of midterm §1, for Joseph to check.
+
+**Claude's answer (summary):** section 1, ready to paste.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision (D170's report text, aligned with the final poster).
