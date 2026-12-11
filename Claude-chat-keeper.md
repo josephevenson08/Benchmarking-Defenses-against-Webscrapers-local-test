@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J659 | 659 | (report section 3 guideline) | Section 3 only: tests table, results table, setup, checks, answer, unexpected results |
 | J658 | 658 | (report section 2 guideline) | Section 2 only: Fig. 1, the trace, the excerpt, rule, why, library, boundary and failure |
 | J657 | 657 | just answer this (report section 1) | Section 1 only: title, track, objective, table, change |
 | J656 | 656 | (uploaded the poster PDF; report section 1 guideline) | Same file as the final poster; report section 1 in the poster's final terms |
@@ -25326,6 +25327,27 @@ The task names remain reconstructed from the log's quotes of midterm §1, for Jo
 - the rule, why, the library, the boundary case ("Brand" last) and the failure case.
 
 **Claude's answer (summary):** section 2 only.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 659 — 2026-12-11 16:25 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> 3. How I know it works. Report at least four correctness tests covering normal behavior, a boundary
+> or invalid input, and failure handling. For each test, give the input, expected outcome, and observed
+> outcome. Include failed tests where relevant. Then present the evaluation for your track, described below.
+
+**What Claude did:** no project files changed apart from this log. Gave the report's section 3 only, in the final poster terms (accuracy, stops / reduces / no effect, caught / not caught, test visitors):
+- **Table 2:** the correctness tests (normal ×2, boundary, invalid input, failure, and the failed-first (c) honeypot run), each with input, expected and observed.
+- **The Blue Track evaluation, Table 3:** accuracy and catches for 4 scrapers × 5 site versions, plus the visitor-cost rows. All values have been checked against `results/` in earlier turns.
+- **Setup:** what varied, what stayed fixed, and the runs.
+- **Checks:** the rerun (18 of 19) and the recount (936/936).
+- **Answer and unexpected results:** (c)'s 68% from recognizing prices, SKUs and ratings on sight (Turn 607), and the tarpit trapping 15 of 20 test visitors.
+
+**Claude's answer (summary):** section 3 only.
 
 **Questions Claude asked:** none.
 
