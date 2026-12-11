@@ -715,6 +715,11 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 - **Body:** two columns, 10 pt, sections 1–4 on pages 1–2.
 - **Moved to the appendix:** the tests table (A1), the reference comparison and contributions (B), and the commands that reproduce the results (C).
 - **Content:** no change from Turn 666 except shorter wording. | Submit the Word PDF over 2 pages, without LaTeX | Joseph | Final-project handout §2 (about 2 pages, plus appendix and references; PDF, LaTeX source and figures); D168, D170. | Follows |
+| D174 | 671–673 | **The submitted report is Joseph's full Word version, and `report/main.tex` reproduces it word for word** (Joseph: "can you give me the latex?" for his Dec 11 Word PDF, after "idc about page length").
+- **Why:** the handout requires the LaTeX source of the submitted PDF, and Joseph chose his longer Word version over the 2-page cut (D173).
+- **Layout:** one column, 11 pt, 8 pages. The title block has the commit-to-grade line and the PowerPoint link (his SharePoint link). Sections 1–4 are on pages 1–5, the references and tools on page 6, the appendix on pages 7–8.
+- **Check:** a word-level diff against his PDF. Only table reading order, list numbers and line-break artifacts differ.
+- **Kept:** the 2-page version is in the git history (commit 90b52dd). | Keep the 2-page LaTeX (D173) | Joseph | Final-project handout §2 (PDF, LaTeX source and figures). It goes past the handout's "about 2 pages" by Joseph's choice; D173. | Deviates (from the handout's length; Joseph's choice) |
 ---
 
 ## Questions register
@@ -1155,6 +1160,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J673 | 671–673 | can you give me the latex? / i merged as well / ok gimme latex | `report/main.tex` set to his Word report word for word and compiled (8 pages, D174); PR opened; tag after merging |
 | J670 | 669–670 | does this have everything on it? idc about page length (captured twice) | All 58 required elements present except the commit to grade; the LaTeX source must match the submitted PDF; cosmetic notes |
 | J668 | 668 | yes | 2-page LaTeX report built and compiled (D173); body on pages 1–2, references page 3, appendix page 4; PR #86; tag after merging |
 | J667 | 667 | (uploaded the report PDF) | Content correct; 7 pages (body about 5.5, aim 2); blank gap, split code, missing commit line, LaTeX still needed; offered a 2-page cut |
@@ -1438,7 +1444,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 
 ## Open items
 
-**▶ Resume here (Turn 668, Fri Dec 11):** the final report is `report/main.pdf` with its source `report/main.tex` (D173, 2-page body). Joseph merges the PR, then tags `final-submission` and submits by Dec 12: the report PDF, the LaTeX source and figures, the poster PDF and PPTX links, and the repository with the tag. Earlier note: (Turn 551, Mon Dec 7):** the final-project handout sets the deadline at **Dec 12**, with the poster session on Dec 10. The report is now LaTeX in `report/` (D168): about 2 pages under the four headings, with draft notes on. The README has "For the grader" (D169). Next for Joseph: merge; check Table 1 against midterm §1; revise the report in his own words; after Dec 10, add the poster-session feedback; set `\draftfalse` and compile; tag `final-submission`; submit the links (poster PDF, PPTX, repository with the commit) and the report by Dec 12. Earlier note (Turn 550): Joseph's final poster files (typo fixed) are committed; print and submit. Earlier note (Turn 548): text backgrounds removed; the "sas[6]" typo was found. Earlier note (Turn 546): PR #81 is merged; `main` has every update (D166, D167). Left for Joseph: the report PDF; print and submit the poster; the demo; the tag by Dec 8 (optional first: the `tarpit.js` comment tidy and the rerun's by-eye sheet). Earlier note (Turn 545): the repository's documents are up to date (D166): the README has "Results at a glance" and "Final deliverables", SCHEDULE and the metrics plan are current, and `results/README.md` indexes the folders. The 60-run tables are in `results/2026-12-07-*` (D167). These are on PR #81 for Joseph to merge. Optional for him: tidy the D119 instruction comments in `site/defenses/tarpit.js` (lines 25–27); fill in `results/2026-11-30-test4/by-eye.md`. Earlier note (Turn 544): PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
+**▶ Resume here (Turn 673, Fri Dec 11):** the final report is Joseph's full Word version. `report/main.tex` reproduces it word for word and compiles to `report/main.pdf` (8 pages, D174). Joseph merges the PR, then tags `final-submission` and submits by Dec 12: the report PDF, the LaTeX source and figures, the poster PDF and PPTX links, and the repository with the tag. Earlier note (Turn 668): the final report was `report/main.pdf` with its source `report/main.tex` (D173, 2-page body). Joseph merges the PR, then tags `final-submission` and submits by Dec 12: the report PDF, the LaTeX source and figures, the poster PDF and PPTX links, and the repository with the tag. Earlier note: (Turn 551, Mon Dec 7):** the final-project handout sets the deadline at **Dec 12**, with the poster session on Dec 10. The report is now LaTeX in `report/` (D168): about 2 pages under the four headings, with draft notes on. The README has "For the grader" (D169). Next for Joseph: merge; check Table 1 against midterm §1; revise the report in his own words; after Dec 10, add the poster-session feedback; set `\draftfalse` and compile; tag `final-submission`; submit the links (poster PDF, PPTX, repository with the commit) and the report by Dec 12. Earlier note (Turn 550): Joseph's final poster files (typo fixed) are committed; print and submit. Earlier note (Turn 548): text backgrounds removed; the "sas[6]" typo was found. Earlier note (Turn 546): PR #81 is merged; `main` has every update (D166, D167). Left for Joseph: the report PDF; print and submit the poster; the demo; the tag by Dec 8 (optional first: the `tarpit.js` comment tidy and the rerun's by-eye sheet). Earlier note (Turn 545): the repository's documents are up to date (D166): the README has "Results at a glance" and "Final deliverables", SCHEDULE and the metrics plan are current, and `results/README.md` indexes the folders. The 60-run tables are in `results/2026-12-07-*` (D167). These are on PR #81 for Joseph to merge. Optional for him: tidy the D119 instruction comments in `site/defenses/tarpit.js` (lines 25–27); fill in `results/2026-11-30-test4/by-eye.md`. Earlier note (Turn 544): PR #80 is merged: Joseph's final poster files and the README disclosure (D165) are on `main`. Next for him: the one-minute classmate test; print at 36 × 48 in; submit the PDF and PPTX; revise the report and export its PDF; tag the submission commit by Dec 8. Earlier note (Turn 542): Joseph's final poster is in `poster/poster.*` (D165); the poster drafting is disclosed in the README. The (c) tarpit run is verified (D164). Earlier note (Turn 485): (c) tarpit run done on the laptop (D158: 70/70 ×3, maze 3/3, 10.1 s); waiting on Joseph's push, then the cross-check and the code diff `c335368..6533dd7`. Earlier: waiting on Joseph's supplementary run of (c) on the tarpit (`results/2026-12-07-c-tarpit` and `-results`). When it's pushed: merge main, read it, run `cross_check.py`, log it (Adds), then decide with Joseph whether to add a line to the report and poster. Earlier note (Turn 476): Joseph is revising the poster PPTX himself (his file is the source of truth; Claude helps with wording only, D157 is the last Claude change). Earlier note (Turn 466): final poster = option 1 (D149), revised section by section (D150–D153: key terms, scraper and defense definitions, question headings, citations), in `poster/poster.*` and on PR #77. Joseph: the one-minute classmate test, merge #77, export the PDF from PowerPoint, print at 36 × 48 in, submit the PDF and PPTX; the report revision, its PDF and the Dec 8 tag. Earlier note (Turn 448): the poster is checked section by section against the professor's instructions (D136–D141); PR #77 holds it. Next: Joseph's one-minute classmate test, then he exports the PDF from PowerPoint, prints it at 36 × 48 in and submits the PDF and PPTX; the report revision and PDF; the tag by Dec 8. Earlier note (Turn 436): the report draft is checked (D133) and formatted (D134). Next: Joseph revises it and exports a PDF; the poster (checklist in Turn 436) and demo; the model license; the tag by Dec 8. Earlier note (Turn 434): the full report draft is written (D132): https://claude.ai/artifact/99gqA1VKBVXyR1DeUykt82. Next: Joseph revises it in his own words, checks the draft note's items, and exports a PDF; then the poster and demo (the syllabus), and the tag by Dec 8. Earlier note (Turn 433): the report draft was next. The syllabus (Joseph's Drive) is the only requirement found:
 - **The report must cover:** the architecture, design decisions, implementation and evaluation. Blue Track: a clear research question, what's new compared with existing work, and a meaningful experiment (short-paper style; the syllabus points to The Web Conference's short papers).
 - **Also due Dec 10:** the code, run instructions (the README), and a demo and defense with a poster.
 - **No AI-generated citations:** use only sources Joseph has read (the midterm's references and the papers he supplied, D69 and D70).
@@ -25730,3 +25736,52 @@ The draft switch was removed. The build has no errors or undefined references. C
 **Questions Claude asked:** whether to make `main.tex` match the Word version exactly (in chat).
 
 **Direction and fit:** no new decision.
+
+### Turn 671 — 2026-12-11 17:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> @"/root/.claude/uploads/4a6bc384-5e77-5bf0-bfcb-bb27811c3cbe/ad4281d9-FinalReportWebTech.pdf" can you give me the latex?
+
+**What Claude did:** nothing separate; see Turn 673. Copied the upload (untrusted input) to the scratchpad and extracted its text. Compared with Turn 669's PDF, it adds two lines: "(commit to grade: tag final-submission)" and "PowerPoint link: WebscrapervsDefensePoster_Evenson_Joseph.pptx" (a SharePoint link). The conversation was then summarized before the LaTeX was written.
+
+**Claude's answer (summary):** see Turn 673.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D174 (see Turn 673).
+
+### Turn 672 — 2026-12-11 17:15 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> i merged as well
+
+**What Claude did:** checked GitHub: PR #86 is merged (17:11 UTC). Fetched `main` and brought the branch up to date with it (fast-forward). No tags exist yet. No project files changed.
+
+**Claude's answer (summary):** see Turn 673.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 673 — 2026-12-11 17:20 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> ok gimme latex
+
+**What Claude did:**
+- Rewrote `report/main.tex` from Joseph's Dec 11 Word report (Turn 671's upload), word for word (D174). One column, 11 pt.
+- Title block: the GitHub link with "(commit to grade: tag `final-submission`)", and "PowerPoint link:" linked to his SharePoint URL.
+- Tables 1, 2, A1 and A2 as in his version; Table 2 has the cost rows and the footnote. The lists, the code excerpt, Fig. 1, the references [1]–[6], "Tools and data" and A3's commands are all included.
+- Build fixes: `enumitem` isn't installed here, so the lists use standard LaTeX. Pinned the tables and figure in place (`float`), so they keep his order. Kept the code excerpt and A3 each on one page. Fixed one overfull line (a long path).
+- Compiled `report/main.pdf` twice: 8 pages, no errors, warnings or undefined references.
+- Word-level diff against his PDF: only table reading order, list numbers and line-break artifacts differ (two text-extraction breaks in his PDF, "Webscraperslocal" and "202611", are written correctly).
+- Updated `report/README.md` and `README.md` for the final version. Committed, pushed and opened a PR.
+
+**Claude's answer (summary):** the `.tex` and compiled PDF, sent as files; the PR to merge; a note that the PowerPoint link shows his SLU account path in a public repository; the steps to tag `final-submission` after merging and submit by Dec 12.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** D174 (Deviates from the handout's "about 2 pages", by Joseph's choice).
