@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J658 | 658 | (report section 2 guideline) | Section 2 only: Fig. 1, the trace, the excerpt, rule, why, library, boundary and failure |
 | J657 | 657 | just answer this (report section 1) | Section 1 only: title, track, objective, table, change |
 | J656 | 656 | (uploaded the poster PDF; report section 1 guideline) | Same file as the final poster; report section 1 in the poster's final terms |
 | J655 | 655 | main difference: a honeypot hit means scraper; a tarpit wastes time, visible link | Yes; caveat: a tarpit hit doesn't prove a scraper (15 of 20 visitors) |
@@ -25303,6 +25304,28 @@ The task names remain reconstructed from the log's quotes of midterm §1, for Jo
 **What Claude did:** no project files changed apart from this log. Joseph wants only the section 1 answer. Gave just the title, track, objective, the five-task table and the most important change with its reason, in the same final poster terms as Turn 656, with no extra notes.
 
 **Claude's answer (summary):** section 1 only.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 658 — 2026-12-11 16:16 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> . How my code works. Update one midterm diagram to show the system you implemented.
+> Choose one central operation and trace a concrete input through the actual files and functions to its
+> output. Include a short excerpt of code that makes an important decision. Explain the rule in your
+> own words, why you chose it, what a library or service handles for you, and how your code handles one
+> boundary or failure case.
+
+**What Claude did:** no project files changed apart from this log. Gave the report's section 2 only, in the final poster terms:
+- Fig. 1 (the updated midterm diagram, `report/figures/architecture.png`) with its caption;
+- the trace of p1's Name on the shuffled site through the checked files and functions (`writeCondition` → `buildPages` → `fieldsBlock` → `fieldRows`; `createApp`/`requestLogger`; `a_raw_html.py`; `score_run`; `cell_rows`/`verdict`);
+- scraper (a)'s extraction excerpt;
+- the rule, why, the library, the boundary case ("Brand" last) and the failure case.
+
+**Claude's answer (summary):** section 2 only.
 
 **Questions Claude asked:** none.
 
