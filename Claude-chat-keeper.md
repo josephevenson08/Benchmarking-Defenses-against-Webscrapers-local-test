@@ -1150,6 +1150,7 @@ The midterm text itself isn't in the repository or Drive. Its items come from th
 | J432 | 432 | based off my midterm deliverable and project design can you help me get a final report done and or scan the documents for what it should look like idk if there was something that mentioned how it should look like | Syllabus found and read: what the final report must cover, no template or page limit, and no AI-generated citations; the draft was interrupted (Turn 433) |
 | J433 | 433 | dont auto compact | Auto-compact turned off for this cloud session (`autoCompactEnabled: false`); the report draft waits for Joseph's go-ahead |
 | J434 | 434 | draft the report and the restults based off what the documetns say | Full report draft written as a Claude Docs page (D132), with an architecture diagram and the accuracy grid |
+| J660 | 660 | (report section 4 guideline) | Section 4 only: limitation and its effect, next change, feedback, the LLM paragraph |
 | J659 | 659 | (report section 3 guideline) | Section 3 only: tests table, results table, setup, checks, answer, unexpected results |
 | J658 | 658 | (report section 2 guideline) | Section 2 only: Fig. 1, the trace, the excerpt, rule, why, library, boundary and failure |
 | J657 | 657 | just answer this (report section 1) | Section 1 only: title, track, objective, table, change |
@@ -25348,6 +25349,26 @@ The task names remain reconstructed from the log's quotes of midterm §1, for Jo
 - **Answer and unexpected results:** (c)'s 68% from recognizing prices, SKUs and ratings on sight (Turn 607), and the tarpit trapping 15 of 20 test visitors.
 
 **Claude's answer (summary):** section 3 only.
+
+**Questions Claude asked:** none.
+
+**Direction and fit:** no new decision.
+
+### Turn 660 — 2026-12-11 16:31 UTC
+
+**Joseph's prompt (verbatim, captured by hook):**
+
+> What I learned. Identify one limitation, explain how it affects your conclusion, and name the
+> next change or experiment you would prioritize. Disclose any AI assistance and describe one output you
+> checked, corrected, or rejected and how you verified it. If you did not use AI, say so
+
+**What Claude did:** no project files changed apart from this log. Gave the report's section 4 only:
+- **Limitation:** the simple testbed, and how it affects the conclusion. It links to the poster's Next line.
+- **Next change:** a site built like a modern webpage.
+- **Feedback:** the poster feedback from Turn 571, with the Fig. 5 relabelling and the later move to the bar graph (D172).
+- **"How did you use LLMs?":** one paragraph naming the tool, what it was asked to do, and what Joseph wrote. The example is the rejected "no defense changed how the page looks" claim, verified in `results/rerun-user-cost/cost.csv` (fakes 2.03 s; tarpit SSIM 0.999, 0.015% of pixels) and corrected in `measurement/compare.py` `tables` (D163, D167).
+
+**Claude's answer (summary):** section 4 only.
 
 **Questions Claude asked:** none.
 
