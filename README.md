@@ -107,7 +107,7 @@ From the course's final-project handout: the poster session is in class (Dec 10)
 |---|---|
 | Code and instructions | This repository: [For the grader](#for-the-grader), [Setup](#setup), [Reproduce the results](#reproduce-the-results), [Usage](#usage) |
 | Commit to grade | The tag `final-submission`, created at submission |
-| Technical report | [`report/`](report/): the LaTeX source, its figures and the compiled PDF, about 2 pages under the handout's four headings, plus references and an appendix. Drafted by Claude (D132, D168); the author revises it and adds the poster-session feedback |
+| Technical report | [`report/main.pdf`](report/main.pdf) with its LaTeX source [`report/main.tex`](report/main.tex) and figure (`report/figures/`): a 2-page body under the handout's four headings, plus references and an appendix, including the poster-session feedback (D173) |
 | Poster PDF | [`poster/poster.pdf`](poster/poster.pdf), the author's final file (D165). Its QR code links here |
 | Editable poster | [`poster/poster.pptx`](poster/poster.pptx) |
 | AI-use record | [`Claude-chat-keeper.md`](Claude-chat-keeper.md) and [AI assistance](#ai-assistance) |
